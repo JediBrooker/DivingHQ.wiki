@@ -2,7 +2,7 @@
 
 The scoreboard is the audience-facing view. It works **anonymously** — no login, no token — so a spectator can open the URL on their phone, drop in halfway through a meet, and immediately see what's happening. It also drives the back-of-house projector via Broadcast mode and overlays an OBS feed via Stream mode.
 
-![Live scoreboard](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/scoreboard.png)
+![Completed meet recap](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/scoreboard.png)
 
 ## Two URLs
 
@@ -14,6 +14,8 @@ The scoreboard is the audience-facing view. It works **anonymously** — no logi
 For a multi-event meet, the **meet landing page** at `/meet/<id>` is a better entry point — it lists every event in the meet with its status, and clicks through to the per-event scoreboard.
 
 ## Live broadcast layout
+
+![Live broadcast layout](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/scoreboard-live.png)
 
 A three-column layout while the event is `Live`:
 

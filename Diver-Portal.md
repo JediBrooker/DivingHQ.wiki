@@ -9,6 +9,8 @@ Both work on phone (most divers use phones) or desktop.
 
 ## Submitting a dive list
 
+![Diver Portal — submit dive list](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/competitor.png)
+
 From the dashboard, tap **Diver Portal**. You'll see a list of every event you're eligible for — events in your federation that are `Upcoming` and haven't passed `entries_close_at`.
 
 Pick one. The dive list builder shows:

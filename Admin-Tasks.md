@@ -6,6 +6,8 @@ This page covers everything an org admin (or system admin) does when they're NOT
 
 `/users` — the central screen for managing your federation's users.
 
+![User Manager](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/user-manager.png)
+
 ### What you see
 
 - **Search box** at the top — matches on full name or username

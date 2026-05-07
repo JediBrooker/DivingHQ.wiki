@@ -2,6 +2,8 @@
 
 The judge view (`/judge`) is the single-purpose, phone-friendly screen that scoring panel members use during a meet. The whole UI exists to do one thing: get a half-point score from the judge into the server as fast and as reliably as possible.
 
+![Judge view](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/judge.png)
+
 ## Before the meet
 
 You'll need an account with the `judge` role in your federation. The org admin or meet manager creates it from User Manager → see [Admin Tasks](Admin-Tasks). They'll send you a username + temporary password.
