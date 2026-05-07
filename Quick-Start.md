@@ -105,7 +105,7 @@ Pre-meet, the centre column shows a coloured workflow button that walks you thro
 
 1. **Red — Check In Divers.** Opens the check-in modal; tick everyone present, click Continue.
 2. **Orange — Randomise Dive Order.** Or skip if you've already manually arranged the order.
-3. **Yellow — Referee Sign Off.** A referee enters their credentials (or taps the push notification) to confirm the panel is valid.
+3. **Yellow — Referee Sign Off.** A referee scans a QR code on the manager's screen with their phone (or taps a push notification, types a 6-digit handoff code, or enters credentials directly) to confirm the panel is valid.
 4. **Green — Start Event.** Flips status Upcoming → Live and broadcasts to all judges' phones.
 
 See [Running a Meet](Running-a-Meet) for the full operator playbook including hold/resume, score correction, late entries, and the auto-advance timer.

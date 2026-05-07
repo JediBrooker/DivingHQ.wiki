@@ -137,7 +137,7 @@ Before flipping the event to Live, the Control Room enforces a four-step pre-mee
 
 1. **Red — Check In Divers** — opens the check-in modal so the operator can mark who actually showed up.
 2. **Orange — Randomise Dive Order** — operator can skip if they manually re-ordered; otherwise this writes a random `display_order` per diver.
-3. **Yellow — Referee Sign Off** — referee enters credentials (or taps a push notification) to confirm the panel is valid.
+3. **Yellow — Referee Sign Off** — referee scans a QR on the manager's screen, taps a push notification, types a 6-digit handoff code, or enters credentials directly. All four paths confirm the panel is valid and write the same audit row.
 4. **Green — Start Event** — flips status Upcoming → Live and broadcasts to all judges' phones.
 
 See [Running a Meet](Running-a-Meet) for the operator's perspective.

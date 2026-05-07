@@ -24,7 +24,7 @@ Before the event flips to Live, the centre column shows a single big button that
 |---|---|---|
 | **Red** | Check In Divers | Opens the check-in modal. Tick everyone present, click Continue. Uncheck anyone who didn't show up — they're hidden from the start list. |
 | **Orange** | Randomise Dive Order | Writes a random `display_order` per diver. Skip if you've already manually arranged the order. |
-| **Yellow** | Referee Sign Off | Opens the sign-off modal. Referee types their password or taps an approved push notification. |
+| **Yellow** | Referee Sign Off | Opens the sign-off modal. The referee can authorise via push notification, scan a QR code on the manager's screen with their phone (auto-submits when they land), type a 6-digit handoff code into `/sign-off-codes` on their own device, or — fallback — type their credentials directly into the manager's laptop. All paths write the same audit row. |
 | **Green** | Start Event | Flips status Upcoming → Live, broadcasts `state_update` to all judges' phones. |
 
 Each click is **idempotent** — re-clicking just re-runs the step. You can re-check in divers (a late arrival) and re-randomise as many times as you want, until the event goes Live.
