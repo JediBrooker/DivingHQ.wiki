@@ -8,13 +8,13 @@ This page covers the full eight-hour day. If you're new, do the [Quick Start](Qu
 
 ## Layout
 
-The Control Room is a three-column layout:
+The Control Room is a three-column layout, deliberately pared back so only the things you need every dive are visible at rest. Anything occasional lives behind a small popover.
 
 - **Left column — Completed Dives.** Every scored dive in the event so far. Each card shows the diver's name + country chip, club affiliation, dive code + DD + description, and the per-judge scores with FINA category colour-coding. Click any card to open the **score correction** modal.
-- **Centre column — Currently on Board.** The active diver (or "On Deck" preview if you haven't picked one yet). Big diver name, country chip, dive code + DD + description, the live judge tiles, and the **catch-up projection** for the active diver below the rank line.
-- **Right column — Diver Queue.** Up Next (next 5 by default, expandable), the full Dive Order panel, and the Top 5 Right Now standings preview with podium-target catch-up math.
+- **Centre column — Currently on Board.** A muted top line carries `Round X / Y · Diver N / N` with the 30-second shot clock anchored to the right. Beneath it, the big diver name dominates with the country chip and a small inline status pill (READY / DIVING / JUDGING — auto-cycled). Then the dive code + DD + description and the live judge tiles. The bottom action row reads `← Prev · Adjust ▾ · Next Diver → ▾ · ?` — Next Diver dominates as the primary affordance.
+- **Right column — Diver Queue.** Up Next (next 5 by default, expandable), with **Top 5 Right Now** and **Dive Order** as collapsed accordions beneath it. Click either caret to expand.
 
-The header carries the event picker, connection status pill, and three nav buttons: **Broadcast** (kiosk-mode operator view for venue projectors), **Stream Overlay** (a transparent overlay for OBS), and **Dashboard** (back).
+The header is intentionally sparse: **logo · event picker · connection pill · meet name · ⋯ · Finalise**. The `⋯` menu houses occasional actions (Hold, Broadcast mode, Dashboard). When the meet is on hold, a `▶ Resume` pill replaces the menu trigger so resuming is one click away.
 
 ## The pre-meet workflow button
 
@@ -42,13 +42,13 @@ You can also use **keyboard shortcuts** (full list at [Keyboard Shortcuts](Keybo
 
 ### The shot clock
 
-A 30-second shot clock auto-starts when a new active diver is set. The big timer in the top-right of the centre column counts down. Click the face to **pause / resume**, click ↻ to **reset**, or press **T**.
+A 30-second shot clock auto-starts when a new active diver is set. The timer is anchored to the top-right of the centre meta strip. Click the face to **pause / resume**, click ↻ to **reset**, or press **T**.
 
 The clock turns amber at 10 s, red at 5 s, and flashes when it hits 0. Per WA rules, the diver must have begun their dive by then — the operator should typically not need to intervene.
 
 ### Active diver status
 
-The pill below the diver name auto-cycles based on what's happening:
+A small pill sits inline at the end of the diver name row and auto-cycles based on what's happening:
 
 | Status | When it shows |
 |---|---|
@@ -60,34 +60,33 @@ The status broadcasts to the audience-facing scoreboard so the spectator strip t
 
 ### Auto-advance
 
-The drop-down in the centre header (`Auto-next: Manual / 5s / 10s / …`) controls whether the next diver is picked automatically once the panel is full. Manual is the default — operator clicks **Next Diver** themselves. Pick a delay if you want the meet to flow without input (typically 10 – 15 s for the audience to applaud and the next diver to walk up).
+The **Next Diver** button in the bottom action row is a split-button: clicking the wide main button advances the queue immediately; clicking the trailing **▾** opens an Auto-next picker (Manual / 5s / 10s / 15s / 20s / 25s / 30s). The current selection has a check-mark; click any option to switch.
 
-The same delay governs the round-end **announce standings** prompt — once the last diver of a round scores, you get a few seconds before the auto-advance fires the standings overlay.
+Manual is the default — operator clicks Next Diver themselves. Pick a delay if you want the meet to flow without input (typically 10 – 15 s for the audience to applaud and the next diver to walk up). The same delay governs the round-end **announce standings** prompt.
 
 ### Hold / Resume
 
-If you need to pause the meet (video review, referee discussion, equipment failure), press **H** or click the **Hold** chip. A modal asks for an optional reason. Once held:
+If you need to pause the meet (video review, referee discussion, equipment failure), press **H** or open the header `⋯` menu and click **⏸ Hold meet**. A modal asks for an optional reason. Once held:
 
 - An amber banner appears on the spectator scoreboard with the reason text.
+- A standalone `▶ Resume` pill appears in the header (replacing the `⋯` trigger) so resuming is one click away.
 - Judge submit buttons are disabled.
 - The shot clock pauses.
 - Auto-advance is cancelled.
 
-Press **H** again or click **Resume** to lift the hold.
+Press **H** again or click `▶ Resume` to lift the hold.
 
-### Referee actions
+### Referee actions (Adjust ▾)
 
-The three coloured buttons under the active diver block:
+In the bottom action row, click **Adjust ▾** between Prev and Next Diver to open a menu of three actions:
 
-| Button | Effect |
+| Item | Effect |
 |---|---|
-| **Failed Dive** (red) | All judges' scores for this round set to 0. The audit log records the actor + reason. |
-| **Cap Score (Max 2.0)** (amber) | Same as above but capped to 2.0 — used for "balk" or partial-attempt rules. |
-| **Re-Dive** (cyan) | Wipes the current round's scores; the diver redives. The original attempt is preserved in the audit log with an "amended" marker. |
+| **Failed Dive** (red on hover) | All judges' scores for this round set to 0. The audit log records the actor + reason. Press **F** to fire without opening the menu. |
+| **Cap Score** *max 2.0* (amber on hover) | Same as above but capped to 2.0 — used for "balk" or partial-attempt rules. |
+| **Re-Dive** (cyan on hover) | Wipes the current round's scores; the diver redives. The original attempt is preserved in the audit log with an "amended" marker. Press **R** to fire without opening the menu. |
 
-These also broadcast the action to judges' phones so the panel knows the dive was officially failed / capped / redived.
-
-You can also hit **F** for failed and **R** for redive without leaving the keyboard.
+Whichever path you use, the action broadcasts to judges' phones so the panel knows the dive was officially failed / capped / redived.
 
 ## Correcting a score
 
@@ -120,7 +119,7 @@ The diver lands in the queue at the end of the current round. They keep all scor
 
 ## Withdrawing or scratching a diver
 
-Click the **⋯** menu on the diver's queue row → **Withdraw**. The diver is hidden from the active queue but their existing scores stay in the audit log + history. Click again to **Reinstate**.
+Click the per-row `⋯` button on the diver's queue tile (separate from the page-header `⋯` menu) → **Withdraw**. The diver is hidden from the active queue but their existing scores stay in the audit log + history. Click again to **Reinstate**.
 
 Use **Scratch** for a diver who never started — they're removed from the standings entirely.
 
@@ -145,7 +144,7 @@ The roster panel shows each team grouped together; advancing through the queue d
 
 Once the last diver of a round scores their last judge, the operator gets a prompt: **"Announce standings for Round N?"**. Click yes and the spectator scoreboard flashes a full-screen leaderboard for ~6 seconds (per the auto-advance delay). The announcement event is captured in the audit log.
 
-You can preview the leaderboard at any time with **L** or by clicking the **Top 5 Right Now** chip.
+You can preview the leaderboard at any time with **L** or by clicking the **Top 5 Right Now** caret in the right column to expand the standings inline.
 
 ## Finalising the event
 
@@ -161,10 +160,10 @@ Finalising is **reversible** by an org admin (open the event in Meet Manager →
 
 ## Operator tips
 
-- **Use Broadcast mode for the back-of-house projector.** Open `/control?broadcast=1` in a separate browser window on the projector machine. The chrome is hidden and fonts scale up. Same controls though — the operator drives from their laptop, the projector mirrors the centre + queue.
+- **Use Broadcast mode for the back-of-house projector.** Open the header `⋯` menu → **📺 Broadcast mode** to launch the chromeless projector view in a new tab (or paste `/control?broadcast=1` directly). Fonts scale up; the operator still drives from their own laptop.
 - **Check the connection pill** (top-left, next to the event picker). If wifi is patchy and the pill flips to red, scoring will queue locally but won't reach the server. Don't keep scoring during a disconnect — wait for the pill to go green.
-- **The Top 5 Right Now panel updates after every dive.** Scan it between divers to spot whoever's catching up; the **catch-up math** below it tells you the average judge score the active diver needs to overtake the leaders. Numbers are rounded UP to the next 0.5 since judges only score in halves (so "needs avg 5.5" not "needs avg 5.2").
-- **Keyboard shortcuts beat clicking** for everything except the queue. Memorise ←/→ (advance), T (reset clock), H (hold), F (fail), R (redive), L (leaderboard) and you'll never reach for the mouse during a fast round.
+- **Top 5 Right Now is collapsed by default** — the audience-facing scoreboard already carries the standings + catch-up math continuously, so the operator's Control Room doesn't need a duplicate panel always-on. Click the **Top 5 Right Now** caret in the right column when you want to scan rankings between divers; the **catch-up math** appears below the rows (rounded UP to the next 0.5 since judges score in halves, so "needs avg 5.5" not "needs avg 5.2").
+- **Keyboard shortcuts beat clicking** for everything except the queue. Tap **?** in the bottom action row for a popover listing every shortcut, or memorise ←/→ (advance), T (reset clock), H (hold), F (fail), R (redive), L (leaderboard) and you'll never reach for the mouse during a fast round.
 
 ## Next steps
 

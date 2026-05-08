@@ -64,7 +64,7 @@ In the Control Room, click the dive's history card on the left column. The **Sco
 
 ### "An entire round needs to be re-done"
 
-Click **Re-Dive** (or press R) on the active diver block. Wipes the current round's scores; the diver redives. The original attempt stays in the audit log with an "amended" marker.
+Open the **Adjust ▾** menu next to Prev → click **Re-Dive** (or press **R** without opening the menu). Wipes the current round's scores; the diver redives. The original attempt stays in the audit log with an "amended" marker.
 
 For a whole panel mistake (wrong judges seated, wrong dive code), open the audit log and contact your org admin — bigger corrections need a paper trail.
 

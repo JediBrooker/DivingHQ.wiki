@@ -17,11 +17,13 @@ DiveRecorder is built for fast operator hands. Most of the Control Room's flow c
 
 The shortcuts only fire when you're **not** typing in a text field — type in the search box and arrow keys still navigate the box, not the queue.
 
-The hint chips at the bottom of the centre column document the same set so a new operator doesn't have to memorise them.
+A **?** button at the right end of the bottom action row opens a popover listing every shortcut so a new operator doesn't have to memorise them. (Earlier versions had the same content rendered as inline chips beneath the Next Diver button; that's been moved behind the `?` to keep the canvas calm.)
 
 ## What changed recently
 
-Earlier versions of the Control Room had an `S` shortcut that **cycled the active-diver status** (READY → DIVING → JUDGING) manually. That's now [auto-cycled](./Running-a-Meet.md#active-diver-status) based on the shot clock + judge submissions, so the `S` key is no longer bound. The status pill is display-only.
+- **`S` retired.** Earlier versions had an `S` shortcut that **cycled the active-diver status** (READY → DIVING → JUDGING) manually. The status now [auto-cycles](Running-a-Meet#active-diver-status) based on the shot clock + judge submissions, so the `S` key is no longer bound. The status pill is display-only.
+- **Failed Dive / Cap Score / Re-Dive** moved from three dedicated buttons into a single **Adjust ▾** dropdown next to Prev. The `F` and `R` shortcuts still fire the actions directly without opening the menu.
+- **Auto-next** moved from a separate dropdown in the centre header into a `▾` aside on the **Next Diver** button — same options (Manual / 5s / 10s / 15s / 20s / 25s / 30s), just co-located with the action it governs.
 
 ## Scoreboard / Diver views
 
