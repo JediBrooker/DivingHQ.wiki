@@ -125,7 +125,6 @@ Friends, family, sponsors. Often anonymous — no account, no token. Frequently 
 
 **Cannot:**
 - See anyone's dive list before the event goes Live (locked to authenticated users)
-- See pending records (still under review)
 - Submit anything
 
 ## Multiple roles per user

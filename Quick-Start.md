@@ -26,7 +26,9 @@ The system administrator (the person who set up the DiveRecorder server) needs t
 
 After signing in you land on `/dashboard`. The dashboard is a **role-aware home with a tabbed layout** — every part of it adapts to which roles your account holds.
 
-The header carries your name + roles on the left. The top-right account row carries the diver-search box (type a name to jump to that diver's profile), a **My Profile** link, and Sign Out.
+The header carries your name + roles on the left. The top-right account row carries the diver-search box (type a name to jump to that diver's profile), an **Inbox** link (every push notification + in-app banner sent to your account, kept so a missed phone push isn't lost), a **My Profile** link, and Sign Out.
+
+> **On a phone or tablet?** The dashboard adapts. The account row stacks under the welcome name, the tab strip becomes horizontally swipeable (no wrap), and the pulse strip turns into a single-line scrollable bar. Pulse popovers open on tap rather than hover.
 
 Below the header sits the **Pulse strip** — a single line that reads cross-role activity at a glance:
 

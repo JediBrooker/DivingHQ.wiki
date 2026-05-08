@@ -108,6 +108,22 @@ Divers and judges **cannot** read the audit log — it's an integrity tool for o
 
 Audit rows are kept for 30 days by default (configurable via `purge_audit_logs(retention_days)` which runs on server boot). After the retention window, scoreboards and standings still work normally — only the per-row "who edited what when" history is pruned.
 
+### Long-term archive
+
+For legal disputes / compliance reviews that need history older than 30 days, the operator has two paths:
+
+1. **Streaming CSV export.** `GET /api/audit/export.csv?kind=scores|roles|activity&from=<iso>&to=<iso>&org_id=<uuid>` returns the full date-range as CSV with no row cap. Org-admin gated; sysadmin can scope across orgs via the `org_id` query param. The Audit Log view's per-tab CSV button uses the same data shape but only for the rows currently loaded in the page (capped at 100 per request).
+
+2. **Daily snapshot job.** When `AUDIT_SNAPSHOT_DIR=/path/to/audit-archives` is set in the server's `.env`, the server's bootChecks (which runs the daily purge) writes the past 24 h of all three audit tables to JSONL files in that directory BEFORE the purge runs. One file per table per day:
+
+    ```
+    /path/to/audit-archives/score_audit_2026-03-14.jsonl
+    /path/to/audit-archives/role_audit_2026-03-14.jsonl
+    /path/to/audit-archives/audit_2026-03-14.jsonl
+    ```
+
+    Push the directory to S3 / off-site backup via your own cron / systemd job — the server doesn't ship the rows anywhere on its own. Without `AUDIT_SNAPSHOT_DIR` set the snapshot is a no-op (dev / single-node deployments don't need it).
+
 ## Role Audit Log
 
 The role audit log lives **inside the User Manager drawer** — click any user's row, scroll down to the role audit history section.
@@ -129,9 +145,9 @@ Records are tracked at three levels:
 
 - **Personal** — per-diver, per `(dive_code, position, board_height)`. Auto-set on every score insert via `checkAndApplyRecords`.
 - **Club** — per-club; auto-set when a member breaks the club's existing best
-- **Federation** — same shape but federation-wide; **requires org admin sign-off** before it goes public
+- **Federation** — same shape but federation-wide; auto-set on the same trigger.
 
-A new federation record lands in `pending_federation_records` until an org admin approves it from the records page. This prevents a panel error or a one-off score correction from immediately publishing a "new national record" the audience would later see retracted.
+If a federation needs an approval workflow before publishing a national record (so a panel error or a one-off score correction doesn't immediately publish a "new national record" the audience would later see retracted), that's a future enhancement — see the project README's roadmap.
 
 ## System admin tasks
 

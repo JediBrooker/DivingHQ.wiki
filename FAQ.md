@@ -117,10 +117,6 @@ The composable shows a second chip only when the partner's country differs from 
 
 ## Records
 
-### "I broke a record but it's not showing on the federation page"
-
-Federation records require **org admin sign-off** before publishing. They land in `pending_federation_records` and stay there until an org admin approves them on the records page. Personal and club records auto-publish without sign-off.
-
 ### "An old record didn't update — my new score was higher"
 
 `checkAndApplyRecords` runs on every score insert AND on event finalise. Both paths compare against the current record. If neither updated:

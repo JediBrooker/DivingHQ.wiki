@@ -223,6 +223,24 @@ Confirm buttons are colour-coded by severity: cyan for routine actions (`Use cur
 
 After every async action lands, a **toast** at the bottom-centre of the screen confirms what just happened — `Roster imported: 12 divers added, 0 errors` / `Score correction saved` / `Late entry added — Avery Ueno scheduled in Round 1`. Failures show as a red error toast with the server message instead of disappearing silently. Success toasts auto-dismiss after a few seconds; you can also close any toast with the ✕ button.
 
+## Meets survive server restart
+
+Mid-meet state — the active diver pinned at the top of the scoreboard, any meet-hold reason, the on-hold-since timestamp — is now persisted to an `event_live_state` table as a write-through cache. In-memory reads stay fast (no DB hit per scoreboard render), but every set/clear writes through to Postgres in the background.
+
+What this buys the operator:
+
+- **A `pm2 reload` mid-event no longer blanks the scoreboard.** The Vue scoreboard reconnects on socket open and the server replays the persisted active-diver payload — same diver, same dive, same DD, same panel.
+- **A crash or container restart doesn't force the operator to re-pick the active diver.** Boot reads `event_live_state` back into the in-memory maps before sockets accept connections.
+- **A `meet_hold` survives the restart too.** If you'd paused the meet ("waiting on referee for redive") and the server restarted, the hold banner is still up when scoreboards reconnect.
+
+When an event is finalised (status moves to Completed), the live-state row is cleared automatically — no manual housekeeping.
+
+The only thing not persisted is the per-judge ephemeral entry — judges' typed-but-unsubmitted halfway scores live only in their browsers. Submitted scores have always been DB-backed; that didn't change.
+
+### Graceful shutdown
+
+`SIGTERM` and `SIGINT` (the signals `pm2 reload` and `Ctrl-C` send) are now trapped — the server stops accepting new HTTP, drains active connections, closes the Socket.IO layer, and finally closes the PG pool, with a 25-second deadline before forced exit. In-flight score submissions complete instead of returning 502 to the judge's browser.
+
 ## Operator tips
 
 - **Use Broadcast mode for the back-of-house projector.** Open the header `⋯` menu → **📺 Broadcast mode** to launch the chromeless projector view in a new tab (or paste `/control?broadcast=1` directly). Fonts scale up; the operator still drives from their own laptop.
