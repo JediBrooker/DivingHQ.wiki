@@ -24,10 +24,36 @@ The system administrator (the person who set up the DiveRecorder server) needs t
 
 ![Dashboard](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/dashboard.png)
 
-After signing in you land on `/dashboard`. Operator-class users (org admin / meet manager) see two sections:
+After signing in you land on `/dashboard`. The dashboard is a **role-aware home with a tabbed layout** — every part of it adapts to which roles your account holds.
 
-- **What needs your attention** — task-oriented cards at the top. Live events get a 🔴 red-tinted card linking straight to the Control Room with that event preselected; upcoming events sort by closest entries-close deadline ("entries close in 1 day"); federation-level pending work (role requests waiting for an org admin, new org registrations awaiting sysadmin approval) appears as purple cards. Header chips (`5 LIVE · 2 UPCOMING · 3 PENDING`) keep the count visible even when the section is collapsed. The fastest path to whatever the day's most urgent operator action is.
-- **Tile grid** — every surface the user can actually open. **Role-aware**: as an org admin you'll see the full set (Meet Manager, User Manager, Clubs, Teams, Score Audit, plus the diver-side Profile / Diver Portal tiles for your own account); divers see fewer tiles.
+The header carries your name + roles on the left. The top-right account row carries the diver-search box (type a name to jump to that diver's profile), a **My Profile** link, and Sign Out.
+
+Below the header sits the **Pulse strip** — a single line that reads cross-role activity at a glance:
+
+```
+3 LIVE · 2 UPCOMING · 5 PENDING · entries close 14d · 1 judging assignment
+```
+
+Whatever combination of those signals applies to your roles renders here, always visible regardless of which tab you're on. So a multi-role user (say, an org admin who's also a diver) sees their next meet's entries-close countdown even when looking at the Org Admin tab.
+
+Below the pulse strip, the **Tab strip** has one tab per role you hold plus a permanent **Other** tab for utility surfaces (Scoreboard & Results, Dive Directory, Compare Divers). Each tab badge-counts pending work in that role — `Judge 1`, `Coach 8`, etc.
+
+Each tab renders content scoped to that role:
+
+- **Org Admin** — *What needs your attention* cards (live events 🔴, upcoming events 📅 sorted by entries-close, pending role requests 👥) plus a 7-day **recent activity** feed (score corrections + role changes + event lifecycle events) plus a go-to grid of operator surfaces (Meet Manager, Control Room, User Manager, Audit Log, Clubs, Teams, Assign Judges).
+- **Meet Manager** — your events list (live first, then upcoming by entries-close, then 3 most-recent completed) plus a focused go-to grid (Meet Manager, Control Room, Assign Judges).
+- **Diver** — *Your next meet* hero card with the entries-close countdown and the dive-list-submitted state, plus a go-to grid (Submit Dive Sheets, My Profile, Compare Divers).
+- **Coach** — linked-divers count and a go-to into the Coach Dashboard.
+- **Judge** — your assigned events with status + judge slot.
+- **Referee** — link to the Sign-Off Codes page.
+- **Other** — Scoreboard & Results, Dive Directory, Compare Divers (always available).
+
+**Smart-pick** auto-selects the initial tab on first visit, in priority order:
+1. Any LIVE event AND you have an operator role → that operator tab.
+2. You're a diver with entries-close in less than 7 days → Diver tab.
+3. Pending governance work for an org admin → Org Admin tab.
+4. localStorage stamp from a prior visit (if still a valid tab for you).
+5. Fallback: most-privileged role you hold.
 
 > **Brand-new federation?** A first-run wizard kicks in automatically — see [§ 2a. First-run setup wizard](#2a-first-run-setup-wizard) below. If you've already created a club + an event (or dismissed it), you'll skip straight to the dashboard.
 
