@@ -24,7 +24,10 @@ The system administrator (the person who set up the DiveRecorder server) needs t
 
 ![Dashboard](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/dashboard.png)
 
-After signing in you land on `/dashboard`. The tile grid is **role-aware** — every user sees only the surfaces they're allowed to use. As an org admin you'll see the full set: Meet Manager, User Manager, Clubs, Teams, Score Audit, plus the diver-side Profile / Diver Portal tiles for your own account.
+After signing in you land on `/dashboard`. Operator-class users (org admin / meet manager) see two sections:
+
+- **What needs your attention** — task-oriented cards at the top. Live events get a 🔴 red-tinted card linking straight to the Control Room with that event preselected; upcoming events sort by closest entries-close deadline ("entries close in 1 day"). The fastest path to whatever the day's most urgent operator action is.
+- **Tile grid** — every surface the user can actually open. **Role-aware**: as an org admin you'll see the full set (Meet Manager, User Manager, Clubs, Teams, Score Audit, plus the diver-side Profile / Diver Portal tiles for your own account); divers see fewer tiles.
 
 ## 3. Add a few clubs (optional but realistic)
 
@@ -99,16 +102,24 @@ Add at least one referee to your federation (`User Manager` → grant `referee` 
 
 ## 9. Open the Control Room
 
-From the dashboard or the event row, click **Control Room**. This is the operator's cockpit during the meet.
+From the dashboard's "What needs your attention" panel, click your event's `Open Control Room →` card. (Alternatively, open Meet Manager and click the same primary button on the event's row, or navigate directly to `/control` and pick the event from the dropdown.) This is the operator's cockpit during the meet.
 
-Pre-meet, the centre column shows a coloured workflow button that walks you through four states:
+Pre-meet, the right column shows a four-step **stepper** above a colour-cycling button so you see the whole flow at a glance:
+
+```
+(1) Check-in ─── (2) Randomise ─── (3) Sign Off ─── (4) Start
+```
+
+Each step has a matching coloured action button beneath:
 
 1. **Red — Check In Divers.** Opens the check-in modal; tick everyone present, click Continue.
-2. **Orange — Randomise Dive Order.** Or skip if you've already manually arranged the order.
+2. **Orange — Randomise Dive Order.** Or skip with the *Use current order →* link if you've already manually arranged the order.
 3. **Yellow — Referee Sign Off.** A referee scans a QR code on the manager's screen with their phone (or taps a push notification, types a 6-digit handoff code, or enters credentials directly) to confirm the panel is valid.
 4. **Green — Start Event.** Flips status Upcoming → Live and broadcasts to all judges' phones.
 
-See [Running a Meet](Running-a-Meet) for the full operator playbook including hold/resume, score correction, late entries, and the auto-advance timer.
+Done steps tick green in the stepper as you progress, so a new operator never has to remember "what colour came after orange?".
+
+See [Running a Meet](Running-a-Meet) for the full operator playbook including hold/resume, score correction, late entries, the auto-advance timer, and the undo snackbar that catches misclicks (withdraw / finalise).
 
 ## 10. Watch the scoreboard
 

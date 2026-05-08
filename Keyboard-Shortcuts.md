@@ -15,7 +15,7 @@ DiveRecorder is built for fast operator hands. Most of the Control Room's flow c
 | **H** | Hold / Resume — pauses the meet, broadcasts an amber banner |
 | **L** | Leaderboard — flashes a full-screen top-5 standings overlay |
 
-The shortcuts only fire when you're **not** typing in a text field — type in the search box and arrow keys still navigate the box, not the queue.
+The shortcuts only fire when you're **not** typing in a text field — type in the search box and arrow keys still navigate the box, not the dive order.
 
 A **?** button at the right end of the bottom action row opens a popover listing every shortcut so a new operator doesn't have to memorise them. (Earlier versions had the same content rendered as inline chips beneath the Next Diver button; that's been moved behind the `?` to keep the canvas calm.)
 

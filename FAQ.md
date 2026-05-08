@@ -42,11 +42,11 @@ You're missing one of the four pre-meet steps. The button is gated on:
 2. Dive order randomised or manually set (orange → yellow)
 3. Referee sign-off (yellow → green)
 
-If you've skipped one (e.g. randomise) the workflow button stays the colour of the missing step. Click it to advance.
+If you've skipped one (e.g. randomise) the workflow button stays the colour of the missing step and the **stepper above it** highlights that step in cyan. Click the button (or address the missing step in the modal it opens) to advance.
 
 ### "I can't add a diver — entries closed"
 
-Past `entries_close_at`, divers can't self-submit lists. The meet manager has the **late-entry override** at the top of the Diver Queue panel (**+ Add**). It works after entries close.
+Past `entries_close_at`, divers can't self-submit lists. The meet manager has the **late-entry override** at the top of the Dive Order panel (**+ Add**). It works after entries close.
 
 ### "A judge isn't seeing the active diver update"
 

@@ -133,7 +133,11 @@ The same pattern works for **referees**, but a referee isn't on the panel — th
 
 ## Pre-meet checklist
 
-Before flipping the event to Live, the Control Room enforces a four-step pre-meet workflow:
+Before flipping the event to Live, the Control Room enforces a four-step pre-meet workflow surfaced as both a **stepper** (showing all four steps with completed ones ticked green) and a colour-cycling action button beneath it:
+
+```
+(1) Check-in ─── (2) Randomise ─── (3) Sign Off ─── (4) Start
+```
 
 1. **Red — Check In Divers** — opens the check-in modal so the operator can mark who actually showed up.
 2. **Orange — Randomise Dive Order** — operator can skip if they manually re-ordered; otherwise this writes a random `display_order` per diver.
