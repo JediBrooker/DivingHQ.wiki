@@ -26,8 +26,21 @@ The system administrator (the person who set up the DiveRecorder server) needs t
 
 After signing in you land on `/dashboard`. Operator-class users (org admin / meet manager) see two sections:
 
-- **What needs your attention** — task-oriented cards at the top. Live events get a 🔴 red-tinted card linking straight to the Control Room with that event preselected; upcoming events sort by closest entries-close deadline ("entries close in 1 day"). The fastest path to whatever the day's most urgent operator action is.
+- **What needs your attention** — task-oriented cards at the top. Live events get a 🔴 red-tinted card linking straight to the Control Room with that event preselected; upcoming events sort by closest entries-close deadline ("entries close in 1 day"); federation-level pending work (role requests waiting for an org admin, new org registrations awaiting sysadmin approval) appears as purple cards. Header chips (`5 LIVE · 2 UPCOMING · 3 PENDING`) keep the count visible even when the section is collapsed. The fastest path to whatever the day's most urgent operator action is.
 - **Tile grid** — every surface the user can actually open. **Role-aware**: as an org admin you'll see the full set (Meet Manager, User Manager, Clubs, Teams, Score Audit, plus the diver-side Profile / Diver Portal tiles for your own account); divers see fewer tiles.
+
+> **Brand-new federation?** A first-run wizard kicks in automatically — see [§ 2a. First-run setup wizard](#2a-first-run-setup-wizard) below. If you've already created a club + an event (or dismissed it), you'll skip straight to the dashboard.
+
+### 2a. First-run setup wizard
+
+The very first time an org admin lands on the dashboard with zero events and zero clubs, DiveRecorder redirects to `/setup` — a four-step wizard that gets a fresh federation productive in about five minutes:
+
+1. **Welcome** — what's coming next.
+2. **Create your first club** — name + an optional 3 – 6 char short code. Clicks through to a one-row club. (You can add more from the Clubs page later.)
+3. **Invite your people** — copy a registration link to share in Slack / email / WhatsApp. Anyone who follows it signs up under your federation; you approve their role from User Manager.
+4. **Build your first event** — opens Meet Manager with the New Event form ready.
+
+Each step is skip-able. A `Skip setup →` link at the top bails out entirely. The wizard persists a localStorage stamp so it doesn't redirect you again on the next visit, even if you skipped without completing.
 
 ## 3. Add a few clubs (optional but realistic)
 
@@ -113,13 +126,13 @@ Pre-meet, the right column shows a four-step **stepper** above a colour-cycling 
 Each step has a matching coloured action button beneath:
 
 1. **Red — Check In Divers.** Opens the check-in modal; tick everyone present, click Continue.
-2. **Orange — Randomise Dive Order.** Or skip with the *Use current order →* link if you've already manually arranged the order.
+2. **Orange — Randomise Dive Order.** Or skip with the *Use current order →* link if you've already manually arranged the order. Click opens a confirm dialog spelling out what'll happen.
 3. **Yellow — Referee Sign Off.** A referee scans a QR code on the manager's screen with their phone (or taps a push notification, types a 6-digit handoff code, or enters credentials directly) to confirm the panel is valid.
-4. **Green — Start Event.** Flips status Upcoming → Live and broadcasts to all judges' phones.
+4. **Green — Start Event.** Opens the **Pre-Flight Review modal** — a last-chance summary of the event you're about to broadcast: roster size, judge panel composition, referee status, and any warnings (synchro on a 5-judge panel, divers with incomplete dive lists, partial panel, missing referee). Click `▶ Go Live` to flip status Upcoming → Live; the spectator scoreboards start broadcasting immediately.
 
 Done steps tick green in the stepper as you progress, so a new operator never has to remember "what colour came after orange?".
 
-See [Running a Meet](Running-a-Meet) for the full operator playbook including hold/resume, score correction, late entries, the auto-advance timer, and the undo snackbar that catches misclicks (withdraw / finalise).
+See [Running a Meet](Running-a-Meet) for the full operator playbook including hold/resume, score correction with live preview, late entries, the auto-advance timer, the toast feedback strip (success / error notifications for every async action), and the undo snackbar that catches misclicks (withdraw / finalise).
 
 ## 10. Watch the scoreboard
 

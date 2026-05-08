@@ -140,15 +140,24 @@ Before flipping the event to Live, the Control Room enforces a four-step pre-mee
 ```
 
 1. **Red — Check In Divers** — opens the check-in modal so the operator can mark who actually showed up.
-2. **Orange — Randomise Dive Order** — operator can skip if they manually re-ordered; otherwise this writes a random `display_order` per diver.
+2. **Orange — Randomise Dive Order** — operator can skip if they manually re-ordered; otherwise this writes a random `display_order` per diver. The click opens a confirm modal listing what'll happen ("you can re-run randomise as many times as you like before sign-off").
 3. **Yellow — Referee Sign Off** — referee scans a QR on the manager's screen, taps a push notification, types a 6-digit handoff code, or enters credentials directly. All four paths confirm the panel is valid and write the same audit row.
-4. **Green — Start Event** — flips status Upcoming → Live and broadcasts to all judges' phones.
+4. **Green — Start Event** — opens the **Pre-Flight Review modal** before actually flipping the event Live. The modal is a last-chance summary of what's about to broadcast: roster size, judge panel composition, referee status, and a warnings list for anything that looks misconfigured (synchro on a 5-judge panel, divers with incomplete dive lists, partial panel, missing referee). Two buttons: `Not yet` returns to the workflow; `▶ Go Live` actually flips status Upcoming → Live and broadcasts to all judges' phones.
 
 See [Running a Meet](Running-a-Meet) for the operator's perspective.
+
+## Searching the events list
+
+Once your federation has run a season's worth of meets, the Meet Manager's "Your Events" panel piles up. A toolbar above the list keeps things scannable when there are 4+ events:
+
+- **Search box** — free-text match over event name, age group, venue, and (sysadmin view) org name.
+- **Status chips** — `All / Upcoming / Live / Completed`, each showing the per-status count. Click to filter; click `All` to clear.
+
+Filters compose with the existing sysadmin org filter. If the active filters hide everything, the empty state shows a `Clear filters` link so you don't get stuck on an empty list.
 
 ## Common pitfalls
 
 - **Forgetting to set the panel size for synchro.** A 5-judge synchro panel doesn't have an Exec A / Exec B / Sync split — the WA rule needs 9 or 11 judges. The Create Event form doesn't enforce this; you'll see judges scoring without role hints if you misconfigure.
 - **Setting `entries_close_at` in the past.** Divers can't submit. Meet manager has to use the late-entry override for every diver. Just leave it null while testing.
 - **Mixing teams across federations in a Team event.** All teams in a team event must belong to the same org. The UI filters this for you, but a direct API call won't.
-- **Forgetting the referee.** The yellow Sign Off step blocks Start Event until a referee authorises. Set them up before the meet day.
+- **Forgetting the referee.** The yellow Sign Off step blocks Start Event until a referee authorises. Set them up before the meet day. The Pre-Flight Review modal also flags this as a warning before the event flips Live, so you get a second chance.

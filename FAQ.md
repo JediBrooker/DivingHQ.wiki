@@ -18,6 +18,12 @@ SET password = crypt('new-password', gen_salt('bf'))
 WHERE username = 'admin';
 ```
 
+### "I just signed up as an org admin and the dashboard sent me to /setup — what is that?"
+
+The **first-run setup wizard**. New federations land on a dashboard with empty everything and no obvious starting point, so DiveRecorder auto-redirects fresh org admins (zero events AND zero clubs) to a four-step wizard: Welcome → Create your first club → Invite your people (with a copy-able registration link) → Build your first event. Each step is skip-able; the top-right `Skip setup →` link bails out entirely. The redirect doesn't fire on subsequent visits — a localStorage stamp remembers you've been there.
+
+If you got redirected to `/setup` and you'd rather not deal with it right now, click `Skip setup →`. You won't be redirected again.
+
 ### "Email isn't sending — registration didn't get a welcome message"
 
 Without `SMTP_HOST` set in `.env`, the email helpers silently no-op. Configure SMTP if you want welcomes / password resets / meet notifications:
@@ -44,6 +50,14 @@ You're missing one of the four pre-meet steps. The button is gated on:
 
 If you've skipped one (e.g. randomise) the workflow button stays the colour of the missing step and the **stepper above it** highlights that step in cyan. Click the button (or address the missing step in the modal it opens) to advance.
 
+### "I clicked Start Event and a modal popped up — what is this?"
+
+The **Pre-Flight Review** modal. It's a last-chance summary of what's about to broadcast: roster size, judge panel composition, referee status, plus warnings for anything that looks misconfigured (synchro on a 5-judge panel, divers with incomplete dive lists, partial panel, missing referee). Two buttons: `Not yet` returns to the workflow; `▶ Go Live` actually flips the event to Live. See [Running a Meet → Pre-Flight Review modal](Running-a-Meet#pre-flight-review-modal).
+
+### "Where did the Finalise Event button go mid-meet?"
+
+It's intentionally hidden during a Live meet that hasn't reached its last dive — having a prominent "Finalise" affordance always visible was misleading at the start of an event. You'll find it in the header `⋯` menu as `✓ Finalise event early…` if you genuinely need to cut a meet short (postponement, equipment failure). Once the last dive of the last round is scored, the prominent header **Finalise Event ✓** button reappears AND the centre-column Next Diver button morphs into `✓ Event Complete — Finalise & View Results`.
+
 ### "I can't add a diver — entries closed"
 
 Past `entries_close_at`, divers can't self-submit lists. The meet manager has the **late-entry override** at the top of the Dive Order panel (**+ Add**). It works after entries close.
@@ -60,13 +74,30 @@ If their pill is green but they're not seeing updates, the meet manager can veri
 
 ### "A score landed wrong — how do I fix it?"
 
-In the Control Room, click the dive's history card on the left column. The **Score Correction** modal opens with editable per-judge scores and a required reason field. Enter the correct value + reason, click Apply. The change is audit-logged.
+In the Control Room, click the dive's history card on the left column. The **Score Correction** modal opens with editable per-judge scores and a required reason field. As you type the new score, a **live preview** shows the impact on the trim sum and dive points (with the WA × 0.6 synchro factor where applicable) — `Trim sum 27.0 → 24.5`, `Dive points 64.80 → 58.80 −6.00`. A note flags when the edit shifts which judge's score gets dropped from the trim. Enter the correct value + reason, click Apply. The change is audit-logged and a success toast confirms the save.
 
 ### "An entire round needs to be re-done"
 
 Open the **Adjust ▾** menu next to Prev → click **Re-Dive** (or press **R** without opening the menu). Wipes the current round's scores; the diver redives. The original attempt stays in the audit log with an "amended" marker.
 
 For a whole panel mistake (wrong judges seated, wrong dive code), open the audit log and contact your org admin — bigger corrections need a paper trail.
+
+### "I have 30+ events in Meet Manager — how do I find a specific one?"
+
+A **search box + status filter chips** appear above the events list once your federation has 4+ events:
+
+- The search box matches event name, age group, venue, and the linked meet name.
+- The chips (`All / Upcoming / Live / Completed`) filter by status; each chip shows the per-status count.
+
+Filters compose with the existing sysadmin org filter. If the active filters hide everything, the empty state shows a `Clear filters` link.
+
+### "What's the little popup that appears at the bottom of the screen after I do something?"
+
+A **toast notification**. After every async action (import roster, save score correction, add a late entry, finalise an event, …) a short popup appears at the bottom-centre of the screen confirming what happened — green for success, red for errors, cyan for info, amber for warnings. They auto-dismiss after a few seconds; click the ✕ to close immediately, or click `Undo` (when available) to reverse the action.
+
+### "The confirm dialogs look different from a regular browser confirm — why?"
+
+DiveRecorder replaced the browser's native `Are you sure?` popup with a styled modal that can spell out what'll actually happen — instead of just "OK / Cancel", you see a list of consequences ("results emails go out to N competitors", "historical scores stay intact"). The confirm button is colour-coded by severity: cyan for routine actions, amber for warnings, red for destructive ones. Esc cancels, Enter confirms.
 
 ### "The shot clock is wrong / running too long"
 

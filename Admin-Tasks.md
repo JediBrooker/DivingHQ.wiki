@@ -2,6 +2,17 @@
 
 This page covers everything an org admin (or system admin) does when they're NOT actively running a meet — managing users, clubs, teams, audit logs, and federation records.
 
+## What needs your attention
+
+The dashboard's "What needs your attention" strip surfaces federation-level pending work above the navigation tile grid so it doesn't get buried in User Manager:
+
+- **N role requests waiting** (org admin) — pending role requests across all your users. Click to jump straight into User Manager.
+- **N federations awaiting approval** (system admin only) — pending org registrations that need a sysadmin sign-off before they can sign in.
+
+Each pending source collapses to a single card rather than one card per request, so the strip doesn't balloon when the queue is deep. The exact count goes into the header summary chip (`5 LIVE · 2 UPCOMING · 12 PENDING`) so you can see queue depth at a glance even when the strip is collapsed.
+
+Pending cards use a **purple accent** so they read as a different domain from the red (live) and cyan (upcoming) event-state cards.
+
 ## User Manager
 
 `/users` — the central screen for managing your federation's users.

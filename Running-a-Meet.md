@@ -29,11 +29,23 @@ Done steps tick green; the active step glows cyan; future steps stay muted grey.
 | Step | Colour | What it does |
 |---|---|---|
 | 1. Check-in | **Red** | Opens the check-in modal. Tick everyone present, click Continue. Uncheck anyone who didn't show up — they're hidden from the start list. |
-| 2. Randomise | **Orange** | Writes a random `display_order` per diver. Skip with the *Use current order →* link if you've already manually arranged the order. |
+| 2. Randomise | **Orange** | Writes a random `display_order` per diver. Click opens a confirm modal listing what'll happen ("you can re-run randomise as many times as you like before sign-off"). Skip with the *Use current order →* link if you've already manually arranged the order. |
 | 3. Sign Off | **Yellow** | Opens the sign-off modal. The referee can authorise via push notification, scan a QR code on the manager's screen with their phone (auto-submits when they land), type a 6-digit handoff code into `/sign-off-codes` on their own device, or — fallback — type their credentials directly into the manager's laptop. All paths write the same audit row. |
-| 4. Start | **Green** | Flips status Upcoming → Live, broadcasts `state_update` to all judges' phones. |
+| 4. Start | **Green** | Opens the **Pre-Flight Review modal** (see below). The modal's `▶ Go Live` button is what actually flips status Upcoming → Live and broadcasts `state_update` to all judges' phones. |
 
 Each click is **idempotent** — re-clicking just re-runs the step. You can re-check in divers (a late arrival) and re-randomise as many times as you want, until the event goes Live. A small `↺ Reset` link backs out to step 1 if you need to walk the whole flow again.
+
+### Pre-Flight Review modal
+
+Before flipping the event Live, the green Start button opens a last-chance summary modal so the operator can verify what's about to broadcast. It pulls live state from the event configuration, the roster, and the judge panel, and lays it out in four sections plus a warnings list:
+
+- **Event** — type (Individual / Synchro / Team), board height, age group, total rounds.
+- **Roster** — `N divers checked in`, plus a list of any divers with incomplete dive lists (missing rounds or missing dive codes), capped at 5 with `+ N more` overflow.
+- **Panel** — `N of N judges seated`, with each judge's surname pinned to their slot (`J1 Singh`, `J2 Brooks`, …) so synchro sub-panel positions are obvious.
+- **Referee** — `Signed off ✓` or warning if missing.
+- **⚠ Worth a second look** — a list of warnings: synchro on a 5-judge panel (WA expects 9 or 11), N divers with incomplete dive lists, only X of Y judge slots filled, missing referee.
+
+Two buttons: **Not yet** returns to the workflow (you can fix whatever the warnings flagged); **▶ Go Live** flips the status. A success toast (`"Event Name" is Live — scoreboards broadcasting`) confirms the flip.
 
 ## During scoring
 
@@ -100,6 +112,7 @@ Click any completed dive card in the left column. The **Score Correction** modal
 
 - The list of judges and their original scores
 - An editable score field per judge
+- A **live preview** of the impact (see below)
 - A **Reason** text field (required)
 
 Pick a judge, edit their score, type a reason, click Apply. The change is **audit-logged** with:
@@ -110,9 +123,26 @@ Pick a judge, edit their score, type a reason, click Apply. The change is **audi
 - IP + user agent
 - Timestamp
 
+### Live preview of the correction's impact
+
+As you type the new score, a preview block recomputes on every keystroke so you see what the correction will actually do BEFORE you commit:
+
+```
+Judge 3       8.5  →  6.0
+Trim sum     27.0  → 24.5
+Dive points  × DD 2.4
+             64.80 → 58.80    -6.00
+```
+
+- **Judge row** shows the per-judge change.
+- **Trim sum** uses the same trim rule the live scoring uses (drop top + bottom for 5-judge panels, top 2 + bottom 2 for 9-judge, etc.).
+- **Dive points** multiplies the trim sum by DD (× 0.6 for synchro pairs per the WA rule). The coloured delta chip (`-6.00` red, `+1.20` green) reads at a glance.
+
+A small note appears when the edit shifts the trim selection (a different judge gets dropped) — that's the case where the trim sum can move by more than the operator might expect.
+
 The audit row is visible to org admins, referees, and system admins via `/events/<id>/audit` (also accessible from the **Audit Log** button on the event row in Meet Manager).
 
-The diver's totals + standings + records all recompute on the fly. The recap PDFs and archive views update automatically.
+The diver's totals + standings + records all recompute on the fly. The recap PDFs and archive views update automatically. A success toast (`Score correction saved`) confirms when the change reaches the server.
 
 ## Late entries
 
@@ -163,15 +193,35 @@ You can preview the leaderboard at any time with **L** or by clicking the **Top 
 
 ## Finalising the event
 
-When the last round is complete, the **Next Diver** button changes to **Finalise Event ✓**. Click it to:
+The Finalise Event button is **state-aware**:
 
-- Flip status Live → Completed
-- Re-run the records check (`checkAndApplyRecords`) — any new personal best, club record, or federation record is stamped
-- Switch the public scoreboard to recap mode (podium spotlight + full standings + dive-by-dive)
-- Make the event visible in the public Results Archive
-- Send the *"Results posted"* email to every competitor (if SMTP is configured)
+- **During pre-meet (Upcoming)** — hidden. The pre-meet workflow handles event start; "finalise" makes no sense before anything has happened.
+- **During Live mid-meet** — hidden from the header. Available via the `⋯` overflow menu as `✓ Finalise event early…` (amber-on-hover so the operator pauses before clicking) for the rare cases that warrant it: postponement, equipment failure, cut-short for safety.
+- **At the natural completion moment** — when the last dive of the last round is scored, the centre-column **Next Diver** button morphs into `✓ Event Complete — Finalise & View Results` AND the prominent header **Finalise Event ✓** button appears, so both affordances point at the same finalise.
+- **After Completed** — header button becomes `View Results` and re-opens the leaderboard recap.
+
+Clicking either Finalise affordance opens a confirm modal listing what'll happen:
+
+- Public scoreboard switches to recap mode (podium + full standings + dive-by-dive)
+- Event lands in the public Results Archive
+- "Results posted" emails go out to every competitor (if SMTP is configured)
+- Reversible by an org admin via Meet Manager → set status back to Live
+
+Click `Finalise & publish` to commit. A success toast confirms the recap is live, and an Undo snackbar (12 second window) at the bottom of the screen catches misclicks.
 
 Finalising is **reversible** by an org admin (open the event in Meet Manager → set status back to Live), but reversing means the audience-facing recap disappears until you re-finalise.
+
+## Confirm dialogs and toast feedback
+
+Every destructive or consequential action in the Control Room (and across the rest of the operator surfaces — Meet Manager, Clubs, Teams, User Manager, Dive Directory) opens a styled confirm modal rather than the browser's native `Are you sure?` popup. Each modal lists the actual side effects so the operator knows what they're committing to:
+
+- *Delete event?* — "All dives, scores, and the audit log for this event are deleted; personal bests / club records keyed off this event are recomputed from remaining data."
+- *Finalise event?* — "Public scoreboard switches to recap; results emails go out to N competitors; reversible by an org admin."
+- *Skip ahead with partial scores?* — "Only N of M judges have submitted; missing judges can still amend via score correction afterwards."
+
+Confirm buttons are colour-coded by severity: cyan for routine actions (`Use current order`), amber for warnings (`Move on`, `Reset workflow`), red for destructive ones (`Delete event`, `Delete club`).
+
+After every async action lands, a **toast** at the bottom-centre of the screen confirms what just happened — `Roster imported: 12 divers added, 0 errors` / `Score correction saved` / `Late entry added — Avery Ueno scheduled in Round 1`. Failures show as a red error toast with the server message instead of disappearing silently. Success toasts auto-dismiss after a few seconds; you can also close any toast with the ✕ button.
 
 ## Operator tips
 
