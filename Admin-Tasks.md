@@ -211,4 +211,5 @@ Without `SMTP_HOST` configured, all email helpers silently no-op. Registrations 
 - **Promoting a meet manager too late.** Until they have the role, they can't open the Control Room. Promote them at least the day before.
 - **Forgetting the referee.** The Sign Off step in the Control Room blocks Start Event without one — no referee, no Live event.
 - **Deleting a club mid-meet.** The UI prevents this (members must be reassigned first), but a direct API call could orphan users. Don't.
+- **Trying to delete an event with recorded scores.** The server refuses with `409 Refusing to delete: event has N recorded scores`. Cancel or finalise the event instead — the event row is the anchor for its audit trail and result history. (System admins can override with `?force=1` if there's a legitimate reason; the override is recorded in the audit log.)
 - **Suspending an org during an active meet.** The org status flip is immediate — judges and the scoreboard would lose access mid-event. Wait for the meet to complete.
