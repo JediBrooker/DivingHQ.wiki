@@ -2,16 +2,23 @@
 
 This page covers everything an org admin (or system admin) does when they're NOT actively running a meet — managing users, clubs, teams, audit logs, and federation records.
 
-## What needs your attention
+## The dashboard at a glance
 
-The dashboard's "What needs your attention" strip surfaces federation-level pending work above the navigation tile grid so it doesn't get buried in User Manager:
+The dashboard's **Pulse strip** is the operator's first signal of "what's happening across the federation right now". For org admins it surfaces three kinds of pending work — each as a clickable, hoverable chip:
 
-- **N role requests waiting** (org admin) — pending role requests across all your users. Click to jump straight into User Manager.
-- **N federations awaiting approval** (system admin only) — pending org registrations that need a sysadmin sign-off before they can sign in.
+- **`👥 N PENDING`** — pending role requests across all your users (and, for system admins, pending federation registrations awaiting approval). Hover the chip to see the requester names + which role they're asking for; click any one to jump straight into User Manager. Items older than 7 days get a red "overdue" pill so you can spot the stragglers in a long list.
+- **`🔴 N LIVE`** — events currently live across your federation. Hover to see the event names; click any to drop into the Control Room with that event preselected. The chip breathes gently while there are live events.
+- **`📅 N UPCOMING`** — events with status Upcoming, sorted by closest entries-close. Items with entries closing within 24 h get an amber "closing soon" pill.
 
-Each pending source collapses to a single card rather than one card per request, so the strip doesn't balloon when the queue is deep. The exact count goes into the header summary chip (`5 LIVE · 2 UPCOMING · 12 PENDING`) so you can see queue depth at a glance even when the strip is collapsed.
+The strip is socket-driven — counts update the moment something happens (an event flips Live, a new role request lands), and the affected chip flashes cyan so your eye lands on the change. A 30-second poll keeps everything in sync as a fallback.
 
-Pending cards use a **purple accent** so they read as a different domain from the red (live) and cyan (upcoming) event-state cards.
+For system admins, the strip also includes pending org registrations in the `👥 PENDING` count.
+
+The right edge of the strip carries an **activity ticker** — a single auto-cycling chip showing the most recent audit row across the federation (`⚡ Avery Ueno withdrawn from R3 · 2h ago` style). Click → opens the full [Audit Log](#).
+
+### Drilling deeper
+
+When a chip's count is more than a glance can absorb, click the chip itself (rather than a popover item) to switch to the **Org Admin tab**. That tab carries the same items as full attention cards — one card per live event, one per upcoming event, plus a 7-day recent-activity feed of every score correction, role change, and event-lifecycle audit row.
 
 ## User Manager
 

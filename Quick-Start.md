@@ -31,10 +31,20 @@ The header carries your name + roles on the left. The top-right account row carr
 Below the header sits the **Pulse strip** — a single line that reads cross-role activity at a glance:
 
 ```
-3 LIVE · 2 UPCOMING · 5 PENDING · entries close 14d · 1 judging assignment
+🔴 3 LIVE · 📅 2 UPCOMING · 👥 5 PENDING · 🤿 14 days until entries close · ⚖️ 1 judging assignment · 🎓 8 divers coaching · ⚡ Cameron Costa scored 7.5 in 2024 NZL Cup · 4s ago
 ```
 
 Whatever combination of those signals applies to your roles renders here, always visible regardless of which tab you're on. So a multi-role user (say, an org admin who's also a diver) sees their next meet's entries-close countdown even when looking at the Org Admin tab.
+
+The strip isn't just a static digest — it's interactive in three ways:
+
+- **Click a chip** → switches to that role's tab. `🔴 5 LIVE` jumps to Org Admin, `🤿 14 days` to Diver, `⚖️ 1` to Judge, etc.
+- **Hover (or keyboard-focus) a chip** → drops a popover listing the actual items behind the count. Each item is a clickable deep-link — hover `🔴 5 LIVE` and click any of the 5 event names to drop straight into the Control Room with that event preselected. Hover `👥 60 PENDING` to see who's requesting which role; click any one to land in User Manager.
+- **Urgency markers in popovers** — items closing within 24 h get an amber "closing soon" pill; role requests older than 7 days get a red "overdue" pill; live judge events get a red "live" pill. Lets you scan a 60-row popover and spot the 2 items that actually need attention now.
+
+The strip is **live** — counts update in real time via socket events when an event flips Live or finalises, when a new role request lands, when a score is corrected. Counts that change *flash cyan* so your eye lands on the change. The 🔴 LIVE chip *breathes* gently while there are live events. A 30-second poll keeps everything in sync as a fallback.
+
+The right edge carries an **activity ticker** (org admins) — a single auto-cycling chip showing the most recent audit row across the federation. Hover pauses the cycle; click jumps to the full Audit Log.
 
 Below the pulse strip, the **Tab strip** has one tab per role you hold plus a permanent **Other** tab for utility surfaces (Scoreboard & Results, Dive Directory, Compare Divers). Each tab badge-counts pending work in that role — `Judge 1`, `Coach 8`, etc.
 
