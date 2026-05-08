@@ -203,11 +203,37 @@ A foreign diver setting a personal best at your meet:
 
 - Meet manager / referee / score correction permissions — visiting federations don't get these.
 - The audit log perimeter — only your org admins / event managers can read it.
-- Judge assignment — international meets often credential foreign judges, but for now you assign judges from your own federation. (A foreign judge can be a participating-org diver if needed.)
+
+### Foreign judges + international panels
+
+When you assign judges via Assign Judges, the picker now pulls from every participating federation, not just yours. Each judge tile shows a country chip (e.g. **NZL**) so you can build a balanced international panel — typically 2 judges per country plus the referee. The save endpoint validates that every judge belongs to either your host org or one of the participating federations; if a judge somehow isn't on either, the save 400s with a pointer to add their federation first.
+
+### Notifications
+
+When you click **Invite** in the Federations modal, every org_admin in the invited federation receives an in-app banner + push notification (if they've subscribed). The notification deep-links to their Meet Manager view of the event. Same channel fires when a federation is removed (or self-withdraws), telling the host's admins their roster expectation just changed.
+
+### Country medal table
+
+Once any event in the meet has finalised with ≥2 distinct countries on the standings, the public recap automatically grows an Olympic-style country medal table card alongside the per-diver leaderboard — sorted by gold count, then silver, then bronze. Spectators see who topped the federation count without you doing anything extra.
+
+### Continental records
+
+Migration 037 added a fourth records scope alongside personal / club / federation. Each federation now has a **continent** field (`africa`, `americas`, `asia`, `europe`, `oceania`) — sysadmin sets this once per federation. When a diver whose home federation is classified sets a personal best, the dive is also compared against the continental record book. A junior setting an Oceania record at a Pacific Junior Champs now has a real place to land it; the records page (`/records/:slug`) gains a Continental tab.
+
+If your federation hasn't been classified yet, ask the sysadmin to set it.
 
 ### Removing a federation
 
 If a country withdraws before the event goes Live, click **Remove** on their row in the Federations modal. The button is destructive (red) — but it's safe: existing roster entries from their divers stay intact (they keep competing), and only NEW entries are blocked. The audit row records who removed whom.
+
+### Joining as a visiting federation
+
+If you're an org admin whose federation has been **invited** to a foreign-hosted event:
+
+1. The 🌐 INVITED pulse chip on your dashboard counts unaccepted invites.
+2. The event shows up in your normal Meet Manager listing (because your org is on the participating list). Use it to brief your divers, who will see the same event in their personal listings.
+3. Your divers can self-enter their dive lists exactly as they would for a domestic event — the host's `event_participating_orgs` row is your authorisation.
+4. To withdraw your federation entirely (e.g. travel ban, funding cut), open the event's overflow menu (⋯) → **Withdraw participation**. The host's admins get a notification. Existing dive lists from your divers stay intact — only NEW entries are blocked.
 
 ## Bulk operations
 
