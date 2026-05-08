@@ -179,6 +179,36 @@ Click any user → the drawer has a **Force Password Reset** button. The user's 
 
 System admins are the only ones who run database migrations — see the main [README](https://github.com/JediBrooker/DiveRecorder/blob/main/README.md) for the deploy script. The `/api/health` endpoint reports the current `schema_version`; an outdated version blocks new code paths.
 
+## Hosting an international meet
+
+When you want to run a competition that includes divers from other federations (Pacific Junior Championships, FINA Grand Prix stops, bilateral invitationals), you do NOT need to create shadow accounts for foreign divers in your own federation. The system supports multi-federation events out of the box:
+
+1. Create the event in Meet Manager as you normally would. The event belongs to your federation (host org) — that's still the authority for meet_manager / referee / score correction / audit log.
+2. Click the event's **⋯** overflow menu → **Federations…**.
+3. In the modal, pick another federation from the dropdown and click **Invite**. Repeat for every country sending divers. The host federation is implicit — don't add it.
+4. Once invited, divers from those federations can:
+   - See your event in their `/scoreboard` and Meet Manager listings (event_participating_orgs entry surfaces it).
+   - Self-submit a dive list via the standard entry flow (the diver picker, synchro-partner picker, and roster import all consult the participating list).
+5. The **🌐 International (N)** chip appears on the event row in Meet Manager so you can see at a glance which events are multi-federation. Click it to re-open the modal.
+
+### What happens to records
+
+A foreign diver setting a personal best at your meet:
+- ☑ Writes to **their** personal best history (their home federation's profile page reflects it).
+- ☑ Writes to **their home federation's** records book (not yours) — `lib/records.js` already keys federation records off `users.org_id`, so this just works.
+- ☑ Counts toward their home club's record book (if they belong to a club in their home federation).
+- ✗ Does NOT pollute your federation's records book with foreign holders.
+
+### What stays host-only
+
+- Meet manager / referee / score correction permissions — visiting federations don't get these.
+- The audit log perimeter — only your org admins / event managers can read it.
+- Judge assignment — international meets often credential foreign judges, but for now you assign judges from your own federation. (A foreign judge can be a participating-org diver if needed.)
+
+### Removing a federation
+
+If a country withdraws before the event goes Live, click **Remove** on their row in the Federations modal. The button is destructive (red) — but it's safe: existing roster entries from their divers stay intact (they keep competing), and only NEW entries are blocked. The audit row records who removed whom.
+
 ## Bulk operations
 
 A few bulk paths worth knowing about:
