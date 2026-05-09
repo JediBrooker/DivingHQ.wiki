@@ -67,7 +67,7 @@ The short code matters more than you'd think — it's the cyan pill that shows n
 
 ## Teams
 
-`/teams` — for FINA Team Event entries.
+`/teams` — for World Aquatics Team Event entries.
 
 - **List** — every team in your org, with member counts and a list of events the team is enrolled in
 - **+ New Team** — name + optional short code
@@ -181,7 +181,7 @@ System admins are the only ones who run database migrations — see the main [RE
 
 ## Hosting an international meet
 
-When you want to run a competition that includes divers from other federations (Pacific Junior Championships, FINA Grand Prix stops, bilateral invitationals), you do NOT need to create shadow accounts for foreign divers in your own federation. The system supports multi-federation events out of the box:
+When you want to run a competition that includes divers from other federations (Pacific Junior Championships, World Aquatics Grand Prix stops, bilateral invitationals), you do NOT need to create shadow accounts for foreign divers in your own federation. The system supports multi-federation events out of the box:
 
 1. Create the event in Meet Manager as you normally would. The event belongs to your federation (host org) — that's still the authority for meet_manager / referee / score correction / audit log.
 2. Click the event's **⋯** overflow menu → **Federations…**.

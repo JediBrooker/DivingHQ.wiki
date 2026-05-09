@@ -20,7 +20,7 @@ If you're up next, a pulsing cyan banner says **YOU'RE UP**. If there's still a 
 
 ### 2. Current standing
 
-Your rank in big italic cyan font with an `↑` or `↓` since the last refresh, your total points, and your gap to the leader. If you ARE the leader, the gap block flips to 🥇 — no negative numbers. The rank uses FINA-style tied-rank sharing: two divers on the same total both get the same rank, and the next rank skips by the size of the tie.
+Your rank in big italic cyan font with an `↑` or `↓` since the last refresh, your total points, and your gap to the leader. If you ARE the leader, the gap block flips to 🥇 — no negative numbers. The rank uses World Aquatics-style tied-rank sharing: two divers on the same total both get the same rank, and the next rank skips by the size of the tie.
 
 ### 3. What you need
 
@@ -77,7 +77,7 @@ Many youth events follow a section-based bulletin instead of a flat per-round ca
 
 1. A **section summary strip** above the rows. One row per section (`Voluntary`, `Optional`, …) showing:
    - **DD x.x / 7.6** — running total of your declared DD against the section's cap. Goes red when over.
-   - **n of m different groups picked** — how many distinct FINA groups (forward / back / reverse / inward / twist / armstand) you've used in that section vs. the section's `min_distinct_groups` requirement.
+   - **n of m different groups picked** — how many distinct World Aquatics groups (forward / back / reverse / inward / twist / armstand) you've used in that section vs. the section's `min_distinct_groups` requirement.
 2. A **violations panel** below the rows that lists every rule still failing in plain English — *"Voluntary: total DD 8.4 exceeds the 7.6 limit"*, *"Voluntary: needs 4 different groups, 3 used so far"*.
 
 The **Finalise & Submit** button stays disabled — and shows "Round rules not met" — until every violation clears. The server re-validates the same rules on submit, so even if the client is bypassed, a list that breaks the rules cannot land in the DB (`400 Dive list violates the event's round rules` with the same `violations[]` array).
@@ -142,7 +142,7 @@ Click **Customize** to pick which widgets show up. Catalog:
 - **Medal Counts** — gold / silver / bronze / finalist / 9th+ totals across your career
 - **Height Breakdown** — average + best score per board height, with bars
 - **Round-by-Round Form** — per-round average score, with an automatic insight ("you finish strong" / "you fade" / "even pacing")
-- **Score Quality Mix** — distribution of your dives across FINA categories (excellent / very good / good / satisfactory / deficient / unsatisfactory / failed)
+- **Score Quality Mix** — distribution of your dives across World Aquatics categories (excellent / very good / good / satisfactory / deficient / unsatisfactory / failed)
 - **DD Risk Profile** — average + max DD attempted, with how you score at the top end
 - **Go-To Dives** — most-attempted dives with avg + best
 - **Current Streak** — consecutive podiums or wins (auto-hides when you don't have one)

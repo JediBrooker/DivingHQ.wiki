@@ -182,7 +182,7 @@ A multiplier specific to each dive at each board height. Higher DD = harder dive
 
 ### Trim rule
 
-For panels of 5+, the highest and lowest scores are dropped before summing. For 9+, the top 2 and bottom 2 are dropped. For 11, top 3 and bottom 3. This is the FINA rule — it limits a single rogue judge's influence on a dive's points.
+For panels of 5+, the highest and lowest scores are dropped before summing. For 9+, the top 2 and bottom 2 are dropped. For 11, top 3 and bottom 3. This is the World Aquatics rule — it limits a single rogue judge's influence on a dive's points.
 
 ### Synchro sub-panels
 
@@ -200,7 +200,7 @@ Your highest dive points on a specific `(dive_code, position, board_height)` com
 
 The cyan-tinted block on the live scoreboard that tells the audience what the active diver needs from the panel to overtake the leaders. Rounded up to the next 0.5 because judges only score in halves. See [Scoreboard](Scoreboard).
 
-### FINA category
+### World Aquatics category
 
 The colour-coded score buckets the audience sees on per-judge tiles:
 

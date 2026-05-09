@@ -36,7 +36,7 @@ Click **+ New Event** from the Meet Manager toolbar to open the New Event modal.
 - **Gender** — Male / Female / Mixed. Used in filters and headings.
 - **Age Group / Division** — structured dropdown that composes a canonical string into `events.age_group`:
   - **Age Group** *(numeric ranges)*: 11 and under · 12/13 · 14/15 · 16-18 · Masters (with extra input for the range, e.g. "30-34", "M40+", "70+")
-  - **Junior (FINA Group)**: Group E · Group D · Group C · Group B · Group A
+  - **Junior (World Aquatics Group)**: Group E · Group D · Group C · Group B · Group A
   - **Open**
   - **Other** *(free text — escape hatch for federation-specific labels like "Para Class S1")*
 - **Board / Platform Height** — 1 m, 3 m, 5 m, 7.5 m, 10 m. Filters the dive directory so divers can't pick a 5132D off the 1 m springboard.
@@ -59,7 +59,7 @@ Click **+ New Event** from the Meet Manager toolbar to open the New Event modal.
 |---|---|---|
 | **Individual** | 5 / 7 / 9 / 11 | Standard event. Each diver dives once per round. |
 | **Synchro Pair** | 9 or 11 | World Aquatics synchro rule — exec A / exec B / sync sub-panels (see below). Two divers per entry. |
-| **Team** | 5 / 7 / 9 / 11 | FINA Team Event — multiple members per team, mix of individual and synchro dives across rounds. |
+| **Team** | 5 / 7 / 9 / 11 | World Aquatics Team Event — multiple members per team, mix of individual and synchro dives across rounds. |
 
 #### Synchro panels
 
@@ -133,7 +133,7 @@ Each section accepts:
 - **Label** — free text. Surfaces on the diver's portal and the violations panel ("Voluntary: total DD 8.4 exceeds the 7.6 limit").
 - **Rounds** — how many rounds belong to this section. Section 1 starts at round 1; section 2 picks up where section 1 ended.
 - **DD-sum cap** *(optional)* — sum of declared DD across the section's rounds must be ≤ this number.
-- **Min different groups** *(optional)* — minimum number of distinct FINA groups (forward / back / reverse / inward / twist / armstand) that must appear across the section's dives. Independent of `rounds`, so you can express both "5 dives from 5 different groups" (set rounds=5, min=5 — every dive distinct) and "5 dives drawn from at least 4 groups" (set rounds=5, min=4 — one group may repeat). Leave blank for no group constraint. Capped at 6 (the total number of FINA groups).
+- **Min different groups** *(optional)* — minimum number of distinct World Aquatics groups (forward / back / reverse / inward / twist / armstand) that must appear across the section's dives. Independent of `rounds`, so you can express both "5 dives from 5 different groups" (set rounds=5, min=5 — every dive distinct) and "5 dives drawn from at least 4 groups" (set rounds=5, min=4 — one group may repeat). Leave blank for no group constraint. Capped at 6 (the total number of World Aquatics groups).
 
 ### How divers see it
 

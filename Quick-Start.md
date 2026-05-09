@@ -113,7 +113,7 @@ Minimum to get an event running:
 - **Event Type** — Individual / Synchro Pair / Team
 - **Gender** — Male / Female / Mixed (used for filters and headings)
 - **Board / Platform Height** — 1 m, 3 m, 5 m, 7.5 m, 10 m
-- **Judge Panel Size** — 5 for individual; **9 or 11** for synchro (FINA rule)
+- **Judge Panel Size** — 5 for individual; **9 or 11** for synchro (World Aquatics rule)
 - **Number of Rounds** — typically 5 or 6 for a final, 3 for a trial
 
 Optional but useful:

@@ -19,7 +19,7 @@ For a multi-event meet, the **meet landing page** at `/meet/<id>` is a better en
 
 A three-column layout while the event is `Live`:
 
-- **Left column — Completed Dives.** Every scored dive in the event so far. Each card shows the diver, country chip, club affiliation (with team chip when in a team event), dive code + DD + description, and the per-judge scores with FINA category colour-coding. Synchro events show role-grouped panels (Exec A / Exec B / Sync). Filter by diver or round at the top.
+- **Left column — Completed Dives.** Every scored dive in the event so far. Each card shows the diver, country chip, club affiliation (with team chip when in a team event), dive code + DD + description, and the per-judge scores with World Aquatics category colour-coding. Synchro events show role-grouped panels (Exec A / Exec B / Sync). Filter by diver or round at the top.
 - **Centre column — Current Performer.** The active diver. Big diver name, country chip, dive code + DD + description, the live judge tile strip (each judge's score appears as it lands), the dive total when the panel completes, the **catch-up projection** (what the diver needs to overtake the leaders), and the Up Next list.
 - **Right column — Standings.** Live rankings; tabs to switch between **Final** (running totals) and **By Round** (per-round leader, with up/down movement arrows between rounds).
 
@@ -31,7 +31,7 @@ Once the meet manager finalises the event, the layout switches to a recap:
 
 - **Podium spotlight** — top three with diver name, club, total score, country chip
 - **Full standings** — every diver, their final total, club, podium medals
-- **Dive-by-dive breakdown** — grouped by diver, every dive with all judge scores, FINA-category coloured, dropped scores struck through
+- **Dive-by-dive breakdown** — grouped by diver, every dive with all judge scores, World Aquatics-category coloured, dropped scores struck through
 
 PDFs (program, start list, score sheet, results) and a CSV export are one click away from the recap header.
 

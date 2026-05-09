@@ -10,7 +10,7 @@ This page covers the full eight-hour day. If you're new, do the [Quick Start](Qu
 
 The Control Room is a three-column layout, deliberately pared back so only the things you need every dive are visible at rest. Anything occasional lives behind a small popover.
 
-- **Left column — Completed Dives.** Every scored dive in the event so far. Each card shows the diver's name + country chip, club affiliation, dive code + DD + description, and the per-judge scores with FINA category colour-coding. Click any card to open the **score correction** modal.
+- **Left column — Completed Dives.** Every scored dive in the event so far. Each card shows the diver's name + country chip, club affiliation, dive code + DD + description, and the per-judge scores with World Aquatics category colour-coding. Click any card to open the **score correction** modal.
 - **Centre column — Currently on Board.** A muted top line carries `Round X / Y · Diver N / N` with the 30-second shot clock anchored to the right. Beneath it, the big diver name dominates with the country chip and a small inline status pill (READY / DIVING / JUDGING — auto-cycled). Then the dive code + DD + description and the live judge tiles. The bottom action row reads `← Prev · Adjust ▾ · Next Diver → ▾ · ?` — Next Diver dominates as the primary affordance.
 - **Right column — Dive Order.** Up Next (next 3 by default, expandable), a **4-pip pre-meet stepper** above the colour-coded workflow button so the operator sees the whole flow at a glance, and **Top 5 Right Now** + **Dive Order** as collapsed accordions beneath. Click either caret to expand.
 
