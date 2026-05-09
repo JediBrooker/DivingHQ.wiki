@@ -255,6 +255,10 @@ After the H2H event is `Completed`:
 - **Seed Semi Final** button appears on the SF event. The 6 winners regroup (G1 winners → SF G1, G2 winners → SF G2). H2H scores carry forward via `events.score_carry_from`. Reverse-rank start order within group.
 - **Seed Final** button appears on the F event after SF completes. Top 2 per SF group → 4 finalists. **Scores reset** (per §3.2). Reverse-rank from SF.
 
+### Re-seeding safety
+
+Every seed endpoint (advance, seed-h2h, seed-semi, seed-final) refuses with a **409 error when the target event already has recorded scores**. This stops a scenario where an operator flipped a Live stage back to Upcoming and re-ran the seeding — the underlying `competitor_dive_lists → scores` foreign key would otherwise CASCADE-delete every scored round. If you genuinely need to start the stage over, clear the scores manually first (admin tooling) so the destruction is explicit, not silent.
+
 ### Modified change-of-dives window for the Final
 
 Per Appendix 3 §4.1, the F stage uses a **15-min lock with a 5-min buffer before start** (vs. the regular 30-min Article 6.7.3 default). When the SF completes, the F event's `dive_list_locks_at` is auto-stamped to `NOW() + 10 min`. The diver portal shows an aggressive amber MM:SS countdown banner so a Super Final F finalist doesn't miss the shorter deadline.
