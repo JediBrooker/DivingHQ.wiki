@@ -61,6 +61,16 @@ Type the first few characters of a dive code (e.g. `103`) and the autocomplete s
 
 If the event has per-round DD caps (common in junior events: "rounds 1 and 2 capped to DD 2.0"), a chip shows the cap above the row. Picking a dive that exceeds the cap is blocked — the row stays red until you change it.
 
+### Operator-prescribed dives
+
+Some events have specific dives pre-assigned by the meet manager — common in skills trials, certifications, and training fixtures. When you open such an event, the affected rows are **pre-filled and locked**:
+
+- The row shows the dive code, DD, description, plus a small `🔒 prescribed` tag.
+- Clicking the row doesn't open the picker — there's nothing to choose.
+- The submit-list endpoint re-checks server-side, so even if the client is bypassed, your list can't replace a prescribed dive.
+
+For mixed-board events the operator may also pin the **board** for a round without pinning the dive itself — in that case the placeholder reads *"Tap to select a 3m dive…"* and the picker filters to that height.
+
 ### Round-structure rules (multi-section bulletins)
 
 Many youth events follow a section-based bulletin instead of a flat per-round cap — Diving NSW's *"4 dives @ 7.6 + 4 dives unlimited"* is the canonical example. When the operator has configured one of these (see [Setting Up a Meet → Round-structure rules](./Setting-Up-a-Meet.md#round-structure-rules)), the dive picker grows two extras:

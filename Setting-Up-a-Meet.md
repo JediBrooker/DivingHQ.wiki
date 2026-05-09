@@ -27,7 +27,7 @@ A meet can stay empty — you'll attach events to it next. The meet's public lan
 
 ## Creating events
 
-The **New Event** form (left column of Meet Manager) has the following fields:
+Click **+ New Event** from the Meet Manager toolbar to open the New Event modal. The form has the following fields:
 
 ### Required
 
@@ -36,7 +36,7 @@ The **New Event** form (left column of Meet Manager) has the following fields:
 - **Gender** — Male / Female / Mixed. Used in filters and headings.
 - **Board / Platform Height** — 1 m, 3 m, 5 m, 7.5 m, 10 m. Filters the dive directory so divers can't pick a 5132D off the 1 m springboard.
 - **Judge Panel Size** — 5 (individual default) or **9 / 11** (synchro). The number of rounds the panel scores does **not** depend on this — every round goes through the same panel.
-- **Number of Rounds** — typically 5 – 6 for a senior final, 3 – 5 for a junior or trial event.
+- **Round dives** — at least one row. Each row is one round; click **+ Add Dive** for each round, or use **+ 5 / 6 / 8 rounds** quick-add to bulk-stamp slots. Pin a specific dive to a row (operator-prescribed: every diver must submit that dive in that round) or leave it blank (diver picks freely). For mixed-board events, each row also gets a per-slot height selector. See [Operator-prescribed round dives](#operator-prescribed-round-dives) below for the full flow.
 
 ### Optional
 
@@ -77,6 +77,33 @@ A team event is a single event entry where multiple members share a team. Each r
 2. From the event row, click **Manage Teams** → create one or more teams in the federation (or pick existing ones from `/teams`).
 3. Link each team to the event via **Add Team to Event**.
 4. Submit each team's bulk dive list — see [Running a Meet → Team events](./Running-a-Meet.md#team-events).
+
+## Operator-prescribed round dives
+
+Sometimes the meet manager wants every diver to dive the same thing in the same round — skills trials, certifications, novice fixtures, training meets where the operator just wants comparable scores across the field. Pin a specific dive to a round of the event:
+
+1. In the New Event modal, in the **Round dives** editor, click on an empty row's "Diver picks · click to pin a dive" placeholder.
+2. The autocomplete popover opens — type a dive code (e.g. `5132`) or part of the description, and pick from the matches.
+3. The row now shows the pinned dive (`5132D · DD 3.0`). Click the ↺ button on the row to unpin it back to "diver picks".
+4. Click **+ Add Dive** to add another row, or **+ 5 rounds** / **+ 6 rounds** / **+ 8 rounds** to bulk-add free slots.
+
+If the dive you need isn't in the directory, click **+ Add a new dive…** in the autocomplete popover. A sub-modal pops with the same fields as `/dive-directory` (code, height, position, DD, description). Submit it — the dive is added to your federation's directory and immediately bound to the row that opened the picker.
+
+For mixed-board events, each row gets an extra **height** selector: leave the dive free but pin the round to a particular board ("round 3 must be a 3m dive, but the diver picks which one").
+
+### How divers see prescribed dives
+
+When a diver opens the event in the [Diver Portal](./Diver-Portal.md):
+
+- **Pinned rounds** are pre-filled and locked. The row shows the dive code, DD, description, plus a small `🔒 prescribed` tag. Clicking the row does nothing.
+- **Free rounds with a height pin** show the placeholder "Tap to select a 3m dive…" and the picker filters to that height when opened.
+- **Free rounds with no pin** behave as today — the diver picks any valid dive at the event's height.
+
+Server-side enforcement is in `/api/competitor/submit-list`: a list whose round-N pick doesn't match the prescription is rejected with `400 Dive list violates the event's prescribed dives` and a `violations[]` array of plain-English strings (`"Round 2 is operator-prescribed; submit the assigned dive only"`).
+
+### Editing after the fact
+
+The Edit Event modal mirrors the same UI. You can re-pin / unpin dives, add or remove rounds, change per-slot heights, and adjust the round-rules sections at the same time. Saving sends an atomic PUT — the prescribed-dives table is replaced (or cleared, if you've removed every row), and the event's `total_rounds` is kept in sync.
 
 ## Round-structure rules
 
