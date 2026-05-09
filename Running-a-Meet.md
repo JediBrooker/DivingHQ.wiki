@@ -211,6 +211,74 @@ Click `Finalise & publish` to commit. A success toast confirms the recap is live
 
 Finalising is **reversible** by an org admin (open the event in Meet Manager → set status back to Live), but reversing means the audience-facing recap disappears until you re-finalise.
 
+## Diving World Cup Super Final
+
+The Super Final is the season-ending stage of the WA Diving World Cup ([Appendix 3 of the World Cup additional rules](https://world.aquatics.com/diving)). It replaces the regular Final with a three-stage knockout: **Head-to-Head → Semi Final → Final**. Each stage is its own event, linked together via `parent_event_id`.
+
+### Setting up the chain
+
+In Meet Manager, create three events with `event_format` set to:
+
+| Stage | event_format | total_rounds | Notes |
+|---|---|---|---|
+| Head-to-Head | `super_final_h2h` | 3 | 12 divers in 6 seeded pairs |
+| Semi Final | `super_final_semi` | 2 (W) / 3 (M) | 6 H2H winners regroup |
+| Final | `super_final_final` | 5 (W) / 6 (M) | 4 finalists, scores reset |
+
+Set the `parent_event_id` of each child to point at the prior stage. The Stop 1 final is the parent of the H2H stage.
+
+### Seeding Head-to-Head
+
+When the H2H event is `Upcoming` and the parent (Stop 1 final) is `Completed`, a **🥊 Seed Head-to-Head** button appears on the H2H event card. Click → modal previews the top-12 ranking with the per-federation cap (default 2 — adjustable; see Appendix 3 §1.4.2.1). Confirm and the server seeds:
+
+- 6 pairs by rank (12 vs 1, 11 vs 2, 10 vs 3, 9 vs 4, 8 vs 5, 7 vs 6).
+- Two physical groups: G1 = pairs (12,1), (9,4), (8,5); G2 = pairs (11,2), (10,3), (7,6).
+- Each diver gets 3 rounds populated from their parent submission.
+- Standard 30-min change-of-dives lock window per Article 6.7.3.
+
+Push notifications go out to all 12 advanced divers.
+
+### Scoring + tie-breaking H2H
+
+Score H2H normally — same Control Room flow as any individual event. The pair winners are computed automatically: each diver's 3-dive total is summed, higher total advances. **If a pair ties on total**, the Control Room **Dive-offs** panel surfaces a "Resolve tie" prompt:
+
+1. Click *New Dive-off* (or use the auto-suggest from the tied-pair list).
+2. Pick which dive each tied diver will redo (any of their previously-performed dives this stage).
+3. Enter the resulting scores after they dive.
+4. Pick the winner (auto-defaults to the higher score).
+5. Save → the dive-off result advances the winner. The dive-off itself **doesn't affect official scores** (Appendix 3 §6).
+
+### Seeding SF + F
+
+After the H2H event is `Completed`:
+
+- **Seed Semi Final** button appears on the SF event. The 6 winners regroup (G1 winners → SF G1, G2 winners → SF G2). H2H scores carry forward via `events.score_carry_from`. Reverse-rank start order within group.
+- **Seed Final** button appears on the F event after SF completes. Top 2 per SF group → 4 finalists. **Scores reset** (per §3.2). Reverse-rank from SF.
+
+### Modified change-of-dives window for the Final
+
+Per Appendix 3 §4.1, the F stage uses a **15-min lock with a 5-min buffer before start** (vs. the regular 30-min Article 6.7.3 default). When the SF completes, the F event's `dive_list_locks_at` is auto-stamped to `NOW() + 10 min`. The diver portal shows an aggressive amber MM:SS countdown banner so a Super Final F finalist doesn't miss the shorter deadline.
+
+### Synchro reserve replacement (pre-H2H only)
+
+Per Appendix 3 §5.1, if a Top-12 individual withdraws after the Team Leaders Meeting, the Control Room can pull a replacement from the same meet's synchronised events. Open the H2H event's **Synchro reserves** panel:
+
+- Lists eligible replacement divers in federation-priority order (highest synchro rank wins).
+- Federations that already have 2 individuals in the H2H event are filtered out.
+- Click *Replace [withdrawing diver] with [replacement]* and confirm.
+
+The replacement assumes the withdrawing diver's pair slot — all H2H matchups stay intact. The replacement uses their own previously-submitted dive list.
+
+### Final 1–12 ranking
+
+After the F event completes, the public scoreboard shows a merged 1–12 ranking that blends three stage sources per Appendix 3 §7:
+
+- **Positions 1–4** — Final stage scores (full dive list, fresh score)
+- **Positions 5–6** — H2H + SF cumulative
+- **Positions 7–12** — H2H scores only (3 dives)
+
+Within each tier, ties resolve via the standard WA tie-break (cumulative_total DESC, dives_desc DESC).
+
 ## Confirm dialogs and toast feedback
 
 Every destructive or consequential action in the Control Room (and across the rest of the operator surfaces — Meet Manager, Clubs, Teams, User Manager, Dive Directory) opens a styled confirm modal rather than the browser's native `Are you sure?` popup. Each modal lists the actual side effects so the operator knows what they're committing to:

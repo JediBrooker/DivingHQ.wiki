@@ -34,11 +34,17 @@ Click **+ New Event** from the Meet Manager toolbar to open the New Event modal.
 - **Event Name** — *"Women 3 m Springboard — Final"*. Shown in the scoreboard header and the printable program.
 - **Event Type** — see *Event types* below.
 - **Gender** — Male / Female / Mixed. Used in filters and headings.
-- **Age Group / Division** — structured dropdown that composes a canonical string into `events.age_group`:
-  - **Age Group** *(numeric ranges)*: 11 and under · 12/13 · 14/15 · 16-18 · Masters (with extra input for the range, e.g. "30-34", "M40+", "70+")
-  - **Junior (World Aquatics Group)**: Group E · Group D · Group C · Group B · Group A
+- **Age Group / Division** — structured dropdown that shows the WA Group letter alongside its age band, so the operator picks once and the mapping is visible. Composed into a canonical string in `events.age_group`:
+  - **Age Group (WA Article 13)**:
+    - **Group D — 11 and under** *(extends WA scheme down per common national-federation usage)*
+    - **Group C — 12/13** *(WA Article 13.3.1)*
+    - **Group B — 14/15** *(WA Article 13.2.1)*
+    - **Group A — 16-18** *(WA Article 13.2.2)*
+    - **Masters** *(with extra input for the range, e.g. "30-34", "M40+", "70+")*
   - **Open**
   - **Other** *(free text — escape hatch for federation-specific labels like "Para Class S1")*
+
+  Stored format is the canonical short form: *Junior Group A* / *Junior Group B* / *Junior Group C* / *Junior Group D* / *Open* / *Masters 30-34* / etc. Existing events with the older numeric strings (*11 and under*, *14/15* etc.) auto-decompose to the matching WA Group when re-opened in the Edit Event modal.
 - **Board / Platform Height** — 1 m, 3 m, 5 m, 7.5 m, 10 m. Filters the dive directory so divers can't pick a 5132D off the 1 m springboard.
 - **Judge Panel Size** — 5 (individual default) or **9 / 11** (synchro). The number of rounds the panel scores does **not** depend on this — every round goes through the same panel.
 - **Round dives** — at least one row. Each row is one round; click **+ Add Dive** for each round. Pin a specific dive to a row (operator-prescribed: every diver must submit that dive in that round) or leave it blank (diver picks freely). For mixed-board events, each row also gets a per-slot height selector. See [Operator-prescribed round dives](#operator-prescribed-round-dives) below for the full flow.

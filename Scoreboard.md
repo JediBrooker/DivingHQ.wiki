@@ -35,6 +35,15 @@ Once the meet manager finalises the event, the layout switches to a recap:
 
 PDFs (program, start list, score sheet, results) and a CSV export are one click away from the recap header.
 
+## Click any judge score to see the judge's analysis
+
+Every per-judge score chip on the scoreboard — live or recap, individual or synchro, current performer or completed-dives panel — is a clickable link to that judge's public analysis page.
+
+- **Hover** the chip and the tooltip shows the judge's identity: `J3 — Maria Schmidt · GER · Munich Diving Club`. If the chip's score was trimmed off the panel by the World Aquatics rule, that's noted on a second line. The third line tells you "Click to open judge analysis."
+- **Click** the chip and you land on `/judge-profile/<judge-id>` — the same public Judge Analysis page covered in [Judging](Judging#judge-analysis--how-am-i-tracking).
+
+The link works for anonymous spectators too — judge profiles are public by design ([Judging](Judging#judge-analysis--how-am-i-tracking) explains the transparency stance). It's the fastest way for a curious viewer to dig into a panel call: tap the chip, see whether the judge has a track record of scoring divers from country X higher than the panel kept-mean, or check their per-board-height bias.
+
 ## Catch-up projection
 
 The cyan-tinted block in the centre column tells the audience and the diver themselves what they need to overtake the leaders.

@@ -16,6 +16,7 @@ This wiki is the **user guide** — how to use the app for a meet. For setup, de
 | Drive scoring on the day | [Running a Meet (Control Room)](Running-a-Meet) |
 | Judge dives from a phone | [Judging](Judging) |
 | Watch a meet live (or on a venue projector) | [Scoreboard](Scoreboard) |
+| Check how a judge is tracking against the panel | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
 | Submit a dive list / view my analytics as a diver | [Diver Portal & Profile](Diver-Portal) |
 | Manage users, clubs, teams, audit logs | [Admin Tasks](Admin-Tasks) |
 | Look up a keyboard shortcut | [Keyboard Shortcuts](Keyboard-Shortcuts) |
