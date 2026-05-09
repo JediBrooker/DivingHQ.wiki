@@ -90,9 +90,9 @@ Real-world youth bulletins almost always specify the **shape** of a dive list, n
 To configure this, expand the **Round structure** editor in the New Event form:
 
 1. Set **Number of Rounds** to `8`.
-2. Click **Quick: 4 @ 7.6 + 4 unlimited** for one-click setup, or build it manually:
-   - **Section 1**: label `Voluntary`, rounds `4`, DD-sum cap `7.6`, ☑ Different groups
-   - **Section 2**: label `Optional`, rounds `4`, no DD cap, ☑ Different groups
+2. Click **+ Add section** twice and fill out:
+   - **Section 1**: label `Voluntary`, rounds `4`, DD-sum cap `7.6`, **Min different groups** `4`
+   - **Section 2**: label `Optional`, rounds `4`, no DD cap, **Min different groups** `4`
 
 The two section panels appear underneath the round-count field and the running `n / 8 rounds` total flips green once the section round-counts add up to the event's total. You can keep adding sections (e.g. a `3 + 2 + 3` split for a more complex format) as long as the section rounds sum to the event's total.
 
@@ -101,7 +101,7 @@ Each section accepts:
 - **Label** — free text. Surfaces on the diver's portal and the violations panel ("Voluntary: total DD 8.4 exceeds the 7.6 limit").
 - **Rounds** — how many rounds belong to this section. Section 1 starts at round 1; section 2 picks up where section 1 ended.
 - **DD-sum cap** *(optional)* — sum of declared DD across the section's rounds must be ≤ this number.
-- **Different groups** *(optional)* — every dive in the section must come from a distinct FINA group (forward / back / reverse / inward / twist / armstand).
+- **Min different groups** *(optional)* — minimum number of distinct FINA groups (forward / back / reverse / inward / twist / armstand) that must appear across the section's dives. Independent of `rounds`, so you can express both "5 dives from 5 different groups" (set rounds=5, min=5 — every dive distinct) and "5 dives drawn from at least 4 groups" (set rounds=5, min=4 — one group may repeat). Leave blank for no group constraint. Capped at 6 (the total number of FINA groups).
 
 ### How divers see it
 
@@ -119,13 +119,13 @@ Round rules ride on the `events.round_rules` JSONB column (migration 038). Shape
 ```json
 {
   "sections": [
-    { "label": "Voluntary", "rounds": 4, "dd_limit": 7.6, "require_different_groups": true },
-    { "label": "Optional",  "rounds": 4, "dd_limit": null, "require_different_groups": true }
+    { "label": "Voluntary", "rounds": 4, "dd_limit": 7.6, "min_distinct_groups": 4 },
+    { "label": "Optional",  "rounds": 4, "dd_limit": null, "min_distinct_groups": 4 }
   ]
 }
 ```
 
-Section round-counts must sum to the event's `total_rounds` or POST `/api/events` rejects the create up-front (`400 Section round counts sum to N, but the event has total_rounds = M`).
+Section round-counts must sum to the event's `total_rounds` or POST `/api/events` rejects the create up-front (`400 Section round counts sum to N, but the event has total_rounds = M`). `min_distinct_groups` must be an integer 1–6 and cannot exceed the section's `rounds`.
 
 If both `round_rules` *and* the legacy `dd_limit_rounds + dd_limit_value` flat-cap fields are set on the same event, `round_rules` wins — leave the legacy fields blank for new events.
 

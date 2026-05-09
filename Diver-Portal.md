@@ -67,8 +67,8 @@ Many youth events follow a section-based bulletin instead of a flat per-round ca
 
 1. A **section summary strip** above the rows. One row per section (`Voluntary`, `Optional`, …) showing:
    - **DD x.x / 7.6** — running total of your declared DD against the section's cap. Goes red when over.
-   - **n of m groups picked** — how many distinct FINA groups (forward / back / reverse / inward / twist / armstand) you've used in that section.
-2. A **violations panel** below the rows that lists every rule still failing in plain English — *"Voluntary: total DD 8.4 exceeds the 7.6 limit"*, *"Voluntary: round 3 repeats the Forward group (already used in round 1)"*.
+   - **n of m different groups picked** — how many distinct FINA groups (forward / back / reverse / inward / twist / armstand) you've used in that section vs. the section's `min_distinct_groups` requirement.
+2. A **violations panel** below the rows that lists every rule still failing in plain English — *"Voluntary: total DD 8.4 exceeds the 7.6 limit"*, *"Voluntary: needs 4 different groups, 3 used so far"*.
 
 The **Finalise & Submit** button stays disabled — and shows "Round rules not met" — until every violation clears. The server re-validates the same rules on submit, so even if the client is bypassed, a list that breaks the rules cannot land in the DB (`400 Dive list violates the event's round rules` with the same `violations[]` array).
 
