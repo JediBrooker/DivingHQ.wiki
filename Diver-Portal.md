@@ -61,6 +61,17 @@ Type the first few characters of a dive code (e.g. `103`) and the autocomplete s
 
 If the event has per-round DD caps (common in junior events: "rounds 1 and 2 capped to DD 2.0"), a chip shows the cap above the row. Picking a dive that exceeds the cap is blocked — the row stays red until you change it.
 
+### Round-structure rules (multi-section bulletins)
+
+Many youth events follow a section-based bulletin instead of a flat per-round cap — Diving NSW's *"4 dives @ 7.6 + 4 dives unlimited"* is the canonical example. When the operator has configured one of these (see [Setting Up a Meet → Round-structure rules](./Setting-Up-a-Meet.md#round-structure-rules)), the dive picker grows two extras:
+
+1. A **section summary strip** above the rows. One row per section (`Voluntary`, `Optional`, …) showing:
+   - **DD x.x / 7.6** — running total of your declared DD against the section's cap. Goes red when over.
+   - **n of m groups picked** — how many distinct FINA groups (forward / back / reverse / inward / twist / armstand) you've used in that section.
+2. A **violations panel** below the rows that lists every rule still failing in plain English — *"Voluntary: total DD 8.4 exceeds the 7.6 limit"*, *"Voluntary: round 3 repeats the Forward group (already used in round 1)"*.
+
+The **Finalise & Submit** button stays disabled — and shows "Round rules not met" — until every violation clears. The server re-validates the same rules on submit, so even if the client is bypassed, a list that breaks the rules cannot land in the DB (`400 Dive list violates the event's round rules` with the same `violations[]` array).
+
 ### Synchro entries
 
 For synchro events, the form includes a **Synchro Partner** picker at the top. Type the partner's name; the autocomplete filters to fellow divers in your federation. Pick one and the partner_id is bound to every dive list row you submit.
