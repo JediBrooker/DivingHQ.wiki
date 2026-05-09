@@ -34,14 +34,19 @@ Click **+ New Event** from the Meet Manager toolbar to open the New Event modal.
 - **Event Name** — *"Women 3 m Springboard — Final"*. Shown in the scoreboard header and the printable program.
 - **Event Type** — see *Event types* below.
 - **Gender** — Male / Female / Mixed. Used in filters and headings.
+- **Age Group / Division** — structured dropdown that composes a canonical string into `events.age_group`:
+  - **Age Group** *(numeric ranges)*: 11 and under · 12/13 · 14/15 · 16-18 · Masters (with extra input for the range, e.g. "30-34", "M40+", "70+")
+  - **Junior (FINA Group)**: Group E · Group D · Group C · Group B · Group A
+  - **Open**
+  - **Other** *(free text — escape hatch for federation-specific labels like "Para Class S1")*
 - **Board / Platform Height** — 1 m, 3 m, 5 m, 7.5 m, 10 m. Filters the dive directory so divers can't pick a 5132D off the 1 m springboard.
 - **Judge Panel Size** — 5 (individual default) or **9 / 11** (synchro). The number of rounds the panel scores does **not** depend on this — every round goes through the same panel.
-- **Round dives** — at least one row. Each row is one round; click **+ Add Dive** for each round, or use **+ 5 / 6 / 8 rounds** quick-add to bulk-stamp slots. Pin a specific dive to a row (operator-prescribed: every diver must submit that dive in that round) or leave it blank (diver picks freely). For mixed-board events, each row also gets a per-slot height selector. See [Operator-prescribed round dives](#operator-prescribed-round-dives) below for the full flow.
+- **Round dives** — at least one row. Each row is one round; click **+ Add Dive** for each round. Pin a specific dive to a row (operator-prescribed: every diver must submit that dive in that round) or leave it blank (diver picks freely). For mixed-board events, each row also gets a per-slot height selector. See [Operator-prescribed round dives](#operator-prescribed-round-dives) below for the full flow.
+- **Round structure** — sits directly under Round dives so the operator's flow reads "pick the rounds, then group them". Same editor described in [Round-structure rules](#round-structure-rules).
 
 ### Optional
 
 - **Meet** — drop-down listing your federation's meets. Pick one to bundle this event into a meet. Leave as "Standalone (no meet)" for one-off events.
-- **Age Group / Division** — free text. Use whatever your federation calls it: `U14`, `Open`, `Masters 30 – 34`, `Para`. Surfaces in the scoreboard header and the printable program.
 - **Mixed-board event** — check if a single event mixes platform heights (rare but supported, e.g. a "Skills Trial" with one round each at 1 m / 3 m / 5 m). Each diver-round row gets its own height.
 - **Per-round DD limits** — common in junior events. Cap rounds 1 – N to a max DD (e.g. "rounds 1 and 2 capped to DD 2.0"). Diver-side validation refuses lists that exceed the caps.
 - **Round structure rules** — for bulletins like Diving NSW's *"4 dives @ 7.6 + 4 dives unlimited"*, see [Round-structure rules](#round-structure-rules) below.
@@ -155,6 +160,23 @@ Round rules ride on the `events.round_rules` JSONB column (migration 038). Shape
 Section round-counts must sum to the event's `total_rounds` or POST `/api/events` rejects the create up-front (`400 Section round counts sum to N, but the event has total_rounds = M`). `min_distinct_groups` must be an integer 1–6 and cannot exceed the section's `rounds`.
 
 If both `round_rules` *and* the legacy `dd_limit_rounds + dd_limit_value` flat-cap fields are set on the same event, `round_rules` wins — leave the legacy fields blank for new events.
+
+## Suggested templates (World Aquatics-aligned)
+
+Inside the New Event modal, between the saved-template strip and the form, a **Suggested templates** panel surfaces ready-made starting points pulled from `src/lib/standard-templates.js`. The list filters live by your current Gender + Age Group selection, so the panel only shows templates that match.
+
+What ships:
+
+- **Senior / Open Individual** — Men 1m / 3m / 10m and Women 1m / 3m / 10m. Round counts (6 / 5) and "different groups" rule match World Aquatics conditions; no DD limit.
+- **Senior / Open Synchro** — Men 3m / 10m (6 dives, 2 voluntary at DD ≤ 4.0 sum + 4 optional) and Women 3m / 10m (5 dives, same voluntary + 3 optional).
+- **Junior Group A (16–18)** — Boys / Girls 1m / 3m / 10m. Structurally identical to Senior Open per the WA Junior Championships rule book.
+- **Junior Group B (14–15)** — Boys / Girls 1m / 3m. Reflects the canonical Diving NSW *"4 voluntary @ 7.6 + 4 optional"* youth bulletin.
+- **Junior Group C (12–13)** — Boys / Girls 1m. 5 dives, 5 different groups (DD caps left blank — add per bulletin).
+- **Junior Group D (11 and under)** — Boys / Girls 1m. 4 dives, 4 different groups.
+
+Click a template and the form populates: round_dives count, round_rules sections, judge panel size, height, and event type all set. You're free to tweak any field before clicking Create Event — the click "applies" the template, it doesn't lock it.
+
+> **Note on DD limits.** Junior conditions vary year-to-year and per host federation (Diving Australia, USA Diving, World Aquatics Junior Championships, etc.). The shipped templates intentionally reflect only the *structural* WA rules — round counts and minimum-distinct-groups requirements — and leave most DD caps blank. Layer your federation's current bulletin on top via the round-structure editor; save the customised result with **Save as template** so your org has a per-bulletin starting point next year.
 
 ## Event templates
 
