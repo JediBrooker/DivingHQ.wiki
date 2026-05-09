@@ -1,11 +1,46 @@
 # Diver Portal & Profile
 
-DiveRecorder has two diver-facing surfaces:
+DiveRecorder has three diver-facing surfaces:
 
 - **Competitor view** (`/competitor`) — submit a dive list for an upcoming event, save and re-use templates, watch the live scoreboard for events you're in.
+- **Meet day view** (`/me/meet/<eventId>`) — focused phone-deck experience while a meet is in progress: your next dive, current rank, what you need to score for gold/silver/bronze. See [Meet day view](#meet-day-view) below.
 - **Diver Profile** (`/profile/<id>`) — a public-ish dashboard with your career stats, personal bests, score-trend sparkline, and a customisable analytics panel.
 
-Both work on phone (most divers use phones) or desktop.
+All three work on phone (most divers use phones) or desktop.
+
+## Meet day view
+
+When an event you're entered in goes Live, the **Diver tab** of your dashboard surfaces a **Meet day · live now** card at the top. Tapping it lands on `/me/meet/<eventId>` — a focused, phone-first surface designed for the exact two minutes you have between drying off and walking up to the platform. No history, no analytics, no ads — just three things:
+
+### 1. Your next dive
+
+The first round on your list whose judges haven't all submitted. Shows the dive code (`201B`), full description, board height, and DD. A round pip in the corner tells you which round (`R2/5`).
+
+If you're up next, a pulsing cyan banner says **YOU'RE UP**. If there's still a queue, it counts down ("3 divers until you're up"). Pre-event, it just says "Pre-meet — entries still locking" so you don't miscount.
+
+### 2. Current standing
+
+Your rank in big italic cyan font with an `↑` or `↓` since the last refresh, your total points, and your gap to the leader. If you ARE the leader, the gap block flips to 🥇 — no negative numbers. The rank uses FINA-style tied-rank sharing: two divers on the same total both get the same rank, and the next rank skips by the size of the tie.
+
+### 3. What you need
+
+Three rows — Gold, Silver, Bronze — each with a colour-coded left border:
+
+- **Cyan = reachable.** "Need avg 6.5 from each judge on every remaining dive" tells you the per-judge score required if you score that exactly on every remaining dive. Rounded UP to the next 0.5 because judges only score in halves; a raw 5.2 isn't a possible judge score, but 5.5 is.
+- **Green = already achieved.** You're at or above that total — that medal is yours unless someone catches you.
+- **Grey = out of reach.** The gap is too big — even straight 10s on every remaining dive wouldn't close it. The page tells you so directly rather than rendering "Need avg 12.7" you can't actually score.
+
+The math is the same one the operator's Control Room and the audience scoreboard both use — so if a coach watching the spectator stream tells you "you need a 7.0," your page agrees.
+
+### Real-time updates
+
+The page subscribes to the event-room socket. Every score that lands and every change of active diver triggers a 250 ms-debounced refetch — your rank, total, and target math update without you having to refresh. If you lose wifi the data freezes; reconnecting catches you up automatically.
+
+### Pulled-out fast facts
+
+- The view 403s for divers who aren't entered in this event. The link in the dashboard CTA only appears when there's a Live event.
+- The "what you need" row uses your **next dive's DD as the proxy** for remaining-dives DD. If your next is a high-DD dive (3.4) the row reads more achievable than if it's a 1.6; that tracks with what's actually possible.
+- All three blocks use `clamp()` typography: 36-56 px on the dive code, 40-56 px on the rank. Designed for "deck distance" — readable at arm's length without zooming.
 
 ## Submitting a dive list
 
