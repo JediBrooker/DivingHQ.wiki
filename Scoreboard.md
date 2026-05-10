@@ -35,11 +35,28 @@ Once the meet manager finalises the event, the layout switches to a recap:
 
 PDFs (program, start list, score sheet, results) and a CSV export are one click away from the recap header.
 
+## Judge Ranking Analysis (Completed events)
+
+A collapsible card sits between the standings and the highlights panel on every Completed individual event. It answers the question: **"What would the standings have been if every judge on the panel had scored unanimously like this one judge?"**
+
+For each judge on the panel and each diver in the event the table shows:
+
+- The diver's **actual** rank + panel-trimmed total (the official result)
+- The rank that diver would hold in a hypothetical scenario where the whole panel scored exactly like one judge — one such column per judge on the panel
+
+Cells where a judge's hypothetical rank differs from the official rank by **two or more positions** are highlighted in cyan, so the columns that would have re-shuffled the podium jump out of the matrix at a glance. Hovering a cell shows the underlying hypothetical total and the rank delta; hovering a column header shows that judge's identity (`J3 — Maria Schmidt · GER`).
+
+**CSV / PDF export** buttons at the top of the section produce a federation-reporting-friendly artefact. The CSV carries one row per diver with `actual_rank`, `actual_total`, and `(rank, total)` columns for each judge; the PDF mirrors the on-screen matrix in landscape A4 form. Both endpoints are public — same transparency stance as the rest of the scoreboard.
+
+The analysis is **individual-events only** in v1. Synchro and team events don't render the section (the API returns 400 for them) — the hypothetical "one judge votes unanimously" doesn't map cleanly to a synchro 9-judge / 11-judge panel split.
+
+Loading the section the first time also enhances every score-chip tooltip elsewhere on the recap with the per-round rank that judge gave the diver (see "Click any judge score" below).
+
 ## Click any judge score to see the judge's analysis
 
 Every per-judge score chip on the scoreboard — live or recap, individual or synchro, current performer or completed-dives panel — is a clickable link to that judge's public analysis page.
 
-- **Hover** the chip and the tooltip shows the judge's identity: `J3 — Maria Schmidt · GER · Munich Diving Club`. If the chip's score was trimmed off the panel by the World Aquatics rule, that's noted on a second line. The third line tells you "Click to open judge analysis."
+- **Hover** the chip and the tooltip shows the judge's identity: `J3 — Maria Schmidt · GER · Munich Diving Club`. On Completed events the next line tells you where that judge ranked the diver in the round (e.g. `Ranked this dive 2nd of 12 in round 1`). If the chip's score was trimmed off the panel by the World Aquatics rule, that's noted on the next line. The final line tells you "Click to open judge analysis."
 - **Click** the chip and you land on `/judge-profile/<judge-id>` — the same public Judge Analysis page covered in [Judging](Judging#judge-analysis--how-am-i-tracking).
 
 The link works for anonymous spectators too — judge profiles are public by design ([Judging](Judging#judge-analysis--how-am-i-tracking) explains the transparency stance). It's the fastest way for a curious viewer to dig into a panel call: tap the chip, see whether the judge has a track record of scoring divers from country X higher than the panel kept-mean, or check their per-board-height bias.

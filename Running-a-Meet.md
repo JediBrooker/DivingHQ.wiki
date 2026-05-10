@@ -211,6 +211,14 @@ Click `Finalise & publish` to commit. A success toast confirms the recap is live
 
 Finalising is **reversible** by an org admin (open the event in Meet Manager → set status back to Live), but reversing means the audience-facing recap disappears until you re-finalise.
 
+### Judge Ranking Analysis button
+
+Once the event is Completed, a second pill appears in the Control Room header next to **View Results**: **Judge Ranking Analysis**. Click it to open a modal showing the diver-by-judge matrix described in [Scoreboard → Judge Ranking Analysis](Scoreboard#judge-ranking-analysis-completed-events): each row is a diver, the first column is the official rank + total, and one column per judge shows the rank that diver would have held if every judge on the panel had scored unanimously like that one judge. Cells where a judge's hypothetical rank differs from the official rank by two or more positions are highlighted in cyan, surfacing the columns that would have re-shuffled the standings.
+
+Inside the modal, dedicated **CSV** and **PDF** buttons export the same matrix for federation reporting.
+
+The button is **individual-events-only** in v1 — synchro and team events don't expose it because the "one judge votes unanimously" hypothesis doesn't translate to a synchro 9- or 11-judge sub-panel split (Exec A / Exec B / Sync).
+
 ## Diving World Cup Super Final
 
 The Super Final is the season-ending stage of the WA Diving World Cup ([Appendix 3 of the World Cup additional rules](https://world.aquatics.com/diving)). It replaces the regular Final with a three-stage knockout: **Head-to-Head → Semi Final → Final**. Each stage is its own event, linked together via `parent_event_id`.
