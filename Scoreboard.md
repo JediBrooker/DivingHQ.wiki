@@ -37,18 +37,20 @@ PDFs (program, start list, score sheet, results) and a CSV export are one click 
 
 ## Judge Ranking Analysis (Completed events)
 
-A collapsible card sits between the standings and the highlights panel on every Completed individual event. It answers the question: **"What would the standings have been if every judge on the panel had scored unanimously like this one judge?"**
+A card sits between the standings and the highlights panel on every Completed event — **individual, synchro pair, and team alike**. It answers the question: **"What would the standings have been if every judge on the panel had scored unanimously like this one judge?"**
 
-For each judge on the panel and each diver in the event the table shows:
+For each judge on the panel and each competing entity (diver, pair, or team — depending on event type) the table shows:
 
-- The diver's **actual** rank + panel-trimmed total (the official result)
-- The rank that diver would hold in a hypothetical scenario where the whole panel scored exactly like one judge — one such column per judge on the panel
+- The entity's **actual** rank + panel-trimmed total (the official result)
+- The rank that entity would hold in a hypothetical scenario where the whole panel scored exactly like one judge — one such column per judge on the panel, with the hypothetical total shown beneath the rank on a second line so the magnitude is visible without hovering
 
-Cells where a judge's hypothetical rank differs from the official rank by **two or more positions** are highlighted in cyan, so the columns that would have re-shuffled the podium jump out of the matrix at a glance. Hovering a cell shows the underlying hypothetical total and the rank delta; hovering a column header shows that judge's identity (`J3 — Maria Schmidt · GER`).
+Cells where a judge's hypothetical rank disagrees with the official rank are tinted cyan — **pale for a single-position swap** (a normal disagreement in a tight field), **brighter for two or more positions** (the kind that would have re-shuffled the podium). Hovering a cell shows the underlying hypothetical total and the rank delta; hovering a column header shows that judge's identity (`J3 — Maria Schmidt · GER`).
 
-**CSV / PDF export** buttons at the top of the section produce a federation-reporting-friendly artefact. The CSV carries one row per diver with `actual_rank`, `actual_total`, and `(rank, total)` columns for each judge; the PDF mirrors the on-screen matrix in landscape A4 form. Both endpoints are public — same transparency stance as the rest of the scoreboard.
+For synchro events each row is a pair (`Lead & Partner`); for team events each row is a team (named, no individual /profile link). For individual events the row label links straight through to the lead diver's `/profile`.
 
-The analysis is **individual-events only** in v1. Synchro and team events don't render the section (the API returns 400 for them) — the hypothetical "one judge votes unanimously" doesn't map cleanly to a synchro 9-judge / 11-judge panel split.
+The card is **expanded by default** so spectators see the matrix on first paint; the header still acts as a collapse toggle for anyone who wants a tighter view. The same payload that backs the table also feeds the score-chip tooltip enhancement elsewhere on the page (the "Ranked this dive Nth of M in round R" line).
+
+**CSV / PDF export** buttons at the top of the section produce a federation-reporting-friendly artefact. The CSV carries one row per entity with `actual_rank`, `actual_total`, and `(rank, total)` columns for each judge; the PDF mirrors the on-screen matrix in landscape A4 form. Both endpoints are public — same transparency stance as the rest of the scoreboard.
 
 Loading the section the first time also enhances every score-chip tooltip elsewhere on the recap with the per-round rank that judge gave the diver (see "Click any judge score" below).
 
