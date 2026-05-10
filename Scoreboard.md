@@ -91,7 +91,25 @@ For a back-of-house projector, append `?mode=broadcast` to the scoreboard URL or
 - Scales fonts up so a back-row spectator can read everything
 - Tints the background a deeper black for high-contrast projection
 
-Same content, optimised for distance viewing. The Control Room has its own broadcast toggle (`/control?broadcast=1`) for an operator's back-of-house view.
+Same content, optimised for distance viewing.
+
+### Multi-event broadcast (`/broadcast/all`)
+
+When a venue has **one projector but two pools running concurrently**, point the projector at `/broadcast/all` instead of a single event URL. The view auto-grids every currently-Live event:
+
+| Live events | Layout |
+|---|---|
+| 1 | Full screen |
+| 2 | 50/50 horizontal split |
+| 3 – 4 | 2 × 2 grid |
+| 5 – 6 | 3 × 2 grid |
+| 7+ | 4-column scroll |
+
+The list refreshes every 30 s so events that flip Live → Completed drop out and freshly-flipped events drop in automatically — no operator action required to re-arrange the grid.
+
+Each pane is the same `/scoreboard/<id>/broadcast` view we already ship, running in its own iframe with its own socket connection. Score updates flow live and independently per pane. The Control Room's **📺 Broadcast…** menu item (under the ⋯ menu) opens a chooser that includes a one-click "Audience broadcast — ALL Live events" option that opens this view in a new window, ready to drag onto the projector.
+
+The Control Room also has its own kiosk toggle (`/control?broadcast=1`) for the operator's own laptop, if the laptop IS the projector.
 
 ## Stream Overlay (for OBS)
 
