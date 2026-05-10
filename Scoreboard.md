@@ -107,7 +107,27 @@ When a venue has **one projector but two pools running concurrently**, point the
 
 The list refreshes every 30 s so events that flip Live → Completed drop out and freshly-flipped events drop in automatically — no operator action required to re-arrange the grid.
 
-Each pane is the same `/scoreboard/<id>/broadcast` view we already ship, running in its own iframe with its own socket connection. Score updates flow live and independently per pane. The Control Room's **📺 Broadcast…** menu item (under the ⋯ menu) opens a chooser that includes a one-click "Audience broadcast — ALL Live events" option that opens this view in a new window, ready to drag onto the projector.
+Each pane is the same `/scoreboard/<id>/broadcast` view we already ship, running in its own iframe with its own socket connection. Score updates flow live and independently per pane.
+
+#### Picking which events to broadcast
+
+`/broadcast/all` defaults to "everything Live right now." When the venue is running 3+ events but only 2 belong on the projector, the Control Room's **📺 Broadcast…** chooser opens an in-modal sub-picker that lists every Live event with a checkbox. Every Live event is ticked by default; untick what you don't want, then click **Open broadcast (N)** to launch the projector window. The chooser builds a URL of the form:
+
+```
+/broadcast/all?ids=evt-2,evt-4
+```
+
+The view intersects `?ids=` with the polled Live list, so:
+
+- Events outside the picked set never appear (even if Live)
+- Selected events that finish drop out naturally on the next 30 s poll
+- Newly-Live events do **not** auto-join the grid — the operator made an explicit choice; we respect it
+
+If every event in the picked subset finishes, the grid swaps to an "All selected events have finished" panel with a one-click **Show all Live events** rescue that strips the `?ids=` filter (newly-Live events will then join the grid as they appear).
+
+A small `operator-selected subset` badge sits next to the event count in the floating chrome whenever a subset filter is active, so a back-of-house viewer can tell at a glance whether they're looking at "everything" or a curated pick.
+
+If the operator ticks *every* Live event, the chooser drops the `?ids=` filter entirely so the resulting URL is the canonical `/broadcast/all` (newly-Live events still auto-join). The picker is skipped when there are 0 or 1 Live events — there's nothing to pick between.
 
 The Control Room also has its own kiosk toggle (`/control?broadcast=1`) for the operator's own laptop, if the laptop IS the projector.
 
