@@ -1,0 +1,261 @@
+# Features
+
+A scannable map of every feature in DiveRecorder, organised so the reader can answer "what can I do as a *<role>*?" and "what's available on the *<screen>*?" without scrolling through every page.
+
+The first section groups features **by persona** — pick your role to see what you can do. The second section groups the same features **by section of the app** — pick a screen if you already know which surface you're on. Every row links to the wiki page that explains it in detail.
+
+> **How to read this:** each row is one feature. "Where" is the wiki page the feature is documented on (with an anchor when relevant). Personas use the same names as [Roles & Permissions](Roles-and-Permissions). Sections match the wiki sidebar.
+
+---
+
+## By persona
+
+### 🌐 Spectator (no login required)
+
+| Section | Feature | Where |
+|---|---|---|
+| Public meet page | Browse a meet's hero, dates, venue, sponsor branding | [Scoreboard → Public meet landing page](Scoreboard#public-meet-landing-page) |
+| Public meet page | See visiting federations chip strip on international meets | [Scoreboard → Public meet landing page](Scoreboard#public-meet-landing-page) |
+| Public meet page | Click into any event for live broadcast or recap | [Scoreboard → Public meet landing page](Scoreboard#public-meet-landing-page) |
+| Public meet page | Download customisable program (PDF or CSV) | [Scoreboard → Program export](Scoreboard#program-export) |
+| Live scoreboard | Watch a 3-column live broadcast (completed dives · current performer · standings) | [Scoreboard → Live broadcast layout](Scoreboard#live-broadcast-layout) |
+| Live scoreboard | See the live judge-tile strip as each judge submits | [Scoreboard → Live broadcast layout](Scoreboard#live-broadcast-layout) |
+| Live scoreboard | Read the catch-up projection (what each diver needs to overtake) | [Scoreboard → Catch-up projection](Scoreboard#catch-up-projection) |
+| Live scoreboard | Switch standings between **Final** (running total) and **By Round** | [Scoreboard → Live broadcast layout](Scoreboard#live-broadcast-layout) |
+| Live scoreboard | Click any judge score chip → open that judge's public analysis | [Scoreboard → Click any judge score](Scoreboard#click-any-judge-score-to-see-the-judges-analysis) |
+| Live scoreboard | See the Hold / Resume banner when the meet is paused | [Scoreboard → Hold / Resume banner](Scoreboard#hold--resume-banner) |
+| Live scoreboard | See the Connection-lost banner if wifi drops (no silent stale data) | [Scoreboard → Connection-lost banner](Scoreboard#connection-lost-banner) |
+| Live scoreboard | "Add to home screen" — PWA install for faster reloads, resilient on flaky 4G | [Scoreboard → Spectator-side performance](Scoreboard#spectator-side-performance) |
+| Recap | View the podium spotlight + full standings + dive-by-dive breakdown | [Scoreboard → Recap layout](Scoreboard#recap-layout-completed-events) |
+| Recap | See the **Judge Ranking Analysis** matrix (per-judge hypothetical rankings) | [Scoreboard → Judge Ranking Analysis](Scoreboard#judge-ranking-analysis-completed-events) |
+| Recap | Download per-event PDFs (program, start list, score sheet, results) and CSV | [Scoreboard → Recap layout](Scoreboard#recap-layout-completed-events) |
+| Results Archive | Browse every completed meet — filter by country, year, height, club, status | [Scoreboard → Results Archive](Scoreboard#results-archive) |
+| Results Archive | Search across event name, org name, country | [Scoreboard → Results Archive](Scoreboard#results-archive) |
+| Results Archive | CSV export of the filtered list | [Scoreboard → Results Archive](Scoreboard#results-archive) |
+| Judge profile | Open any judge's public analysis page from a score chip | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
+| Diver profile | Open any diver's public profile (history + analytics widgets) | [Diver Portal → Diver Profile](Diver-Portal#diver-profile) |
+| Diver compare | Side-by-side compare any two divers | [Diver Portal → Compare two divers](Diver-Portal#compare-two-divers) |
+
+### 🏊 Diver
+
+| Section | Feature | Where |
+|---|---|---|
+| Meet day view | Phone-deck view of the diver's current state (next dive, queue position, rank, needs-to-score) | [Diver Portal → Meet day view](Diver-Portal#meet-day-view) |
+| Meet day view | Real-time round/rank/needs updates over socket | [Diver Portal → Real-time updates](Diver-Portal#real-time-updates) |
+| Dive list submission | Submit a per-round dive list before the entries-close deadline | [Diver Portal → Submitting a dive list](Diver-Portal#submitting-a-dive-list) |
+| Dive list submission | Honour per-round DD limits + operator-prescribed dives + section bulletins | [Diver Portal → Per-round DD limits](Diver-Portal#per-round-dd-limits) |
+| Dive list submission | Synchro pair entry (one diver submits, partner inherits) | [Diver Portal → Synchro entries](Diver-Portal#synchro-entries) |
+| Dive list templates | Save a dive list as a template; reuse on future events | [Diver Portal → Templates](Diver-Portal#templates) |
+| Profile | Headline stats (best total, recent finishes, current streak) | [Diver Portal → Diver Profile](Diver-Portal#diver-profile) |
+| Profile | 13-widget self-serve analytics dashboard (toggleable + drag-reorderable) | [Diver Portal → Self-serve analytics dashboard](Diver-Portal#self-serve-analytics-dashboard) |
+| Profile | Date-range filter on every analytics widget | [Diver Portal → Date range filter](Diver-Portal#date-range-filter) |
+| Profile | Export the whole dashboard as a PDF | [Diver Portal → Export Dashboard PDF](Diver-Portal#export-dashboard-pdf) |
+| Profile | Compare against another diver in a side-by-side view | [Diver Portal → Compare two divers](Diver-Portal#compare-two-divers) |
+| Profile | Cross-org browse — view any public profile across all federations | [Diver Portal → Cross-org browse](Diver-Portal#cross-org-browse) |
+| Profile | Public sharing — `/profile/<id>` URL for anyone | [Diver Portal → Public sharing](Diver-Portal#public-sharing) |
+| Profile | Grant a coach read-only access | [Diver Portal → Coach access](Diver-Portal#coach-access) |
+| Notifications | In-app inbox + push notifications (meet starting, results posted, reserve promoted, etc.) | [Admin Tasks → Notifications](Admin-Tasks#notifications) |
+| Auth | Sign in, forgot password, email verification | [FAQ → Authentication](FAQ#authentication) |
+
+### 🧑‍⚖️ Judge
+
+| Section | Feature | Where |
+|---|---|---|
+| Judging | Sign in, pick the active event, see the auto-advancing active diver | [Judging → The judge view](Judging#the-judge-view) |
+| Judging | Submit a score in half-point precision (10 → 0) | [Judging → Half-point precision](Judging#half-point-precision) |
+| Judging | Re-submit a corrected score during the same dive window | [Judging → Re-submitting a corrected score](Judging#re-submitting-a-corrected-score) |
+| Judging | Synchro sub-panel awareness (Exec A / Exec B / Sync) | [Judging → Synchro events](Judging#synchro-events) |
+| Judging | Hold / Resume banner with auto-pause of the input | [Judging → Hold / Resume](Judging#hold--resume) |
+| Judging | Connection drop handling (queue locally, sync when back) | [Judging → Connection drops](Judging#connection-drops) |
+| Judging | Privacy — scores stay anonymous on the live feed | [Judging → Privacy](Judging#privacy) |
+| Judge Analysis | Public analysis page (per-board height bias, country-correlation, dropped-score rate) | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
+| Judge Analysis | Date-range filter | [Judging → Date-range filter](Judging#date-range-filter) |
+| Judge Analysis | **Panel deviation** stat — how often you differ from the panel kept-mean per dive + per event | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
+
+### 🎯 Referee
+
+| Section | Feature | Where |
+|---|---|---|
+| Cut 3 sign-off | Type the 6-digit handoff code generated on the meet manager's device | [Admin Tasks → System admin tasks](Admin-Tasks) |
+| Cut 3 sign-off | Scan a QR code → land directly on `/sign-off-codes?code=…` (deep-link bounce through `/login`) | [Admin Tasks](Admin-Tasks) |
+| Score Audit Log | Open the Score Audit Log for any event in the federation | [Admin Tasks → Score Audit Log](Admin-Tasks#score-audit-log) |
+| Control Room | Optionally drive a meet from the Control Room (referee can run a meet too) | [Running a Meet](Running-a-Meet) |
+
+### 🎓 Coach
+
+| Section | Feature | Where |
+|---|---|---|
+| Linked diver access | Read-only view of every diver who granted access (their dashboard widgets, meet history) | [Diver Portal → Coach access](Diver-Portal#coach-access) |
+| Public profiles | Same cross-org browse as a diver | [Diver Portal → Cross-org browse](Diver-Portal#cross-org-browse) |
+| Compare | Side-by-side compare two divers | [Diver Portal → Compare two divers](Diver-Portal#compare-two-divers) |
+
+### 🎮 Meet manager
+
+| Section | Feature | Where |
+|---|---|---|
+| Meet setup | Create a meet bundle (name, dates, venue, sponsor logo + link, description) | [Setting Up a Meet → Creating a meet](Setting-Up-a-Meet#creating-a-meet-the-bundle) |
+| Meet setup | Create events (gender, age group, height, total rounds, judges, format) | [Setting Up a Meet → Creating events](Setting-Up-a-Meet#creating-events) |
+| Meet setup | Event types — individual, synchro pair (9 or 11 judges), team | [Setting Up a Meet → Event types](Setting-Up-a-Meet#event-types) |
+| Meet setup | Operator-prescribed round dives (lock specific dives per round) | [Setting Up a Meet → Operator-prescribed round dives](Setting-Up-a-Meet#operator-prescribed-round-dives) |
+| Meet setup | Round-structure rules — multi-section dive-list bulletins | [Setting Up a Meet → Round-structure rules](Setting-Up-a-Meet#round-structure-rules) |
+| Meet setup | Apply a World Aquatics-aligned template (one click) | [Setting Up a Meet → Suggested templates](Setting-Up-a-Meet#suggested-templates-world-aquatics-aligned) |
+| Meet setup | Save and reuse event templates | [Setting Up a Meet → Event templates](Setting-Up-a-Meet#event-templates) |
+| Meet setup | Multi-stage progression (prelim → semi → final, semi/final auto-seeded from advance) | [Setting Up a Meet → Multi-stage progression](Setting-Up-a-Meet#multi-stage-progression) |
+| Meet setup | Mixed-board events (1 m + 3 m, with per-row board height per dive) | [Setting Up a Meet → Mixed-board events](Setting-Up-a-Meet#mixed-board-events) |
+| Meet setup | CSV roster import | [Setting Up a Meet → CSV roster import](Setting-Up-a-Meet#csv-roster-import) |
+| Meet setup | Assign the judging panel + pick a referee | [Setting Up a Meet → Setting up the panel](Setting-Up-a-Meet#setting-up-the-panel) |
+| Meet setup | Pre-meet checklist (panel filled, referee picked, roster non-empty, dive lists submitted) | [Setting Up a Meet → Pre-meet checklist](Setting-Up-a-Meet#pre-meet-checklist) |
+| Meet setup | Search + status-filter the events list (Upcoming / Live / Completed) | [Setting Up a Meet → Searching the events list](Setting-Up-a-Meet#searching-the-events-list) |
+| Control Room | 3-column live operator layout (history · active diver · queue) | [Running a Meet → Layout](Running-a-Meet#layout) |
+| Control Room | Pre-Flight Review modal (last-chance roster / panel / referee / warnings summary) | [Running a Meet → Pre-Flight Review modal](Running-a-Meet#pre-flight-review-modal) |
+| Control Room | Set the active diver (any roster row, in any order) | [Running a Meet → Setting the active diver](Running-a-Meet#setting-the-active-diver) |
+| Control Room | Shot clock with reset / pause / extend (World Aquatics Article 8.5.5) | [Running a Meet → The shot clock](Running-a-Meet#the-shot-clock) |
+| Control Room | Auto-advance toggle (Manual / 5s / 10s / 15s after last judge submits) | [Running a Meet → Auto-advance](Running-a-Meet#auto-advance) |
+| Control Room | Hold / Resume meet (amber banner pushed to all clients) | [Running a Meet → Hold / Resume](Running-a-Meet#hold--resume) |
+| Control Room | Adjust ▾ — Failed Dive · Cap Score · Re-Dive (referee actions) | [Running a Meet → Referee actions](Running-a-Meet#referee-actions-adjust-) |
+| Control Room | Score correction modal with live preview of the impact on standings | [Running a Meet → Correcting a score](Running-a-Meet#correcting-a-score) |
+| Control Room | Late entries during a Live event | [Running a Meet → Late entries](Running-a-Meet#late-entries) |
+| Control Room | Withdraw / scratch a diver mid-meet | [Running a Meet → Withdrawing or scratching a diver](Running-a-Meet#withdrawing-or-scratching-a-diver) |
+| Control Room | Undo a misclick (one-tap rescue toast on every state change) | [Running a Meet → Undoing a misclick](Running-a-Meet#undoing-a-misclick) |
+| Control Room | Synchro event handling (role-segregated panel) | [Running a Meet → Synchro events](Running-a-Meet#synchro-events) |
+| Control Room | Team event handling | [Running a Meet → Team events](Running-a-Meet#team-events) |
+| Control Room | Round-end leaderboard pop ("Announce standings" prompt) | [Running a Meet → Round-end behaviour](Running-a-Meet#round-end-behaviour) |
+| Control Room | Finalise event (publishes recap + sends "results posted" emails) | [Running a Meet → Finalising the event](Running-a-Meet#finalising-the-event) |
+| Control Room | Open Judge Ranking Analysis modal on a Completed event | [Running a Meet → Judge Ranking Analysis button](Running-a-Meet#judge-ranking-analysis-button) |
+| Control Room | DWC Super Final flow — H2H / SF / F seeding, pair results, tie-break dive-offs | [Running a Meet → Diving World Cup Super Final](Running-a-Meet#diving-world-cup-super-final) |
+| Control Room | Synchro reserve replacement (pre-H2H only) | [Running a Meet → Synchro reserve replacement](Running-a-Meet#synchro-reserve-replacement-pre-h2h-only) |
+| Control Room | Confirm dialogs + toast feedback on every state change | [Running a Meet → Confirm dialogs and toast feedback](Running-a-Meet#confirm-dialogs-and-toast-feedback) |
+| Control Room | Survives server restart (active diver + meet hold rehydrate from `event_live_state`) | [Running a Meet → Meets survive server restart](Running-a-Meet#meets-survive-server-restart) |
+| Control Room | Operator keyboard shortcuts (←/→/Space/T/F/R/H/L + 1-9) | [Keyboard Shortcuts → Control Room](Keyboard-Shortcuts#control-room-control) |
+| Broadcast | Operator kiosk mode (`/control?broadcast=1`) | [Scoreboard → Broadcast mode](Scoreboard#broadcast-mode-venue-projector) |
+| Broadcast | Single-event audience broadcast in a new window | [Scoreboard → Broadcast mode](Scoreboard#broadcast-mode-venue-projector) |
+| Broadcast | Multi-event `/broadcast/all` auto-grid (with subset picker) | [Scoreboard → Multi-event broadcast](Scoreboard#multi-event-broadcast-broadcastall) |
+| Broadcast | Stream Overlay (transparent-background lower third for OBS) | [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs) |
+
+### 🏛️ Org admin
+
+Includes everything a meet manager can do, plus:
+
+| Section | Feature | Where |
+|---|---|---|
+| User Manager | List every user in the org with name + email + roles + clubs | [Admin Tasks → User Manager](Admin-Tasks#user-manager) |
+| User Manager | Click-row-to-edit any user | [Admin Tasks → Click-row-to-edit](Admin-Tasks#click-row-to-edit) |
+| User Manager | Grant / revoke roles (multi-role per user supported) | [Admin Tasks → Granting and revoking roles](Admin-Tasks#granting-and-revoking-roles) |
+| User Manager | Link a coach to a diver (or vice-versa) | [Admin Tasks → Coach ↔ Diver links](Admin-Tasks#coach--diver-links) |
+| Clubs | Create / edit / delete clubs (with short code + colour for chip rendering) | [Admin Tasks → Clubs](Admin-Tasks#clubs) |
+| Teams | Create teams + assign divers; per-team dive lists | [Admin Tasks → Teams](Admin-Tasks#teams) |
+| Score Audit Log | Read every score-related event for any meet in the federation | [Admin Tasks → Score Audit Log](Admin-Tasks#score-audit-log) |
+| Role Audit Log | Federation-wide log of role grants / revocations / promotions | [Admin Tasks → Role Audit Log](Admin-Tasks#role-audit-log) |
+| Federation records | Submit federation records for federation-wide tracking | [Admin Tasks → Federation records](Admin-Tasks#federation-records) |
+| International | Invite other federations to host or visit a meet | [Admin Tasks → Hosting an international meet](Admin-Tasks#hosting-an-international-meet) |
+| International | Country medal table on the meet recap | [Admin Tasks → Country medal table](Admin-Tasks#country-medal-table) |
+| Bulk operations | Bulk-promote reserves, bulk-update roster | [Admin Tasks → Bulk operations](Admin-Tasks#bulk-operations) |
+| Notifications | Send broadcast notifications to a federation (e.g. "meet starts in 24h") | [Admin Tasks → Notifications](Admin-Tasks#notifications) |
+| First-run | `/setup` wizard for brand-new federations | [Quick Start → 2a. First-run setup wizard](Quick-Start#2a-first-run-setup-wizard) |
+
+### 🛠️ System administrator
+
+Includes everything an org admin can do, **across every federation**, plus:
+
+| Section | Feature | Where |
+|---|---|---|
+| Federation approvals | Approve / suspend new federations on signup | [Admin Tasks → Approving new federations](Admin-Tasks#approving-new-federations) |
+| System records | Approve system-wide records (continental + global) | [Admin Tasks → Approving system-wide records](Admin-Tasks#approving-system-wide-records) |
+| Cross-org user lookup | Search any user in the platform | [Admin Tasks → Cross-org user lookup](Admin-Tasks#cross-org-user-lookup) |
+| Password reset | Force a password reset for any user | [Admin Tasks → Resetting a password](Admin-Tasks#resetting-a-password) |
+| Migrations | Apply / inspect schema migrations | [Admin Tasks → Migrations](Admin-Tasks#migrations) |
+| All-orgs audit filter | "All orgs" filter inside the audit log view | [Admin Tasks → Score Audit Log](Admin-Tasks#score-audit-log) |
+| Continental records | Approve and track continental records | [Admin Tasks → Continental records](Admin-Tasks#continental-records) |
+| Federation removal | Remove a federation (with safety checks for hosted meets) | [Admin Tasks → Removing a federation](Admin-Tasks#removing-a-federation) |
+
+---
+
+## By section
+
+### Auth & accounts
+
+| Persona | Feature | Where |
+|---|---|---|
+| Anyone | Register an account (or federation if first user) | [Quick Start → 1. Sign in or register](Quick-Start#1-sign-in-or-register-your-federation) |
+| Anyone | Email verification | [FAQ → Setup](FAQ#setup) |
+| Anyone | Forgot password / reset link | [FAQ → "I forgot my password"](FAQ#i-forgot-my-password) |
+| Anyone | "Log out everywhere" | [FAQ → "I need to log out everywhere"](FAQ#i-need-to-log-out-everywhere) |
+| Anyone | Two-factor authentication (TOTP) | [FAQ → Two-factor authentication?](FAQ#two-factor-authentication) |
+| Anyone | SSO / OAuth for org-managed federations | [Roles & Permissions](Roles-and-Permissions) |
+| Org admin | First-run `/setup` wizard | [Quick Start → 2a](Quick-Start#2a-first-run-setup-wizard) |
+
+### Meet setup
+
+See the [Meet manager](#-meet-manager) section above for the full list — meet creation, event configuration, event types, prescribed round-dives, round-structure rules, templates, multi-stage progression, mixed-board, CSV roster import, panel assignment, pre-meet checklist, events-list search/filter.
+
+### Running a meet (Control Room)
+
+See the [Meet manager](#-meet-manager) and [Referee](#-referee) sections above.
+
+### Judging
+
+See the [Judge](#-judge) section above.
+
+### Scoreboard (live + recap + archive)
+
+See the [Spectator](#-spectator-no-login-required) section above for the public surface; the [Meet manager](#-meet-manager) section for broadcast / kiosk options.
+
+### Diver Portal & Profile
+
+See the [Diver](#-diver) and [Coach](#-coach) sections above.
+
+### Admin Tasks
+
+See the [Org admin](#-org-admin) and [System administrator](#-system-administrator) sections above.
+
+### PDF + CSV exports
+
+| Persona | Feature | Where |
+|---|---|---|
+| Spectator | Meet program PDF (with optional dive lists, judges, timing estimate at 30/45/60s per dive) | [Scoreboard → Program export](Scoreboard#program-export) |
+| Spectator | Meet program CSV (same options, `section` column for filtering) | [Scoreboard → Program export](Scoreboard#program-export) |
+| Spectator | Per-event PDFs from the recap (program, start list, score sheet, results) | [Scoreboard → Recap layout](Scoreboard#recap-layout-completed-events) |
+| Spectator | Event results CSV (one row per dive) | [Scoreboard → Recap layout](Scoreboard#recap-layout-completed-events) |
+| Spectator | Per-diver score-sheet PDF | [Scoreboard → Recap layout](Scoreboard#recap-layout-completed-events) |
+| Spectator | Judge Ranking Analysis CSV + PDF | [Scoreboard → Judge Ranking Analysis](Scoreboard#judge-ranking-analysis-completed-events) |
+| Spectator | Results-Archive filtered CSV | [Scoreboard → Results Archive](Scoreboard#results-archive) |
+| Diver | Dashboard PDF (every enabled widget, with date-range filter applied) | [Diver Portal → Export Dashboard PDF](Diver-Portal#export-dashboard-pdf) |
+| Meet manager | Start list PDF (`/api/events/:id/start-list.pdf`) | [Setting Up a Meet → CSV roster import](Setting-Up-a-Meet#csv-roster-import) |
+
+### Notifications
+
+| Persona | Feature | Where |
+|---|---|---|
+| Diver | "Meet day reminder" push | [Admin Tasks → Notifications](Admin-Tasks#notifications) |
+| Diver | "Results posted" email when a meet is finalised | [Running a Meet → Finalising the event](Running-a-Meet#finalising-the-event) |
+| Diver | "You've been promoted into <event>" push when a reserve is promoted | [Running a Meet → Withdrawing or scratching a diver](Running-a-Meet#withdrawing-or-scratching-a-diver) |
+| Diver | Personal best alert | [Admin Tasks → Notifications](Admin-Tasks#notifications) |
+| Judge | "Assigned to <event>" push | [Admin Tasks → Notifications](Admin-Tasks#notifications) |
+| Org admin | "Federation invited to host <meet>" push | [Admin Tasks → Notifications](Admin-Tasks#notifications) |
+| All | In-app inbox (`/inbox`) listing every push + banner the user received | [Admin Tasks → Notifications](Admin-Tasks#notifications) |
+
+### Keyboard shortcuts
+
+| Persona | Feature | Where |
+|---|---|---|
+| Meet manager | Control Room shortcuts (←/→/Space/T/F/R/H/L/1-9) | [Keyboard Shortcuts → Control Room](Keyboard-Shortcuts#control-room-control) |
+| All | Browser-level shortcuts (Cmd+K command palette etc.) | [Keyboard Shortcuts → Browser-level shortcuts](Keyboard-Shortcuts#browser-level-shortcuts-worth-knowing) |
+
+### Performance + offline
+
+| Persona | Feature | Where |
+|---|---|---|
+| Spectator | PWA install — service-worker cache, chromeless launch, resilient on flaky 4G | [Scoreboard → Spectator-side performance](Scoreboard#spectator-side-performance) |
+| Spectator | Last-good-state-stays-painted on connection drop (no silent stale data) | [Scoreboard → Connection-lost banner](Scoreboard#connection-lost-banner) |
+| Spectator | Cached-data banner while a fresh refresh is in flight | [Scoreboard → Results Archive](Scoreboard#results-archive) |
+| Judge | Local score queue on connection drop, syncs when back online | [Judging → Connection drops](Judging#connection-drops) |
+| Meet manager | Live state survives a server restart | [Running a Meet → Meets survive server restart](Running-a-Meet#meets-survive-server-restart) |
+
+---
+
+## See also
+
+- [Roles & Permissions](Roles-and-Permissions) — the source of truth for what each role can / can't do
+- [Quick Start](Quick-Start) — register a federation and run your first meet in ten minutes
+- [FAQ & Troubleshooting](FAQ) — "why is X greyed out / not showing"
+- The main repository [README](https://github.com/JediBrooker/DiveRecorder/blob/main/README.md) — feature highlights and architecture

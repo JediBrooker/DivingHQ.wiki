@@ -11,6 +11,7 @@ This wiki is the **user guide** — how to use the app for a meet. For setup, de
 | Goal | Page |
 |---|---|
 | Sign up my federation and run my first meet | [Quick Start](Quick-Start) |
+| See every feature in the app, grouped by my role | [Features](Features) |
 | Understand who can do what in the app | [Roles & Permissions](Roles-and-Permissions) |
 | Configure events, panels, and rosters before a meet | [Setting Up a Meet](Setting-Up-a-Meet) |
 | Drive scoring on the day | [Running a Meet (Control Room)](Running-a-Meet) |

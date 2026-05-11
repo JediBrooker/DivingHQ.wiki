@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Quick Start](Quick-Start)
+- [Features](Features)
 - [Roles & Permissions](Roles-and-Permissions)
 - [Setting Up a Meet](Setting-Up-a-Meet)
 - [Running a Meet](Running-a-Meet)
