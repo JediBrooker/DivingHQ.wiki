@@ -148,7 +148,26 @@ If the event is part of a multi-event meet, the meet's public page at `/meet/<id
 - **Meet hero** — name, dates, venue, federation logo, optional sponsor branding
 - **Live / Upcoming / Completed counts** — at-a-glance status of how the meet is progressing
 - **Event grid** — every event in the meet, status pill, click-through to its scoreboard
-- **Printable program PDF** — one-click download of the full schedule, format, judges, age groups
+- **📄 Program export…** — opens a chooser modal for a printable / spreadsheet-friendly meet program (see below)
+
+### Program export
+
+The **📄 Program export…** button at the top of the meet landing page builds a customisable program. The event schedule (name, format, age group, gender, height, rounds, judges, scheduled time, competitor count, status) is always included; tick which optional sections to add, then download as **PDF** or **CSV**:
+
+| Optional section | What it adds |
+|---|---|
+| **Dive lists** | Every diver in start-order with their per-round dives (code · position · DD · description, with the board height surfaced on mixed-board events). Withdrawn divers and reserves are listed too so the printed program matches the live scoreboard's start list. |
+| **Judge panels** | Per-event panel — J-number, name, country. |
+| **Estimated event duration** | A per-event ETA + a meet-total summary at the end of the document. Pairs with a cadence picker — **30 s / 45 s / 60 s per dive** — to suit different federation pacing (tight 30 s for a shot-clocked meet, 60 s for a junior meet with deliberate warm-ups). The math is `competitor_count × total_rounds × seconds_per_dive` (synchro pairs counted as one dive); the document notes the figure excludes warm-ups, between-event resets, and ceremonies. |
+
+The **CSV** mirrors the PDF — same data, flat shape. Each row carries a `section` column (`event` / `judge` / `dive`) so a federation analyst can filter to just the rows they want and pivot. Backend endpoints:
+
+```
+GET /api/meets/:id/program.pdf?include=dive_lists,judges,timing&seconds_per_dive=45
+GET /api/meets/:id/program.csv?include=dive_lists,judges,timing&seconds_per_dive=45
+```
+
+Both endpoints are public — same transparency stance as the rest of the meet page. Omit `?include=` for the legacy schedule-only program.
 
 ## Results Archive
 
