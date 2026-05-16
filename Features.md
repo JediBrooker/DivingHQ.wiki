@@ -130,7 +130,8 @@ The first section groups features **by persona** — pick your role to see what 
 | Broadcast | Operator kiosk mode (`/control?broadcast=1`) | [Scoreboard → Broadcast mode](Scoreboard#broadcast-mode-venue-projector) |
 | Broadcast | Single-event audience broadcast in a new window | [Scoreboard → Broadcast mode](Scoreboard#broadcast-mode-venue-projector) |
 | Broadcast | Multi-event `/broadcast/all` auto-grid (with subset picker) | [Scoreboard → Multi-event broadcast](Scoreboard#multi-event-broadcast-broadcastall) |
-| Broadcast | Stream Overlay (transparent-background lower third for OBS) | [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs) |
+| Broadcast | Stream Overlay (chroma-key Browser Source for OBS / Streamlabs / vMix) | [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs--live-streaming-apps) |
+| Broadcast | In-app OBS setup wizard (Control Room → 📺 Broadcast → 🎬 Stream to OBS) with Copy URL + 5-step Browser Source recipe | [Scoreboard → Getting the URL from the Control Room](Scoreboard#getting-the-url-from-the-control-room) |
 
 ### 🏛️ Org admin
 

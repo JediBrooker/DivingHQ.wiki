@@ -103,6 +103,12 @@ DivingHQ replaced the browser's native `Are you sure?` popup with a styled modal
 
 It auto-starts at 30s when a new diver is set. Click the face to pause/resume, click ↻ to reset, or press T. If divers consistently need more time (warm-up between rounds, equipment), the operator can pause manually.
 
+### "Can I stream the scoreboard into OBS / our live broadcast?"
+
+Yes — the scoreboard ships with a built-in chroma-key overlay designed for OBS Studio, Streamlabs, vMix, Restream, Ecamm Live, or any tool that supports a Browser Source. No plugin or extra install.
+
+From the Control Room, open the header `⋯` menu → **📺 Broadcast…** and pick **🎬 Stream to OBS / live-streaming app…**. The panel shows the overlay URL for the current event with a one-click **Copy** button and a 5-step Browser Source recipe (add Browser Source → paste URL @ 1920×1080 → add Chroma Key filter → position → go live). See [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs--live-streaming-apps) for the full walkthrough including chroma-colour overrides for venues with green-spill lighting.
+
 ## Synchro events
 
 ### "Why does my synchro event need 9 or 11 judges?"

@@ -131,15 +131,57 @@ If the operator ticks *every* Live event, the chooser drops the `?ids=` filter e
 
 The Control Room also has its own kiosk toggle (`/control?broadcast=1`) for the operator's own laptop, if the laptop IS the projector.
 
-## Stream Overlay (for OBS)
+## Stream Overlay (for OBS / live-streaming apps)
 
-The header's **Stream Overlay** button gives you a transparent-background overlay perfect for compositing into a video feed:
+The scoreboard ships with a built-in **chroma-key overlay** view designed to drop straight into OBS Studio, Streamlabs Desktop, vMix, Restream Studio, Ecamm Live, or any broadcast tool that supports a Browser Source. No plugin to install, no separate server to run — the same page that drives the audience scoreboard renders a chroma-friendly version when you ask for it.
 
-- Lower-third strip with current performer + dive code + live judge scores
-- Auto-fades when no performer is on the board
-- Full-screen transitions for podium announcements
+### What the overlay looks like
 
-Drop the URL into an OBS Browser Source layer and key out the transparent regions.
+The overlay strips everything except the live scoring graphics:
+
+- Active diver block (name · country · dive code · DD) with live judge tiles as scores stream in
+- Compact top-3 leaderboard that auto-updates between dives
+- Vivid solid-colour background (default `#00ff44`, OBS standard green) for chroma keying
+- No header, footer, or page chrome of any kind
+
+The chroma colour is configurable via `?bg=<6-digit-hex>` — useful when stage lighting throws green spill onto the broadcast. Common alternatives: `?bg=ff00ff` (magenta), `?bg=0000ff` (blue).
+
+### URL shape
+
+```
+/scoreboard/<event-id>?overlay=1
+/scoreboard/<event-id>?overlay=1&bg=ff00ff
+```
+
+Same anonymous-friendly endpoint as the public scoreboard, just with the `overlay=1` query flag flipping the page into chroma-key mode.
+
+### Getting the URL from the Control Room
+
+The Control Room's **📺 Broadcast…** chooser surfaces this flow without you having to remember the URL shape. Open the header `⋯` menu → **📺 Broadcast…** and pick the **🎬 Stream to OBS / live-streaming app…** row. An inline sub-panel appears with:
+
+- The overlay URL for the currently-selected event, in a read-only field with a one-click **Copy** button
+- A **5-step Browser Source recipe** (see below)
+- A chroma-colour tip with the `&bg=<hex>` override example
+- A **Preview overlay ↗** button that opens the live overlay in a new tab so you can sanity-check it before going live
+
+The panel is event-aware: switch to a different event in the Control Room and the URL re-composes automatically.
+
+### OBS Studio: Browser Source setup
+
+The same five steps work in any tool with a Browser Source — the field names match across OBS Studio, Streamlabs Desktop, and Streamlabs OBS; vMix and Ecamm use very similar dialogs.
+
+1. **Open OBS Studio** (or your streaming tool of choice).
+2. **Add a Browser Source.** In the **Sources** panel click **+ → Browser**, name it `Scoreboard`, click OK.
+3. **Paste the overlay URL** into the **URL** field. Set **Width** to `1920` and **Height** to `1080`. Leave _Refresh browser when scene becomes active_ ticked so the overlay reconnects cleanly if you toggle scenes.
+4. **Add a Chroma Key filter.** Right-click the Browser Source → **Filters** → **+ → Chroma Key**. Set **Key Color Type** to **Green** (or **Custom Color** = `#00ff44` if you used the default). The background drops out, leaving just the scoreboard graphics floating on top of your camera feed.
+5. **Position and go live.** Drag the source to taste — bottom-third for active-diver lower-thirds, full-frame between dives for the leaderboard. The overlay re-renders in real time as the meet progresses; you don't need to refresh OBS between dives.
+
+### Tips
+
+- **Lock the source layer in OBS** once you've positioned it (right-click → **Lock**) so you can't accidentally drag it during a stream.
+- **One source, every event.** Updating the overlay URL when you switch events is a one-line change — copy the new URL from the Control Room's OBS panel, paste it into the same Browser Source's URL field, and you're done. No need to rebuild the filter stack.
+- **Use a different chroma colour** if your venue's lighting bleeds green. Magenta (`?bg=ff00ff`) is the most popular alternative — virtually no skin tone, costume, or pool deck pushes it.
+- **The overlay is anonymous-friendly** — the URL works without a login, so you can paste it into a streaming PC that isn't signed into DivingHQ. No tokens to manage.
 
 ## Public meet landing page
 
