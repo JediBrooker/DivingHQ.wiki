@@ -21,9 +21,37 @@ Required:
 Optional:
 
 - **Venue / location** — free text
-- **Sponsor name + logo URL + link** — surfaces in the meet's hero on the public landing page
+- **Description** — public meet blurb shown on the landing page
+- **Sponsor branding** — see below
 
 A meet can stay empty — you'll attach events to it next. The meet's public landing page is at `/meet/<id>`.
+
+## Sponsor branding
+
+A meet supports **multiple sponsor logos** (title sponsor + presenting sponsors + venue / apparel partners) with optional rotation during the live broadcast.
+
+Open the **[Edit]** button on a meet row in Meet Manager. The Edit Meet modal carries:
+
+- **Sponsor name** — plain-text "Powered by" used when no logo has been uploaded
+- **Sponsor link** — where the plain-text "Powered by" anchor goes (per-logo links override this)
+- **Sponsor logos** — upload as many as you like (PNG / JPEG / WebP / SVG, ≤1 MB each). Each row gets:
+   - drag-handle to reorder (the order is what shows in the rotation)
+   - alt-text + per-logo link URL
+   - trash button to remove
+- **Rotation cadence** — slider 0-60 seconds. `0` disables rotation (a single logo shows always); `>0` cycles through the uploaded logos at that interval during the broadcast.
+
+Uploaded images are auto-resized by the server (long edge ≤600 px) so a 4K source logo lands at ~80 KB. SVGs are passed through untouched. Image bytes are stored inline in the database — backups capture them automatically; LAN deployments don't need a separate `uploads/` mount.
+
+The same sponsor manager is reachable from the Control Room's `⋯ → 🎨 Sponsor branding…` menu so the operator can swap a logo mid-meet without leaving the Control Room (e.g. a late-arriving "this session brought to you by Speedo" deal).
+
+Where the logos render:
+
+- **Public meet landing page** (`/meet/<id>`) — inline "Powered by" strip, all logos rendered side-by-side
+- **Live scoreboard / kiosk broadcast** (`/scoreboard/<id>` and `/scoreboard/<id>/broadcast`) — small tile in the bottom-right corner, rotating at the cadence you set
+- **OBS stream overlay** (`?overlay=1`) — composite-friendly version of the rotating tile, sized to chroma-key cleanly alongside the active-diver block
+- Recap layouts are intentionally **not** branded — sponsorship on a results page reads as gauche
+
+Pre-migration meets that carried a single external `sponsor_logo_url` keep rendering via a legacy fallback path; upload a new logo from the Edit Meet modal to replace it.
 
 ## Creating events
 
