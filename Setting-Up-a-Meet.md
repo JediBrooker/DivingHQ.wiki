@@ -1,13 +1,13 @@
 # Setting Up a Meet
 
-A "meet" in DiveRecorder is a bundle of one or more **events**. The terminology mirrors World Aquatics:
+A "meet" in DivingHQ is a bundle of one or more **events**. The terminology mirrors World Aquatics:
 
 - **Meet** — the calendar fixture (e.g. *"2026 New Zealand Nationals — 10–12 March"*). Has a name, dates, venue, optional sponsor logo, and zero or more events.
 - **Event** — a single board-height + gender + format combination (e.g. *"Women 3 m Springboard"*). Has its own roster, panel, rounds, and scoring.
 
 You can run a one-event "meet" by simply not creating a meet record and leaving the event as standalone — the scoreboard and archive both work either way. But for a multi-event championship, bundling them gives you a single landing page and a single printable program.
 
-![Meet Manager](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/meet-manager.png)
+![Meet Manager](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/meet-manager.png)
 
 ## Creating a meet (the bundle)
 

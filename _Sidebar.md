@@ -1,4 +1,4 @@
-### DiveRecorder Wiki
+### DivingHQ Wiki
 
 - [Home](Home)
 - [Quick Start](Quick-Start)
@@ -13,4 +13,4 @@
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [FAQ](FAQ)
 
-[Back to repo →](https://github.com/JediBrooker/DiveRecorder)
+[Back to repo →](https://github.com/JediBrooker/DivingHQ)

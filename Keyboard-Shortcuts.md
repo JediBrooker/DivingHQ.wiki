@@ -1,6 +1,6 @@
 # Keyboard Shortcuts
 
-DiveRecorder is built for fast operator hands. Most of the Control Room's flow control has a single-key binding so a meet manager can drive a fast round without reaching for the mouse.
+DivingHQ is built for fast operator hands. Most of the Control Room's flow control has a single-key binding so a meet manager can drive a fast round without reaching for the mouse.
 
 ## Control Room (`/control`)
 
@@ -31,7 +31,7 @@ The audience-facing scoreboard, the diver portal, and the diver profile don't cu
 
 ## Browser-level shortcuts worth knowing
 
-These work in any view, not just DiveRecorder, but they pair nicely with specific surfaces:
+These work in any view, not just DivingHQ, but they pair nicely with specific surfaces:
 
 | Shortcut | Used for |
 |---|---|

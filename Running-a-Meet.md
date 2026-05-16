@@ -4,7 +4,7 @@ The Control Room (`/control`) is the operator's cockpit during a live meet. It's
 
 This page covers the full eight-hour day. If you're new, do the [Quick Start](Quick-Start) first to set up an event, then come back here.
 
-![Control Room](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/control-room.png)
+![Control Room](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/control-room.png)
 
 ## Layout
 

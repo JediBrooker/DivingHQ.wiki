@@ -2,7 +2,7 @@
 
 The scoreboard is the audience-facing view. It works **anonymously** — no login, no token — so a spectator can open the URL on their phone, drop in halfway through a meet, and immediately see what's happening. It also drives the back-of-house projector via Broadcast mode and overlays an OBS feed via Stream mode.
 
-![Completed meet recap](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/scoreboard.png)
+![Completed meet recap](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/scoreboard.png)
 
 ## Two URLs
 
@@ -15,7 +15,7 @@ For a multi-event meet, the **meet landing page** at `/meet/<id>` is a better en
 
 ## Live broadcast layout
 
-![Live broadcast layout](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/scoreboard-live.png)
+![Live broadcast layout](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/scoreboard-live.png)
 
 A three-column layout while the event is `Live`:
 
@@ -171,9 +171,9 @@ Both endpoints are public — same transparency stance as the rest of the meet p
 
 ## Results Archive
 
-`/scoreboard` (with no event id) is also the **Results Archive** — a browseable index of every completed meet across the entire DiveRecorder install. Filters at the top:
+`/scoreboard` (with no event id) is also the **Results Archive** — a browseable index of every completed meet across the entire DivingHQ install. Filters at the top:
 
-![Results Archive](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/results-archive.png)
+![Results Archive](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/results-archive.png)
 
 - **Search** — across event name, org name, country
 - **Country** — list of every federation that's run a meet

@@ -1,6 +1,6 @@
 # Roles & Permissions
 
-DiveRecorder has eight role personas — seven `org_role` values plus a separate platform-level `is_system_admin` flag. Each role unlocks a different set of screens and actions. The dashboard is **role-aware**: every user sees only the tiles relevant to what they can actually do.
+DivingHQ has eight role personas — seven `org_role` values plus a separate platform-level `is_system_admin` flag. Each role unlocks a different set of screens and actions. The dashboard is **role-aware**: every user sees only the tiles relevant to what they can actually do.
 
 | Role | Tenancy | Primary view | What they care about |
 |---|---|---|---|
@@ -17,7 +17,7 @@ The full breakdown is below — pick the section that matches you.
 
 ## System administrator
 
-The platform operator. Runs DiveRecorder as a multi-tenant SaaS — the only person who sees across every federation. Set with a SQL `UPDATE` rather than a UI control, because the flag is powerful:
+The platform operator. Runs DivingHQ as a multi-tenant SaaS — the only person who sees across every federation. Set with a SQL `UPDATE` rather than a UI control, because the flag is powerful:
 
 ```sql
 UPDATE users SET is_system_admin = true WHERE username = 'your_username';

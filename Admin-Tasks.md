@@ -24,7 +24,7 @@ When a chip's count is more than a glance can absorb, click the chip itself (rat
 
 `/users` — the central screen for managing your federation's users.
 
-![User Manager](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/user-manager.png)
+![User Manager](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/user-manager.png)
 
 ### What you see
 
@@ -177,7 +177,7 @@ Click any user → the drawer has a **Force Password Reset** button. The user's 
 
 ### Migrations
 
-System admins are the only ones who run database migrations — see the main [README](https://github.com/JediBrooker/DiveRecorder/blob/main/README.md) for the deploy script. The `/api/health` endpoint reports the current `schema_version`; an outdated version blocks new code paths.
+System admins are the only ones who run database migrations — see the main [README](https://github.com/JediBrooker/DivingHQ/blob/main/README.md) for the deploy script. The `/api/health` endpoint reports the current `schema_version`; an outdated version blocks new code paths.
 
 ## Hosting an international meet
 

@@ -1,6 +1,6 @@
 # Diver Portal & Profile
 
-DiveRecorder has three diver-facing surfaces:
+DivingHQ has three diver-facing surfaces:
 
 - **Competitor view** (`/competitor`) — submit a dive list for an upcoming event, save and re-use templates, watch the live scoreboard for events you're in.
 - **Meet day view** (`/me/meet/<eventId>`) — focused phone-deck experience while a meet is in progress: your next dive, current rank, what you need to score for gold/silver/bronze. See [Meet day view](#meet-day-view) below.
@@ -44,7 +44,7 @@ The page subscribes to the event-room socket. Every score that lands and every c
 
 ## Submitting a dive list
 
-![Diver Portal — submit dive list](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/competitor.png)
+![Diver Portal — submit dive list](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/competitor.png)
 
 From the dashboard, tap **Diver Portal**. You'll see a list of every event you're eligible for — events in your federation that are `Upcoming` and haven't passed `entries_close_at`.
 
@@ -108,7 +108,7 @@ A coach role can also save and load templates on behalf of their linked divers.
 
 ## Diver Profile
 
-![Diver Profile](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/diver-profile.png)
+![Diver Profile](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/diver-profile.png)
 
 The diver profile (`/profile/<id>`) is **publicly viewable** by default — anyone with the URL can see your career stats. URLs use an opaque slug (not a numeric id), so they're not enumerable from outside.
 

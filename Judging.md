@@ -2,7 +2,7 @@
 
 The judge view (`/judge`) is the single-purpose, phone-friendly screen that scoring panel members use during a meet. The whole UI exists to do one thing: get a half-point score from the judge into the server as fast and as reliably as possible.
 
-![Judge view](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/judge.png)
+![Judge view](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/judge.png)
 
 ## Before the meet
 
@@ -12,7 +12,7 @@ When the meet manager assigns the panel for an event, you become officially elig
 
 ## Logging in
 
-1. Open DiveRecorder on your phone (works on iOS + Android, mobile browsers, or installed as a PWA).
+1. Open DivingHQ on your phone (works on iOS + Android, mobile browsers, or installed as a PWA).
 2. Sign in with your username + password.
 3. The dashboard shows a **Judge** tile listing every event you're assigned to. Tap one to enter the judge view.
 
@@ -43,7 +43,7 @@ The whole flow should take **under three seconds**. If you see the connection pi
 
 ### Half-point precision
 
-The dial only accepts half-point increments (0.0, 0.5, 1.0, …, 10.0). DiveRecorder enforces this server-side too, so a typo in a custom client wouldn't get through.
+The dial only accepts half-point increments (0.0, 0.5, 1.0, …, 10.0). DivingHQ enforces this server-side too, so a typo in a custom client wouldn't get through.
 
 ### Re-submitting a corrected score
 

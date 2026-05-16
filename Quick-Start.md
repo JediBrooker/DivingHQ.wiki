@@ -1,14 +1,14 @@
 # Quick Start
 
-This walks you from a fresh DiveRecorder install to running your first meet end-to-end. About **ten minutes** if you have a database ready and an SMTP account for outbound email (the email steps degrade gracefully if you don't, so you can skip SMTP for a local trial).
+This walks you from a fresh DivingHQ install to running your first meet end-to-end. About **ten minutes** if you have a database ready and an SMTP account for outbound email (the email steps degrade gracefully if you don't, so you can skip SMTP for a local trial).
 
 ## 0. Prerequisites
 
-You need a running DiveRecorder server — see the main [README](https://github.com/JediBrooker/DiveRecorder/blob/main/README.md) for installation. From here on we assume the app is reachable at `https://your-domain.example.com` (or `http://localhost:3000` locally).
+You need a running DivingHQ server — see the main [README](https://github.com/JediBrooker/DivingHQ/blob/main/README.md) for installation. From here on we assume the app is reachable at `https://your-domain.example.com` (or `http://localhost:3000` locally).
 
 ## 1. Sign in or register your federation
 
-![Login](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/login.png)
+![Login](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/login.png)
 
 Go to `/login`. You have three options:
 
@@ -16,13 +16,13 @@ Go to `/login`. You have three options:
 - **Register here** — create a personal account inside an existing federation.
 - **Register your org** — create a brand-new federation. Most first-time admins start here.
 
-The system administrator (the person who set up the DiveRecorder server) needs to **approve the federation** before you can sign in. New federations land in `pending` status until then. If you self-host, the bootstrap `admin` account (created by `init.sql`, password `admin`) can approve it from `/users` → org filter.
+The system administrator (the person who set up the DivingHQ server) needs to **approve the federation** before you can sign in. New federations land in `pending` status until then. If you self-host, the bootstrap `admin` account (created by `init.sql`, password `admin`) can approve it from `/users` → org filter.
 
 > **Change the bootstrap admin password the moment you log in.** It's `admin / admin` by default and that's a strong invitation for anyone who knows the project.
 
 ## 2. Open the dashboard
 
-![Dashboard](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/dashboard.png)
+![Dashboard](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/dashboard.png)
 
 After signing in you land on `/dashboard`. The dashboard is a **role-aware home with a tabbed layout** — every part of it adapts to which roles your account holds.
 
@@ -71,7 +71,7 @@ Each tab renders content scoped to that role:
 
 ### 2a. First-run setup wizard
 
-The very first time an org admin lands on the dashboard with zero events and zero clubs, DiveRecorder redirects to `/setup` — a four-step wizard that gets a fresh federation productive in about five minutes:
+The very first time an org admin lands on the dashboard with zero events and zero clubs, DivingHQ redirects to `/setup` — a four-step wizard that gets a fresh federation productive in about five minutes:
 
 1. **Welcome** — what's coming next.
 2. **Create your first club** — name + an optional 3 – 6 char short code. Clicks through to a one-row club. (You can add more from the Clubs page later.)
@@ -103,7 +103,7 @@ See [Roles & Permissions](Roles-and-Permissions) for what each role can do.
 
 ## 5. Build your first event
 
-![Meet Manager](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/meet-manager.png)
+![Meet Manager](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/meet-manager.png)
 
 Click **Meet Manager** from the dashboard. The left column is the **New Event** form; the right column lists your existing events.
 

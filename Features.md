@@ -1,6 +1,6 @@
 # Features
 
-A scannable map of every feature in DiveRecorder, organised so the reader can answer "what can I do as a *<role>*?" and "what's available on the *<screen>*?" without scrolling through every page.
+A scannable map of every feature in DivingHQ, organised so the reader can answer "what can I do as a *<role>*?" and "what's available on the *<screen>*?" without scrolling through every page.
 
 The first section groups features **by persona** — pick your role to see what you can do. The second section groups the same features **by section of the app** — pick a screen if you already know which surface you're on. Every row links to the wiki page that explains it in detail.
 
@@ -258,4 +258,4 @@ See the [Org admin](#-org-admin) and [System administrator](#-system-administrat
 - [Roles & Permissions](Roles-and-Permissions) — the source of truth for what each role can / can't do
 - [Quick Start](Quick-Start) — register a federation and run your first meet in ten minutes
 - [FAQ & Troubleshooting](FAQ) — "why is X greyed out / not showing"
-- The main repository [README](https://github.com/JediBrooker/DiveRecorder/blob/main/README.md) — feature highlights and architecture
+- The main repository [README](https://github.com/JediBrooker/DivingHQ/blob/main/README.md) — feature highlights and architecture

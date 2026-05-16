@@ -1,10 +1,10 @@
-# DiveRecorder — User Guide
+# DivingHQ — User Guide
 
-DiveRecorder is a multi-tenant diving competition app. It runs the whole flow of a real meet: divers submit dive lists, judges score on phones, the operator drives the meet from a Control Room view, and the audience watches a live scoreboard. After the meet, the same data drives a public archive, per-diver analytics dashboards, and printable PDF programs / results.
+DivingHQ is a multi-tenant diving competition app. It runs the whole flow of a real meet: divers submit dive lists, judges score on phones, the operator drives the meet from a Control Room view, and the audience watches a live scoreboard. After the meet, the same data drives a public archive, per-diver analytics dashboards, and printable PDF programs / results.
 
-This wiki is the **user guide** — how to use the app for a meet. For setup, deployment, and architecture see the main [README](https://github.com/JediBrooker/DiveRecorder/blob/main/README.md).
+This wiki is the **user guide** — how to use the app for a meet. For setup, deployment, and architecture see the main [README](https://github.com/JediBrooker/DivingHQ/blob/main/README.md).
 
-![Home page](https://raw.githubusercontent.com/JediBrooker/DiveRecorder/main/docs/screenshots/home.png)
+![Home page](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/home.png)
 
 ## I just want to…
 
@@ -23,7 +23,7 @@ This wiki is the **user guide** — how to use the app for a meet. For setup, de
 | Look up a keyboard shortcut | [Keyboard Shortcuts](Keyboard-Shortcuts) |
 | Diagnose something that looks wrong | [FAQ & Troubleshooting](FAQ) |
 
-## How DiveRecorder is organised
+## How DivingHQ is organised
 
 A meet is a bundle of **events** (e.g. *"2026 National Open"* contains 1 m M/F, 3 m M/F, 10 m M/F, synchro, team). Each event has its own dive lists, judges, and scoring, but they share the meet's landing page, results archive, and printable program.
 
@@ -49,6 +49,6 @@ A meet manager flips the status from the Control Room when it's time to start, a
 
 ## Where to start
 
-If you're an **org admin** standing up DiveRecorder for your federation for the first time, jump to the **[Quick Start](Quick-Start)** — it walks you from "register your federation" to "run your first meet" in about ten minutes.
+If you're an **org admin** standing up DivingHQ for your federation for the first time, jump to the **[Quick Start](Quick-Start)** — it walks you from "register your federation" to "run your first meet" in about ten minutes.
 
 If you're a **diver, judge, or spectator** invited to an existing meet, your federation admin will have set up your account already; skip to your role's page in the table above.

@@ -6,7 +6,7 @@ Common questions, error states, and "why is X happening" answers, plus a glossar
 
 ### "I just registered my federation, but I can't sign in"
 
-New federations land in `pending` status. The system administrator (the person running the DiveRecorder server) needs to approve it. If you self-host, the bootstrap `admin` account can approve from User Manager → org filter → status = pending.
+New federations land in `pending` status. The system administrator (the person running the DivingHQ server) needs to approve it. If you self-host, the bootstrap `admin` account can approve from User Manager → org filter → status = pending.
 
 ### "Where do I get the system admin account?"
 
@@ -20,7 +20,7 @@ WHERE username = 'admin';
 
 ### "I just signed up as an org admin and the dashboard sent me to /setup — what is that?"
 
-The **first-run setup wizard**. New federations land on a dashboard with empty everything and no obvious starting point, so DiveRecorder auto-redirects fresh org admins (zero events AND zero clubs) to a four-step wizard: Welcome → Create your first club → Invite your people (with a copy-able registration link) → Build your first event. Each step is skip-able; the top-right `Skip setup →` link bails out entirely. The redirect doesn't fire on subsequent visits — a localStorage stamp remembers you've been there.
+The **first-run setup wizard**. New federations land on a dashboard with empty everything and no obvious starting point, so DivingHQ auto-redirects fresh org admins (zero events AND zero clubs) to a four-step wizard: Welcome → Create your first club → Invite your people (with a copy-able registration link) → Build your first event. Each step is skip-able; the top-right `Skip setup →` link bails out entirely. The redirect doesn't fire on subsequent visits — a localStorage stamp remembers you've been there.
 
 If you got redirected to `/setup` and you'd rather not deal with it right now, click `Skip setup →`. You won't be redirected again.
 
@@ -33,7 +33,7 @@ SMTP_HOST=smtp.your-provider.com
 SMTP_PORT=587
 SMTP_USER=...
 SMTP_PASS=...
-SMTP_FROM="Dive Recorder <noreply@your-domain>"
+SMTP_FROM="DivingHQ <noreply@your-domain>"
 ```
 
 `APP_BASE_URL` also needs to be set so reset-password links point at the right host.
@@ -97,7 +97,7 @@ A **toast notification**. After every async action (import roster, save score co
 
 ### "The confirm dialogs look different from a regular browser confirm — why?"
 
-DiveRecorder replaced the browser's native `Are you sure?` popup with a styled modal that can spell out what'll actually happen — instead of just "OK / Cancel", you see a list of consequences ("results emails go out to N competitors", "historical scores stay intact"). The confirm button is colour-coded by severity: cyan for routine actions, amber for warnings, red for destructive ones. Esc cancels, Enter confirms.
+DivingHQ replaced the browser's native `Are you sure?` popup with a styled modal that can spell out what'll actually happen — instead of just "OK / Cancel", you see a list of consequences ("results emails go out to N competitors", "historical scores stay intact"). The confirm button is colour-coded by severity: cyan for routine actions, amber for warnings, red for destructive ones. Esc cancels, Enter confirms.
 
 ### "The shot clock is wrong / running too long"
 
@@ -149,7 +149,7 @@ The system admin can also force a logout for any user from User Manager — usef
 
 ### "Two-factor authentication?"
 
-DiveRecorder doesn't currently support TOTP/2FA. Org admins can mitigate with strong passwords and the email-verified gate (a new account can't log in until the email is verified). 2FA is planned for a future release.
+DivingHQ doesn't currently support TOTP/2FA. Org admins can mitigate with strong passwords and the email-verified gate (a new account can't log in until the email is verified). 2FA is planned for a future release.
 
 ## Performance
 
@@ -178,7 +178,7 @@ The bigger PDFs (meet program with 80 events, results PDF for a 200-diver meet) 
 
 ### DD (Degree of Difficulty)
 
-A multiplier specific to each dive at each board height. Higher DD = harder dive. From the dive directory — DiveRecorder ships with all ~830 World Aquatics dives.
+A multiplier specific to each dive at each board height. Higher DD = harder dive. From the dive directory — DivingHQ ships with all ~830 World Aquatics dives.
 
 ### Trim rule
 
