@@ -166,6 +166,21 @@ The Control Room's **📺 Broadcast…** chooser surfaces this flow without you 
 
 The panel is event-aware: switch to a different event in the Control Room and the URL re-composes automatically.
 
+## Venue hardware bridge
+
+If the venue has Daktronics All Sport Pro / Data Studio / Show Control
+RTD ingest, use the Control Room's **📺 Broadcast...** chooser and pick
+**Venue hardware — Daktronics bridge...**. That panel gives the operator
+and venue technician copyable commands for the selected event, including:
+
+- A safe one-shot test that prints one RTD frame.
+- A UDP ERTD command for All Sport Pro / Daktronics RTD data-source feeds.
+- A JSON-over-TCP option for Data Studio workflows configured for JSON fields.
+
+The bridge runs on a laptop inside the venue network. DivingHQ continues
+to drive the meet normally; the bridge mirrors the same live state to the
+venue board. See [Venue Integration](Venue-Integration#enable-from-the-control-room).
+
 ### OBS Studio: Browser Source setup
 
 The same five steps work in any tool with a Browser Source — the field names match across OBS Studio, Streamlabs Desktop, and Streamlabs OBS; vMix and Ecamm use very similar dialogs.
