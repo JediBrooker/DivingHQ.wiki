@@ -92,15 +92,16 @@ Click **+ New Event** from the Meet Manager toolbar to open the New Event modal.
 | Type | Panel | Notes |
 |---|---|---|
 | **Individual** | 5 / 7 / 9 / 11 | Standard event. Each diver dives once per round. |
-| **Synchro Pair** | 9 or 11 | World Aquatics synchro rule — exec A / exec B / sync sub-panels (see below). Two divers per entry. |
+| **Synchro Pair** | 7 / 9 / 11 | World Aquatics synchro rule — exec A / exec B / sync sub-panels (see below). Two divers per entry. |
 | **Team** | 5 / 7 / 9 / 11 | World Aquatics Team Event — multiple members per team, mix of individual and synchro dives across rounds. |
 
 #### Synchro panels
 
-The 9 or 11 judges split into three sub-panels:
+The 7 / 9 / 11 judges split into three sub-panels:
 
 | Panel size | Exec A (Diver A's execution) | Exec B (Diver B's execution) | Sync (synchronisation) |
 |---|---|---|---|
+| 7 | Judges 1 – 2 | Judges 3 – 4 | Judges 5 – 7 |
 | 9 | Judges 1 – 2 | Judges 3 – 4 | Judges 5 – 9 |
 | 11 | Judges 1 – 3 | Judges 4 – 6 | Judges 7 – 11 |
 
