@@ -24,48 +24,21 @@ The system administrator (the person who set up the DivingHQ server) needs to **
 
 ![Dashboard](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/dashboard.png)
 
-After signing in you land on `/dashboard`. The dashboard is a **role-aware home with a tabbed layout** — every part of it adapts to which roles your account holds.
+After signing in you land on `/dashboard`. The dashboard changes based on your role.
 
-The header carries your name + roles on the left. The top-right account row carries the diver-search box (type a name to jump to that diver's profile), an **Inbox** link (every push notification + in-app banner sent to your account, kept so a missed phone push isn't lost), a **My Profile** link, and Sign Out.
+For a first meet, use these tiles:
 
-> **On a phone or tablet?** The dashboard adapts. The account row stacks under the welcome name, the tab strip becomes horizontally swipeable (no wrap), and the pulse strip turns into a single-line scrollable bar. Pulse popovers open on tap rather than hover.
+| Tile | Use it for |
+|---|---|
+| **Meet Manager** | Create the meet, create events, add rosters, assign judges |
+| **Schedule** | Plan boards, warmups, breaks, judge availability, and event start times |
+| **Control Room** | Run the event on the day |
+| **User Manager** | Create users and grant roles |
+| **Scoreboard & Results** | Open the public spectator view |
 
-Below the header sits the **Pulse strip** — a single line that reads cross-role activity at a glance:
+The **Pulse strip** across the top shows urgent work: live events, upcoming events, pending role requests, judge assignments, and entries closing soon. Click a chip to jump to the relevant page.
 
-```
-🔴 3 LIVE · 📅 2 UPCOMING · 👥 5 PENDING · 🤿 14 days until entries close · ⚖️ 1 judging assignment · 🎓 8 divers coaching · ⚡ Cameron Costa scored 7.5 in 2024 NZL Cup · 4s ago
-```
-
-Whatever combination of those signals applies to your roles renders here, always visible regardless of which tab you're on. So a multi-role user (say, an org admin who's also a diver) sees their next meet's entries-close countdown even when looking at the Org Admin tab.
-
-The strip isn't just a static digest — it's interactive in three ways:
-
-- **Click a chip** → switches to that role's tab. `🔴 5 LIVE` jumps to Org Admin, `🤿 14 days` to Diver, `⚖️ 1` to Judge, etc.
-- **Hover (or keyboard-focus) a chip** → drops a popover listing the actual items behind the count. Each item is a clickable deep-link — hover `🔴 5 LIVE` and click any of the 5 event names to drop straight into the Control Room with that event preselected. Hover `👥 60 PENDING` to see who's requesting which role; click any one to land in User Manager.
-- **Urgency markers in popovers** — items closing within 24 h get an amber "closing soon" pill; role requests older than 7 days get a red "overdue" pill; live judge events get a red "live" pill. Lets you scan a 60-row popover and spot the 2 items that actually need attention now.
-
-The strip is **live** — counts update in real time via socket events when an event flips Live or finalises, when a new role request lands, when a score is corrected. Counts that change *flash cyan* so your eye lands on the change. The 🔴 LIVE chip *breathes* gently while there are live events. A 30-second poll keeps everything in sync as a fallback.
-
-The right edge carries an **activity ticker** (org admins) — a single auto-cycling chip showing the most recent audit row across the federation. Hover pauses the cycle; click jumps to the full Audit Log.
-
-Below the pulse strip, the **Tab strip** has one tab per role you hold plus a permanent **Other** tab for utility surfaces (Scoreboard & Results, Dive Directory, Compare Divers). Each tab badge-counts pending work in that role — `Judge 1`, `Coach 8`, etc.
-
-Each tab renders content scoped to that role:
-
-- **Org Admin** — *What needs your attention* cards (live events 🔴, upcoming events 📅 sorted by entries-close, pending role requests 👥) plus a 7-day **recent activity** feed (score corrections + role changes + event lifecycle events) plus a go-to grid of operator surfaces (Meet Manager, Control Room, User Manager, Audit Log, Clubs, Teams, Assign Judges).
-- **Meet Manager** — your events list (live first, then upcoming by entries-close, then 3 most-recent completed) plus a focused go-to grid (Meet Manager, Control Room, Assign Judges).
-- **Diver** — *Your next meet* hero card with the entries-close countdown and the dive-list-submitted state, plus a go-to grid (Submit Dive Sheets, My Profile, Compare Divers).
-- **Coach** — linked-divers count and a go-to into the Coach Dashboard.
-- **Judge** — your assigned events with status + judge slot.
-- **Referee** — link to the Sign-Off Codes page.
-- **Other** — Scoreboard & Results, Dive Directory, Compare Divers (always available).
-
-**Smart-pick** auto-selects the initial tab on first visit, in priority order:
-1. Any LIVE event AND you have an operator role → that operator tab.
-2. You're a diver with entries-close in less than 7 days → Diver tab.
-3. Pending governance work for an org admin → Org Admin tab.
-4. localStorage stamp from a prior visit (if still a valid tab for you).
-5. Fallback: most-privileged role you hold.
+You do not need to understand every dashboard card before running a trial meet. Start with Meet Manager, then Schedule, then Control Room.
 
 > **Brand-new federation?** A first-run wizard kicks in automatically — see [§ 2a. First-run setup wizard](#2a-first-run-setup-wizard) below. If you've already created a club + an event (or dismissed it), you'll skip straight to the dashboard.
 
@@ -113,7 +86,7 @@ Minimum to get an event running:
 - **Event Type** — Individual / Synchro Pair / Team
 - **Gender** — Male / Female / Mixed (used for filters and headings)
 - **Board / Platform Height** — 1 m, 3 m, 5 m, 7.5 m, 10 m
-- **Judge Panel Size** — 5 for individual; **9 or 11** for synchro (World Aquatics rule)
+- **Judge Panel Size** — 5 for most individual events; **7, 9, or 11** for synchro, depending on the meet format
 - **Number of Rounds** — typically 5 or 6 for a final, 3 for a trial
 
 Optional but useful:
@@ -142,6 +115,7 @@ For synchro events, the panel positions map to roles:
 
 | Panel size | Exec A | Exec B | Sync |
 |---|---|---|---|
+| 7 | 1 – 2 | 3 – 4 | 5 – 7 |
 | 9 | 1 – 2 | 3 – 4 | 5 – 9 |
 | 11 | 1 – 3 | 4 – 6 | 7 – 11 |
 
@@ -151,7 +125,25 @@ Judges see their assigned role on the JudgeView so they know which slot they're 
 
 Add at least one referee to your federation (`User Manager` → grant `referee` role). They don't need to do anything pre-meet, but they're required for the **Sign Off** step in the Control Room before the event can flip to Live.
 
-## 9. Open the Control Room
+## 9. Schedule the session
+
+Open **Schedule** from the dashboard or Meet Manager. Put the event onto a board, confirm the warmup, set the start time, and check for judge or board conflicts.
+
+Warmups default to **45 minutes**. Change the value if your venue or meet bulletin uses a different warmup length.
+
+For a one-event trial, the schedule can be simple:
+
+| Time | Item |
+|---|---|
+| 08:15 | Warmup |
+| 09:00 | Women 3 m Springboard |
+| 10:15 | Medal ceremony |
+
+Click **Publish** when the schedule is right. The public meet page, program export, dashboards, and iCal export now show the same plan.
+
+See [Session Scheduler](Session-Scheduler) when you're planning multiple boards, breaks, or simultaneous sessions.
+
+## 10. Open the Control Room
 
 From the dashboard's "What needs your attention" panel, click your event's `Open Control Room →` card. (Alternatively, open Meet Manager and click the same primary button on the event's row, or navigate directly to `/control` and pick the event from the dropdown.) This is the operator's cockpit during the meet.
 
@@ -166,19 +158,19 @@ Each step has a matching coloured action button beneath:
 1. **Red — Check In Divers.** Opens the check-in modal; tick everyone present, click Continue.
 2. **Orange — Randomise Dive Order.** Or skip with the *Use current order →* link if you've already manually arranged the order. Click opens a confirm dialog spelling out what'll happen.
 3. **Yellow — Referee Sign Off.** A referee scans a QR code on the manager's screen with their phone (or taps a push notification, types a 6-digit handoff code, or enters credentials directly) to confirm the panel is valid.
-4. **Green — Start Event.** Opens the **Pre-Flight Review modal** — a last-chance summary of the event you're about to broadcast: roster size, judge panel composition, referee status, and any warnings (synchro on a 5-judge panel, divers with incomplete dive lists, partial panel, missing referee). Click `▶ Go Live` to flip status Upcoming → Live; the spectator scoreboards start broadcasting immediately.
+4. **Green — Start Event.** Opens the **Pre-Flight Review modal** — a last-chance summary of the event you're about to broadcast: roster size, judge panel composition, referee status, and any warnings (invalid synchro panel, divers with incomplete dive lists, partial panel, missing referee). Click `▶ Go Live` to flip status Upcoming → Live; the spectator scoreboards start broadcasting immediately.
 
 Done steps tick green in the stepper as you progress, so a new operator never has to remember "what colour came after orange?".
 
 See [Running a Meet](Running-a-Meet) for the full operator playbook including hold/resume, score correction with live preview, late entries, the auto-advance timer, the toast feedback strip (success / error notifications for every async action), and the undo snackbar that catches misclicks (withdraw / finalise).
 
-## 10. Watch the scoreboard
+## 11. Watch the scoreboard
 
 Open `/scoreboard/<event-id>` in another browser window (or another machine on the same network). This is the audience-facing live scoreboard — current performer, live judge scores, standings, catch-up math, Up Next list. Add `?broadcast=1` (or use the **Broadcast** button in the header) for a kiosk-style version that hides the chrome and scales fonts up for a venue projector.
 
 For a phone-friendly spectator URL, the same `/scoreboard/<event-id>` route is responsive — it collapses to a single column on narrow screens.
 
-## 11. After the meet
+## 12. After the meet
 
 When the last dive of the last round is scored, the operator clicks **Finalise Event**. Status flips to Completed and:
 
@@ -190,5 +182,6 @@ When the last dive of the last round is scored, the operator clicks **Finalise E
 ## Next steps
 
 - [Setting Up a Meet](Setting-Up-a-Meet) — deeper dive on event configuration: synchro events, team events, multi-stage progression (prelim → semi → final), event templates, multi-event meet bundles.
+- [Session Scheduler](Session-Scheduler) — plan boards, warmups, breaks, officials, and delays.
 - [Running a Meet](Running-a-Meet) — the full operator playbook.
 - [Admin Tasks](Admin-Tasks) — managing users, clubs, teams, audit logs.

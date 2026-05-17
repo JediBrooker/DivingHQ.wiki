@@ -14,6 +14,7 @@ This wiki is the **user guide** — how to use the app for a meet. For setup, de
 | See every feature in the app, grouped by my role | [Features](Features) |
 | Understand who can do what in the app | [Roles & Permissions](Roles-and-Permissions) |
 | Configure events, panels, and rosters before a meet | [Setting Up a Meet](Setting-Up-a-Meet) |
+| Plan the whole championship day across boards, warmups, breaks, and judges | [Session Scheduler](Session-Scheduler) |
 | Drive scoring on the day | [Running a Meet (Control Room)](Running-a-Meet) |
 | Judge dives from a phone | [Judging](Judging) |
 | Watch a meet live (or on a venue projector) | [Scoreboard](Scoreboard) |
@@ -23,6 +24,19 @@ This wiki is the **user guide** — how to use the app for a meet. For setup, de
 | Switch the app to my language (25 supported, incl. Arabic RTL) | [Languages & Translation](Languages) |
 | Look up a keyboard shortcut | [Keyboard Shortcuts](Keyboard-Shortcuts) |
 | Diagnose something that looks wrong | [FAQ & Troubleshooting](FAQ) |
+
+## Pick your path
+
+| I am a… | Start with | Then read |
+|---|---|---|
+| First-time federation admin | [Quick Start](Quick-Start) | [Admin Tasks](Admin-Tasks) |
+| Meet manager setting up a competition | [Setting Up a Meet](Setting-Up-a-Meet) | [Session Scheduler](Session-Scheduler) |
+| Meet manager on deck | [Running a Meet](Running-a-Meet) | [Keyboard Shortcuts](Keyboard-Shortcuts) |
+| Referee | [Roles & Permissions](Roles-and-Permissions#referee) | [Running a Meet](Running-a-Meet#the-pre-meet-workflow) |
+| Judge | [Judging](Judging) | [FAQ → Running a meet](FAQ#running-a-meet) |
+| Diver or coach | [Diver Portal & Profile](Diver-Portal) | [Scoreboard](Scoreboard) |
+| Spectator or broadcaster | [Scoreboard](Scoreboard) | [Venue Integration](Venue-Integration) |
+| Venue technician | [Venue Integration](Venue-Integration) | [Scoreboard → Venue hardware bridge](Scoreboard#venue-hardware-bridge) |
 
 ## How DivingHQ is organised
 
@@ -46,7 +60,7 @@ Every event goes through three statuses, and the UI you see depends on which one
 - **Live** — judges score over the socket; the audience-facing scoreboard is open; lists are frozen.
 - **Completed** — results are public, podium is fixed, PDFs are downloadable.
 
-A meet manager flips the status from the Control Room when it's time to start, and again at the end. There's no "edit history" mode — corrections after a dive use the [score-correction modal](./Running-a-Meet.md#correcting-a-score).
+The [Session Scheduler](Session-Scheduler) plans when events are meant to happen. The Control Room controls when one event actually starts and finishes. A meet manager flips the status from the Control Room when it's time to start, and again at the end. There's no "edit history" mode — corrections after a dive use the [score-correction modal](./Running-a-Meet.md#correcting-a-score).
 
 ## Where to start
 

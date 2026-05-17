@@ -9,6 +9,19 @@ You can run a one-event "meet" by simply not creating a meet record and leaving 
 
 ![Meet Manager](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/meet-manager.png)
 
+## Setup checklist
+
+Use this page when you are preparing the meet before the competition day.
+
+1. Create the meet bundle.
+2. Add event records for each board, gender, age group, and stage.
+3. Add rosters or open self-entry.
+4. Assign judges and referees.
+5. Plan the day in [Session Scheduler](Session-Scheduler).
+6. Open [Running a Meet](Running-a-Meet) when you are ready to drive the live event.
+
+You are ready for meet day when every event has a roster, a complete dive-list status, a seated panel, a referee, a scheduled warmup/start time, and no red schedule conflicts.
+
 ## Creating a meet (the bundle)
 
 From the dashboard, click **Meet Manager** → look for the **Meets** sub-tab (or go to `/manager` directly). Click **New Meet**.
@@ -74,7 +87,7 @@ Click **+ New Event** from the Meet Manager toolbar to open the New Event modal.
 
   Stored format is the canonical short form: *Junior Group A* / *Junior Group B* / *Junior Group C* / *Junior Group D* / *Open* / *Masters 30-34* / etc. Existing events with the older numeric strings (*11 and under*, *14/15* etc.) auto-decompose to the matching WA Group when re-opened in the Edit Event modal.
 - **Board / Platform Height** — 1 m, 3 m, 5 m, 7.5 m, 10 m. Filters the dive directory so divers can't pick a 5132D off the 1 m springboard.
-- **Judge Panel Size** — 5 (individual default) or **9 / 11** (synchro). The number of rounds the panel scores does **not** depend on this — every round goes through the same panel.
+- **Judge Panel Size** — 5 / 7 / 9 / 11. Synchro events use **7, 9, or 11** so the judges can be split into Exec A / Exec B / Sync sub-panels. The number of rounds the panel scores does **not** depend on this — every round goes through the same panel.
 - **Round dives** — at least one row. Each row is one round; click **+ Add Dive** for each round. Pin a specific dive to a row (operator-prescribed: every diver must submit that dive in that round) or leave it blank (diver picks freely). For mixed-board events, each row also gets a per-slot height selector. See [Operator-prescribed round dives](#operator-prescribed-round-dives) below for the full flow.
 - **Round structure** — sits directly under Round dives so the operator's flow reads "pick the rounds, then group them". Same editor described in [Round-structure rules](#round-structure-rules).
 
@@ -84,7 +97,7 @@ Click **+ New Event** from the Meet Manager toolbar to open the New Event modal.
 - **Mixed-board event** — check if a single event mixes platform heights (rare but supported, e.g. a "Skills Trial" with one round each at 1 m / 3 m / 5 m). Each diver-round row gets its own height.
 - **Per-round DD limits** — common in junior events. Cap rounds 1 – N to a max DD (e.g. "rounds 1 and 2 capped to DD 2.0"). Diver-side validation refuses lists that exceed the caps.
 - **Round structure rules** — for bulletins like Diving NSW's *"4 dives @ 7.6 + 4 dives unlimited"*, see [Round-structure rules](#round-structure-rules) below.
-- **Scheduled start time** — feeds the meet schedule view and the "Meet went Live" email notifications.
+- **Scheduled start time** — feeds the meet schedule view, public program, dashboards, iCal export, and the "Meet went Live" email notifications. Use [Session Scheduler](Session-Scheduler) for multi-event days.
 - **Entries close at** — registration deadline. Past this point divers can't submit lists themselves; the meet manager has to use the **late-entry** override.
 
 ### Event types
@@ -92,12 +105,12 @@ Click **+ New Event** from the Meet Manager toolbar to open the New Event modal.
 | Type | Panel | Notes |
 |---|---|---|
 | **Individual** | 5 / 7 / 9 / 11 | Standard event. Each diver dives once per round. |
-| **Synchro Pair** | 7 / 9 / 11 | World Aquatics synchro rule — exec A / exec B / sync sub-panels (see below). Two divers per entry. |
+| **Synchro Pair** | 7 / 9 / 11 | Exec A / Exec B / Sync sub-panels (see below). Two divers per entry. |
 | **Team** | 5 / 7 / 9 / 11 | World Aquatics Team Event — multiple members per team, mix of individual and synchro dives across rounds. |
 
 #### Synchro panels
 
-The 7 / 9 / 11 judges split into three sub-panels:
+Synchro judges split into three sub-panels:
 
 | Panel size | Exec A (Diver A's execution) | Exec B (Diver B's execution) | Sync (synchronisation) |
 |---|---|---|---|
@@ -108,6 +121,16 @@ The 7 / 9 / 11 judges split into three sub-panels:
 Judges see their assigned role (Exec A / Exec B / Sync) on the JudgeView so they know which slot they're filling. The Control Room and scoreboard display the three sub-panel groups visually.
 
 DD multipliers are applied per the WA rule: synchro dive points = `(trimmed sum) × DD × 0.6`, normalised across panel sizes so dives stay comparable.
+
+#### Scheduling the day
+
+Once the event exists, add it to the meet timeline from the **Schedule** tab. The scheduler lets you place each event on a board, keep warmups visible, add breaks or ceremonies, and catch judge/referee conflicts before publishing the public program.
+
+Warmups default to **45 minutes**. Change the value if your venue or meet bulletin uses a different warmup length.
+
+Use the scheduler before the Control Room. The schedule decides when an event is planned to happen; the Control Room decides when that event actually goes Live.
+
+See [Session Scheduler](Session-Scheduler) for the full workflow.
 
 #### Team events
 
@@ -278,7 +301,7 @@ Before flipping the event to Live, the Control Room enforces a four-step pre-mee
 1. **Red — Check In Divers** — opens the check-in modal so the operator can mark who actually showed up.
 2. **Orange — Randomise Dive Order** — operator can skip if they manually re-ordered; otherwise this writes a random `display_order` per diver. The click opens a confirm modal listing what'll happen ("you can re-run randomise as many times as you like before sign-off").
 3. **Yellow — Referee Sign Off** — referee scans a QR on the manager's screen, taps a push notification, types a 6-digit handoff code, or enters credentials directly. All four paths confirm the panel is valid and write the same audit row.
-4. **Green — Start Event** — opens the **Pre-Flight Review modal** before actually flipping the event Live. The modal is a last-chance summary of what's about to broadcast: roster size, judge panel composition, referee status, and a warnings list for anything that looks misconfigured (synchro on a 5-judge panel, divers with incomplete dive lists, partial panel, missing referee). Two buttons: `Not yet` returns to the workflow; `▶ Go Live` actually flips status Upcoming → Live and broadcasts to all judges' phones.
+4. **Green — Start Event** — opens the **Pre-Flight Review modal** before actually flipping the event Live. The modal is a last-chance summary of what's about to broadcast: roster size, judge panel composition, referee status, and a warnings list for anything that looks misconfigured (invalid synchro panel, divers with incomplete dive lists, partial panel, missing referee). Two buttons: `Not yet` returns to the workflow; `▶ Go Live` actually flips status Upcoming → Live and broadcasts to all judges' phones.
 
 See [Running a Meet](Running-a-Meet) for the operator's perspective.
 
@@ -297,7 +320,8 @@ For a multi-event championship day where two or three boards run concurrently, t
 
 ## Common pitfalls
 
-- **Forgetting to set the panel size for synchro.** A 5-judge synchro panel doesn't have an Exec A / Exec B / Sync split — the WA rule needs 7, 9 or 11 judges. The Create Event form doesn't enforce this; you'll see judges scoring without role hints if you misconfigure.
+- **Forgetting to set the panel size for synchro.** A 5-judge synchro panel doesn't have an Exec A / Exec B / Sync split. Use 7, 9, or 11 judges so the app can label the sub-panels correctly. The Pre-Flight Review modal flags invalid panels before the event goes Live.
+- **Skipping the schedule for a multi-event day.** A single event can run without a schedule, but championships need one source of truth for boards, warmups, breaks, and officials. Build and publish the schedule before meet day.
 - **Setting `entries_close_at` in the past.** Divers can't submit. Meet manager has to use the late-entry override for every diver. Just leave it null while testing.
 - **Mixing teams across federations in a Team event.** All teams in a team event must belong to the same org. The UI filters this for you, but a direct API call won't.
 - **Forgetting the referee.** The yellow Sign Off step blocks Start Event until a referee authorises. Set them up before the meet day. The Pre-Flight Review modal also flags this as a warning before the event flips Live, so you get a second chance.

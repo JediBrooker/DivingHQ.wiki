@@ -6,13 +6,41 @@ This page covers the full eight-hour day. If you're new, do the [Quick Start](Qu
 
 ![Control Room](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/control-room.png)
 
+## Meet-day checklist
+
+Before the first warmup:
+
+1. Open [Session Scheduler](Session-Scheduler) and confirm the published board plan still matches the venue.
+2. Open the Control Room and select the first event.
+3. Confirm the roster, panel, referee, and dive-list warnings in the right panel.
+4. Check in divers.
+5. Randomise or confirm the start order.
+6. Ask the referee to sign off.
+7. Open **Broadcast…** for projectors, OBS, or venue hardware before the first diver is called.
+8. Click **Start Event** only when the deck is ready.
+
+During the day, use **Hold / Resume** for a temporary pause inside the current event. Use the **Schedule** tab when a delay affects later events or another board.
+
+### Emergency card
+
+| Problem | Fastest fix |
+|---|---|
+| Wrong diver is active | Click the correct row in Dive Order, or use Prev / Next |
+| Wrong score landed | Click the completed-dive card → Score Correction |
+| Diver needs to redo the dive | Adjust ▾ → Re-Dive |
+| Referee calls a failed dive | Adjust ▾ → Failed Dive |
+| Meet must pause | Press H or header ⋯ → Hold meet |
+| Event is running late | Update [Session Scheduler](Session-Scheduler), then publish the change |
+| Wrong person was withdrawn | Use the Undo snackbar, or toggle the row back if the snackbar expired |
+| Event was finalised by mistake | Use the Undo snackbar, or org admin sets the event back to Live |
+
 ## Layout
 
 The Control Room is a three-column layout, deliberately pared back so only the things you need every dive are visible at rest. Anything occasional lives behind a small popover.
 
 - **Left column — Completed Dives.** Every scored dive in the event so far. Each card shows the diver's name + country chip, club affiliation, dive code + DD + description, and the per-judge scores with World Aquatics category colour-coding. Click any card to open the **score correction** modal.
 - **Centre column — Currently on Board.** A muted top line carries `Round X / Y · Diver N / N` with the 30-second shot clock anchored to the right. Beneath it, the big diver name dominates with the country chip and a small inline status pill (READY / DIVING / JUDGING — auto-cycled). Then the dive code + DD + description and the live judge tiles. The bottom action row reads `← Prev · Adjust ▾ · Next Diver → ▾ · ?` — Next Diver dominates as the primary affordance.
-- **Right column — Dive Order.** Up Next (next 3 by default, expandable), a **4-pip pre-meet stepper** above the colour-coded workflow button so the operator sees the whole flow at a glance, and **Top 5 Right Now** + **Dive Order** as collapsed accordions beneath. Click either caret to expand.
+- **Right column — Dive Order.** Up Next (next 3 by default, expandable), a **4-pip pre-meet stepper** above the colour-coded workflow button so the operator sees the whole flow at a glance, and **Top 5 Right Now** + **Dive Order** as collapsed accordions beneath. Click either caret to expand. If the event is not ready, this column is also where the blocking checklist appears.
 
 The header is intentionally sparse: **logo · event picker · connection pill · meet name · ⋯ · Finalise**. The `⋯` menu houses occasional actions (Hold, Broadcast mode, Dashboard). When the meet is on hold, a `▶ Resume` pill replaces the menu trigger so resuming is one click away.
 
@@ -43,7 +71,7 @@ Before flipping the event Live, the green Start button opens a last-chance summa
 - **Roster** — `N divers checked in`, plus a list of any divers with incomplete dive lists (missing rounds or missing dive codes), capped at 5 with `+ N more` overflow.
 - **Panel** — `N of N judges seated`, with each judge's surname pinned to their slot (`J1 Singh`, `J2 Brooks`, …) so synchro sub-panel positions are obvious.
 - **Referee** — `Signed off ✓` or warning if missing.
-- **⚠ Worth a second look** — a list of warnings: synchro on a 5-judge panel (WA expects 9 or 11), N divers with incomplete dive lists, only X of Y judge slots filled, missing referee.
+- **⚠ Worth a second look** — a list of warnings: invalid synchro panel, N divers with incomplete dive lists, only X of Y judge slots filled, missing referee.
 
 Two buttons: **Not yet** returns to the workflow (you can fix whatever the warnings flagged); **▶ Go Live** flips the status. A success toast (`"Event Name" is Live — scoreboards broadcasting`) confirms the flip.
 
@@ -219,8 +247,6 @@ Once the event is Completed, a second pill appears in the Control Room header ne
 
 Inside the modal, dedicated **CSV** and **PDF** buttons export the same matrix for federation reporting.
 
-The button is **individual-events-only** in v1 — synchro and team events don't expose it because the "one judge votes unanimously" hypothesis doesn't translate to a synchro 9- or 11-judge sub-panel split (Exec A / Exec B / Sync).
-
 ## Diving World Cup Super Final
 
 The Super Final is the season-ending stage of the WA Diving World Cup ([Appendix 3 of the World Cup additional rules](https://world.aquatics.com/diving)). It replaces the regular Final with a three-stage knockout: **Head-to-Head → Semi Final → Final**. Each stage is its own event, linked together via `parent_event_id`.
@@ -326,6 +352,7 @@ The only thing not persisted is the per-judge ephemeral entry — judges' typed-
 ## Operator tips
 
 - **Use Broadcast for projectors, streaming, and venue boards.** Open the header `⋯` menu → **📺 Broadcast…** to get a chooser with five options: **🖥️ Operator broadcast** (kiosk this screen — same as the legacy `/control?broadcast=1`), **📡 Audience broadcast — this event** (opens the spectator view for the current event in a new window, drag onto the projector), **📺 Audience broadcast — pick events…** (expands an inline sub-picker that lists every Live event with a checkbox; tick the ones you want side-by-side and click **Open broadcast (N)** to launch a new window grid of just those events), **🎬 Stream to OBS / live-streaming app…** (opens the chroma-key overlay URL + a 5-step OBS Browser Source recipe — see [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs--live-streaming-apps)), and **Venue hardware — Daktronics bridge…** (opens event-specific bridge commands for Daktronics RTD / ERTD venue workflows — see [Venue Integration](Venue-Integration#enable-from-the-control-room)). The audience-broadcast windows always open chromeless so the projector image stays clean. The multi-event picker is skipped when there are 0 or 1 Live events.
+- **Keep Schedule and Control Room separate.** Schedule is the public plan for boards, warmups, breaks, and delays. Control Room is the live scoring surface for the current event. If the current event pauses for two minutes, use Hold. If the whole afternoon shifts, update and publish the schedule.
 - **Check the connection pill** (top-left, next to the event picker). If wifi is patchy and the pill flips to red, scoring will queue locally but won't reach the server. Don't keep scoring during a disconnect — wait for the pill to go green.
 - **Top 5 Right Now is collapsed by default** — the audience-facing scoreboard already carries the standings + catch-up math continuously, so the operator's Control Room doesn't need a duplicate panel always-on. Click the **Top 5 Right Now** caret in the right column when you want to scan rankings between divers; the **catch-up math** appears below the rows (rounded UP to the next 0.5 since judges score in halves, so "needs avg 5.5" not "needs avg 5.2").
 - **Keyboard shortcuts beat clicking** for everything except picking a specific diver from the dive order. Tap **?** in the bottom action row for a popover listing every shortcut, or memorise ←/→ (advance), T (reset clock), H (hold), F (fail), R (redive), L (leaderboard) and you'll never reach for the mouse during a fast round.

@@ -4,6 +4,19 @@ The Session Scheduler turns a meet's events into a **choreographed day plan** �
 
 Before the scheduler, the only thing the app modelled above an event was its `scheduled_at` start time. The printed program was the source of truth and it was stale by lunch. The scheduler is the layer that turns those start times into something the meet actually runs on.
 
+## Quick path
+
+1. Create the meet and events in [Setting Up a Meet](Setting-Up-a-Meet).
+2. Open **Meet Manager** and click **Schedule** on the meet row.
+3. Turn **Edit mode** on.
+4. Review the auto-seeded warmups and event blocks.
+5. Drag events onto the correct board columns.
+6. Add breaks, ceremonies, equipment checks, or custom blocks.
+7. Fix or dismiss conflict warnings.
+8. Publish the schedule so spectators, coaches, divers, judges, and the program export all see the same plan.
+
+You should finish with every event on a board lane, no unresolved red conflicts, and a public timeline that matches the printed or announced run sheet.
+
 ## When to use it
 
 - A multi-event championship day with two or three boards running concurrently
@@ -36,7 +49,7 @@ Five block types:
 The very first time you open the schedule for a meet, the scheduler seeds it for you. For every event with a `scheduled_at`:
 
 - An **event_start** block is inserted at `[scheduled_at, scheduled_at + estimated duration]` on the matching board column
-- A **warmup** block of 45 minutes is inserted immediately before it (per World Aquatics rulebook guidance)
+- A **warmup** block of 45 minutes is inserted immediately before it
 
 The duration estimate is `total_rounds × number_of_competitors × 90 seconds`, falling back to 90 minutes for events with no roster yet. None of this is locked in — every auto-seeded block is editable from the moment it lands. Use it as a starting point and adjust.
 
@@ -143,6 +156,26 @@ Re-flow shifts propagate automatically: subscribed calendars re-fetch on their o
 
 Anyone with the meet URL can see the schedule. The public view is simpler than the operator timeline — a chronological list grouped by day, no board columns, mobile-friendly — meant for spectators and divers checking when their event runs. Re-flowed times update over the socket within seconds.
 
+## Meet-day checklist
+
+Before doors open:
+
+- Every event has a board, warmup, start time, and expected duration.
+- Every break or ceremony is represented on the timeline.
+- Judge, diver, board, and referee conflicts are resolved or deliberately dismissed with a reason.
+- The schedule is published.
+- The public meet page matches the printed or announced program.
+
+During the day:
+
+- Use **Hold / Resume** inside Control Room for a temporary pause inside one event.
+- Use the scheduler when a delay affects later warmups, another board, lunch, ceremonies, or officials.
+- Publish re-flow changes so the public schedule and iCal feed reflect the new plan.
+
+After the day:
+
+- Keep the final schedule published so the archive and program exports reflect what actually happened.
+
 ## Permissions
 
 | Role | Can read | Can edit / dismiss / reflow |
@@ -174,4 +207,4 @@ Some "but what about…" features that have been thought about and intentionally
 - [Setting Up a Meet](Setting-Up-a-Meet) — create the meet and events that feed the scheduler
 - [Running a Meet → Finalising the event](Running-a-Meet#finalising-the-event) — where the reflow modal pops
 - [Roles & Permissions](Roles-and-Permissions) — who can edit
-- [`docs/session-scheduler.md`](https://github.com/JediBrooker/DivingHQ/blob/main/docs/session-scheduler.md) — the engineering design doc this feature was built from
+- [`docs/session-schedulerr.md`](https://github.com/JediBrooker/DivingHQ/blob/main/docs/session-schedulerr.md) — the engineering design doc this feature was built from

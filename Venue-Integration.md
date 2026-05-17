@@ -4,6 +4,16 @@ DivingHQ emits a canonical, vendor-agnostic **scoreboard state** event that a lo
 
 DivingHQ now ships a reference **Daktronics RTD / ERTD bridge**. It consumes the existing `venue.scoreboard_state` payload and writes fixed-width RTD or JSON frames to UDP, TCP, stdout, a file, or a serial device.
 
+## Who does what?
+
+| Person | Responsibility |
+|---|---|
+| Meet operator | Opens Control Room, chooses **Broadcast → Venue hardware**, and gives the command to the venue technician |
+| Venue technician | Runs the bridge laptop on the venue network and confirms the board receives frames |
+| System administrator | Installs dependencies, checks firewall/network access, and provides the app URL |
+
+Run the one-shot **Test output** command before connecting to the real board. It proves the event is publishing venue state without sending anything to hardware.
+
 ## Enable from the Control Room
 
 For meet operators, the bridge setup lives in the same place as the projector and OBS tools:
@@ -20,6 +30,8 @@ The Control Room panel fills in the current event id and app URL for you. The ve
 - `--host` — the Daktronics ingest address or subnet broadcast address.
 - `--data-source` — the All Sport Pro / ERTD source. Source `0` sends to UDP `21000`; source `4` sends to UDP `21040`.
 - `--format json` — only when the venue's Data Studio workflow expects JSON fields instead of fixed-width RTD.
+
+Expected result: the bridge prints or sends a fresh frame whenever the active diver changes, a score lands, the meet is held/resumed, or the leaderboard changes.
 
 ## Daktronics bridge quick commands
 

@@ -100,7 +100,7 @@ The first section groups features **by persona** — pick your role to see what 
 |---|---|---|
 | Meet setup | Create a meet bundle (name, dates, venue, sponsor logo + link, description) | [Setting Up a Meet → Creating a meet](Setting-Up-a-Meet#creating-a-meet-the-bundle) |
 | Meet setup | Create events (gender, age group, height, total rounds, judges, format) | [Setting Up a Meet → Creating events](Setting-Up-a-Meet#creating-events) |
-| Meet setup | Event types — individual, synchro pair (9 or 11 judges), team | [Setting Up a Meet → Event types](Setting-Up-a-Meet#event-types) |
+| Meet setup | Event types — individual, synchro pair (7, 9, or 11 judges), team | [Setting Up a Meet → Event types](Setting-Up-a-Meet#event-types) |
 | Meet setup | Operator-prescribed round dives (lock specific dives per round) | [Setting Up a Meet → Operator-prescribed round dives](Setting-Up-a-Meet#operator-prescribed-round-dives) |
 | Meet setup | Round-structure rules — multi-section dive-list bulletins | [Setting Up a Meet → Round-structure rules](Setting-Up-a-Meet#round-structure-rules) |
 | Meet setup | Apply a World Aquatics-aligned template (one click) | [Setting Up a Meet → Suggested templates](Setting-Up-a-Meet#suggested-templates-world-aquatics-aligned) |
@@ -109,6 +109,10 @@ The first section groups features **by persona** — pick your role to see what 
 | Meet setup | Mixed-board events (1 m + 3 m, with per-row board height per dive) | [Setting Up a Meet → Mixed-board events](Setting-Up-a-Meet#mixed-board-events) |
 | Meet setup | CSV roster import | [Setting Up a Meet → CSV roster import](Setting-Up-a-Meet#csv-roster-import) |
 | Meet setup | Assign the judging panel + pick a referee | [Setting Up a Meet → Setting up the panel](Setting-Up-a-Meet#setting-up-the-panel) |
+| Schedule | Plan a whole championship day across boards, warmups, starts, breaks, and ceremonies | [Session Scheduler → Quick path](Session-Scheduler#quick-path) |
+| Schedule | Conflict warnings for board, judge, diver, and referee overlaps | [Session Scheduler → Conflict detection](Session-Scheduler#conflict-detection) |
+| Schedule | Publish public schedule + iCal export | [Session Scheduler → Public schedule](Session-Scheduler#public-schedule) |
+| Schedule | Re-flow later sessions when delays happen | [Session Scheduler → Live re-flow](Session-Scheduler#live-re-flow) |
 | Meet setup | Pre-meet checklist (panel filled, referee picked, roster non-empty, dive lists submitted) | [Setting Up a Meet → Pre-meet checklist](Setting-Up-a-Meet#pre-meet-checklist) |
 | Meet setup | Search + status-filter the events list (Upcoming / Live / Completed) | [Setting Up a Meet → Searching the events list](Setting-Up-a-Meet#searching-the-events-list) |
 | Schedule | Day timeline — one column per board, 30-min gridlines, blocks for warmups / event starts / breaks / ceremonies | [Session Scheduler → The day timeline](Session-Scheduler#the-day-timeline) |
@@ -146,6 +150,16 @@ The first section groups features **by persona** — pick your role to see what 
 | Broadcast | Multi-event `/broadcast/all` auto-grid (with subset picker) | [Scoreboard → Multi-event broadcast](Scoreboard#multi-event-broadcast-broadcastall) |
 | Broadcast | Stream Overlay (chroma-key Browser Source for OBS / Streamlabs / vMix) | [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs--live-streaming-apps) |
 | Broadcast | In-app OBS setup wizard (Control Room → 📺 Broadcast → 🎬 Stream to OBS) with Copy URL + 5-step Browser Source recipe | [Scoreboard → Getting the URL from the Control Room](Scoreboard#getting-the-url-from-the-control-room) |
+| Broadcast | In-app Daktronics bridge commands for venue hardware | [Venue Integration → Enable from the Control Room](Venue-Integration#enable-from-the-control-room) |
+
+### 🖥️ Venue technician / broadcaster
+
+| Section | Feature | Where |
+|---|---|---|
+| Venue hardware | Copy event-specific Daktronics RTD / ERTD bridge commands from Control Room | [Venue Integration → Enable from the Control Room](Venue-Integration#enable-from-the-control-room) |
+| Venue hardware | Run a one-shot RTD frame test before connecting to the board | [Venue Integration → Testing without hardware](Venue-Integration#testing-without-hardware) |
+| Venue hardware | Send live scoreboard state over UDP, TCP, serial, stdout, or file output | [Venue Integration → Daktronics bridge quick commands](Venue-Integration#daktronics-bridge-quick-commands) |
+| Streaming | Use OBS / Streamlabs / vMix Browser Source overlay | [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs--live-streaming-apps) |
 
 ### 🏛️ Org admin
 
@@ -202,6 +216,10 @@ Includes everything an org admin can do, **across every federation**, plus:
 ### Meet setup
 
 See the [Meet manager](#-meet-manager) section above for the full list — meet creation, event configuration, event types, prescribed round-dives, round-structure rules, templates, multi-stage progression, mixed-board, CSV roster import, panel assignment, pre-meet checklist, events-list search/filter.
+
+### Session schedule
+
+See [Session Scheduler](Session-Scheduler) for board lanes, warmups, event starts, breaks, ceremonies, conflict warnings, delay re-flow, publishing, and iCal export.
 
 ### Running a meet (Control Room)
 

@@ -13,6 +13,8 @@ The scoreboard is the audience-facing view. It works **anonymously** — no logi
 
 For a multi-event meet, the **meet landing page** at `/meet/<id>` is a better entry point — it lists every event in the meet with its status, and clicks through to the per-event scoreboard.
 
+If the meet manager has published a [Session Scheduler](Session-Scheduler), the meet landing page also becomes the public run sheet: warmups, event starts, breaks, ceremonies, and any published delay updates.
+
 ## Live broadcast layout
 
 ![Live broadcast layout](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/scoreboard-live.png)
@@ -204,6 +206,7 @@ If the event is part of a multi-event meet, the meet's public page at `/meet/<id
 
 - **Meet hero** — name, dates, venue, federation logo, optional sponsor branding
 - **Live / Upcoming / Completed counts** — at-a-glance status of how the meet is progressing
+- **Published schedule** — warmups, event starts, breaks, ceremonies, and delay updates from [Session Scheduler](Session-Scheduler)
 - **Event grid** — every event in the meet, status pill, click-through to its scoreboard
 - **📄 Program export…** — opens a chooser modal for a printable / spreadsheet-friendly meet program (see below)
 

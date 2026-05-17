@@ -2,6 +2,16 @@
 
 Common questions, error states, and "why is X happening" answers, plus a glossary of terms used elsewhere in the wiki.
 
+## Find the right fix
+
+| If the problem is about… | Start here |
+|---|---|
+| Login, registration, email, setup wizard | [Setup](#setup) |
+| Start Event, Control Room, scoring, judges | [Running a meet](#running-a-meet) |
+| Boards, warmups, judge overlaps, delays | [Session scheduler](#session-scheduler) |
+| Synchro panels and partners | [Synchro events](#synchro-events) |
+| Scoreboard, PDFs, performance | [Performance](#performance) |
+
 ## Setup
 
 ### "I just registered my federation, but I can't sign in"
@@ -52,7 +62,7 @@ If you've skipped one (e.g. randomise) the workflow button stays the colour of t
 
 ### "I clicked Start Event and a modal popped up — what is this?"
 
-The **Pre-Flight Review** modal. It's a last-chance summary of what's about to broadcast: roster size, judge panel composition, referee status, plus warnings for anything that looks misconfigured (synchro on a 5-judge panel, divers with incomplete dive lists, partial panel, missing referee). Two buttons: `Not yet` returns to the workflow; `▶ Go Live` actually flips the event to Live. See [Running a Meet → Pre-Flight Review modal](Running-a-Meet#pre-flight-review-modal).
+The **Pre-Flight Review** modal. It's a last-chance summary of what's about to broadcast: roster size, judge panel composition, referee status, plus warnings for anything that looks misconfigured (invalid synchro panel, divers with incomplete dive lists, partial panel, missing referee). Two buttons: `Not yet` returns to the workflow; `▶ Go Live` actually flips the event to Live. See [Running a Meet → Pre-Flight Review modal](Running-a-Meet#pre-flight-review-modal).
 
 ### "Where did the Finalise Event button go mid-meet?"
 
@@ -109,13 +119,52 @@ Yes — the scoreboard ships with a built-in chroma-key overlay designed for OBS
 
 From the Control Room, open the header `⋯` menu → **📺 Broadcast…** and pick **🎬 Stream to OBS / live-streaming app…**. The panel shows the overlay URL for the current event with a one-click **Copy** button and a 5-step Browser Source recipe (add Browser Source → paste URL @ 1920×1080 → add Chroma Key filter → position → go live). See [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs--live-streaming-apps) for the full walkthrough including chroma-colour overrides for venues with green-spill lighting.
 
+## Session scheduler
+
+### "My schedule has a red conflict"
+
+Red conflicts mean two things cannot happen at the same time. The most common cases are:
+
+- Two events on the same board at the same time
+- The same judge assigned to overlapping events
+- The same referee assigned to overlapping events
+- A synchro event with an invalid panel split
+
+Click the warning, then either move the event, change the board, edit the panel, or add a break between sessions. See [Session Scheduler → Common warnings](Session-Scheduler#common-warnings).
+
+### "The public meet page is showing old times"
+
+You probably have unpublished schedule changes. Open **Meet Manager → Schedule**, review the draft timeline, and click **Publish**. The public meet page, program export, dashboards, and iCal export read from the published schedule.
+
+Calendar apps may still cache old iCal entries. Treat the public meet page as the source of truth for last-minute changes.
+
+### "An event is running late — should I use Hold or Schedule?"
+
+Use **Hold** inside the Control Room when the current event is paused temporarily: video review, equipment check, referee discussion.
+
+Use **Schedule** when the delay changes the rest of the day: later warmups, another board, lunch, ceremonies, or judge assignments. Update the timeline and publish the change.
+
+### "Why is warmup 45 minutes?"
+
+That is the default starting point for planning. Change it in the scheduler if your venue, federation bulletin, or session type needs a different warmup length.
+
+### "The schedule won't estimate an event finish"
+
+The scheduler needs enough information to estimate duration: rounds, roster size, and event type. If you are still building the event, set a manual duration and refine it once the roster is known.
+
 ## Synchro events
 
-### "Why does my synchro event need 9 or 11 judges?"
+### "Why does my synchro event need 7, 9, or 11 judges?"
 
-World Aquatics rule. The panel splits into three sub-groups: Exec A (Diver A's execution), Exec B (Diver B's execution), Sync (synchronisation). Mathematically you need at least 2 + 2 + 5 = 9 judges to fill all three groups with the right roles.
+Synchro panels split into three sub-groups: Exec A (Diver A's execution), Exec B (Diver B's execution), and Sync (synchronisation). DivingHQ supports 7, 9, and 11 judge synchro panels:
 
-A 5-judge synchro panel doesn't have the role split — you'd just get five generic judges and the WA scoring formula won't work correctly. The Create Event form lets you pick 5 for synchro, but it's effectively misconfigured.
+| Panel size | Exec A | Exec B | Sync |
+|---|---|---|---|
+| 7 | 2 judges | 2 judges | 3 judges |
+| 9 | 2 judges | 2 judges | 5 judges |
+| 11 | 3 judges | 3 judges | 5 judges |
+
+A 5-judge synchro panel doesn't have enough slots for the role split. Use 7, 9, or 11 so judges see the correct role hints and the Control Room can validate the panel before going Live.
 
 ### "Synchro pair from two countries — only one country chip showing"
 
@@ -192,7 +241,11 @@ For panels of 5+, the highest and lowest scores are dropped before summing. For 
 
 ### Synchro sub-panels
 
-The 9 or 11 judge panel splits into three groups: Exec A (judges scoring Diver A's execution), Exec B (judges scoring Diver B's execution), and Sync (judges scoring how well the pair stayed together). See [Setting Up a Meet](Setting-Up-a-Meet).
+The 7, 9, or 11 judge panel splits into three groups: Exec A (judges scoring Diver A's execution), Exec B (judges scoring Diver B's execution), and Sync (judges scoring how well the pair stayed together). See [Setting Up a Meet](Setting-Up-a-Meet).
+
+### Session scheduler
+
+The meet-level plan for boards, warmups, event starts, breaks, ceremonies, officials, and delays. It is separate from event status: the schedule says when something should happen; the Control Room flips an event from Upcoming to Live when it actually starts.
 
 ### Per-round DD limit
 

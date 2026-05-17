@@ -53,10 +53,11 @@ After the round advances (the operator clicks Next Diver, or auto-advance fires)
 
 ## Synchro events
 
-The 9 or 11 judge panel splits into three sub-groups:
+Synchro panels split into three sub-groups:
 
 | Panel | Exec A | Exec B | Sync |
 |---|---|---|---|
+| 7-judge | Judges 1 – 2 (Diver A's execution) | Judges 3 – 4 (Diver B's execution) | Judges 5 – 7 |
 | 9-judge | Judges 1 – 2 (Diver A's execution) | Judges 3 – 4 (Diver B's execution) | Judges 5 – 9 |
 | 11-judge | Judges 1 – 3 | Judges 4 – 6 | Judges 7 – 11 |
 

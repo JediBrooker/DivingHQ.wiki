@@ -10,6 +10,8 @@ This page covers:
 - Right-to-left (RTL) support
 - How federation admins / developers can add new languages or refresh existing ones via the AI translation pipeline
 
+If you only want to use DivingHQ in another language, read [Supported languages](#supported-languages), [Switching language](#switching-language), and [Right-to-left](#right-to-left-arabic). The translation-runner sections are for maintainers.
+
 ## Supported languages
 
 | Region | Languages |

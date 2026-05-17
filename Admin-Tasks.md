@@ -2,6 +2,21 @@
 
 This page covers everything an org admin (or system admin) does when they're NOT actively running a meet — managing users, clubs, teams, audit logs, and federation records.
 
+## Which admin task do I need?
+
+| If you need to… | Go to |
+|---|---|
+| Approve users, grant roles, reset passwords | [User Manager](#user-manager) |
+| Create clubs or assign club codes | [Clubs](#clubs) |
+| Create team entries | [Teams](#teams) |
+| Review score changes | [Score Audit Log](#score-audit-log) |
+| Review role changes | [Role Audit Log](#role-audit-log) |
+| Set up an international meet | [Hosting an international meet](#hosting-an-international-meet) |
+| Plan boards, warmups, and event timing | [Session Scheduler](Session-Scheduler) |
+| Approve new federations or run migrations | [System admin tasks](#system-admin-tasks) |
+
+Org admins work inside one federation. System admins work across every federation and should treat cross-org actions as production operations.
+
 ## The dashboard at a glance
 
 The dashboard's **Pulse strip** is the operator's first signal of "what's happening across the federation right now". For org admins it surfaces three kinds of pending work — each as a clickable, hoverable chip:
