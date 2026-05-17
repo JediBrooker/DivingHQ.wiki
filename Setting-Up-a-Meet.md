@@ -293,7 +293,7 @@ Filters compose with the existing sysadmin org filter. If the active filters hid
 
 ## Common pitfalls
 
-- **Forgetting to set the panel size for synchro.** A 5-judge synchro panel doesn't have an Exec A / Exec B / Sync split — the WA rule needs 9 or 11 judges. The Create Event form doesn't enforce this; you'll see judges scoring without role hints if you misconfigure.
+- **Forgetting to set the panel size for synchro.** A 5-judge synchro panel doesn't have an Exec A / Exec B / Sync split — the WA rule needs 7, 9 or 11 judges. The Create Event form doesn't enforce this; you'll see judges scoring without role hints if you misconfigure.
 - **Setting `entries_close_at` in the past.** Divers can't submit. Meet manager has to use the late-entry override for every diver. Just leave it null while testing.
 - **Mixing teams across federations in a Team event.** All teams in a team event must belong to the same org. The UI filters this for you, but a direct API call won't.
 - **Forgetting the referee.** The yellow Sign Off step blocks Start Event until a referee authorises. Set them up before the meet day. The Pre-Flight Review modal also flags this as a warning before the event flips Live, so you get a second chance.
