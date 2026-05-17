@@ -52,6 +52,7 @@ The person actually running the meet on the day. Lives in the Control Room view 
 
 **Can:**
 - Schedule events (`scheduled_at`) and set the registration deadline (`entries_close_at`)
+- Build the day timeline in the [Session Scheduler](Session-Scheduler) — warmups, event starts, breaks, ceremonies — with conflict warnings, live re-flow on event completion, and duplicate-to-next-day
 - Import a roster from CSV
 - Lock the dive order, drag-reorder pre-meet, or randomise starts
 - Drive the Control Room during the meet — advance divers round by round
@@ -71,6 +72,7 @@ The licensed official on deck. Doesn't score dives themselves — supervises the
 - Read the per-event score audit log to see who entered or changed each score
 - Authorise a score correction (the audit row records them as the actor)
 - Confirm synchro panels have valid exec/sync subgroups (9 or 11 judges)
+- Edit the [Session Scheduler](Session-Scheduler) — same write access as a meet manager
 
 The Sign Off step accepts either a **password** or an **approved push notification** on the referee's phone — both write the same row to the audit log.
 

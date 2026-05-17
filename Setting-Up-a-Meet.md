@@ -291,6 +291,10 @@ Once your federation has run a season's worth of meets, the Meet Manager's "Your
 
 Filters compose with the existing sysadmin org filter. If the active filters hide everything, the empty state shows a `Clear filters` link so you don't get stuck on an empty list.
 
+## Scheduling the day
+
+For a multi-event championship day where two or three boards run concurrently, the [Session Scheduler](Session-Scheduler) lays the events out on a vertical timeline with auto-seeded warmups, conflict warnings (judge double-bookings, board overlap, divers entered in two concurrent events), per-conflict dismissal, live re-flow when an event runs long, duplicate-to-next-day, and a public iCal feed for spectators / coaches. The **Schedule** link on each meet row in Meet Manager opens it. Skippable for single-event club meets — just set `scheduled_at` on each event and the scoreboard handles the rest.
+
 ## Common pitfalls
 
 - **Forgetting to set the panel size for synchro.** A 5-judge synchro panel doesn't have an Exec A / Exec B / Sync split — the WA rule needs 7, 9 or 11 judges. The Create Event form doesn't enforce this; you'll see judges scoring without role hints if you misconfigure.

@@ -18,6 +18,8 @@ The first section groups features **by persona** — pick your role to see what 
 | Public meet page | See visiting federations chip strip on international meets | [Scoreboard → Public meet landing page](Scoreboard#public-meet-landing-page) |
 | Public meet page | Click into any event for live broadcast or recap | [Scoreboard → Public meet landing page](Scoreboard#public-meet-landing-page) |
 | Public meet page | Download customisable program (PDF or CSV) | [Scoreboard → Program export](Scoreboard#program-export) |
+| Public meet page | Subscribe to the day-by-day schedule in Apple / Google / Outlook calendar (`.ics`) | [Session Scheduler → iCal export](Session-Scheduler#ical-export) |
+| Public meet page | Read the public session schedule — warmups, event starts, breaks, re-flowed in real time | [Session Scheduler → Public schedule](Session-Scheduler#public-schedule) |
 | Live scoreboard | Watch a 3-column live broadcast (completed dives · current performer · standings) | [Scoreboard → Live broadcast layout](Scoreboard#live-broadcast-layout) |
 | Live scoreboard | See the live judge-tile strip as each judge submits | [Scoreboard → Live broadcast layout](Scoreboard#live-broadcast-layout) |
 | Live scoreboard | Read the catch-up projection (what each diver needs to overtake) | [Scoreboard → Catch-up projection](Scoreboard#catch-up-projection) |
@@ -55,6 +57,7 @@ The first section groups features **by persona** — pick your role to see what 
 | Profile | Public sharing — `/profile/<id>` URL for anyone | [Diver Portal → Public sharing](Diver-Portal#public-sharing) |
 | Profile | Grant a coach read-only access | [Diver Portal → Coach access](Diver-Portal#coach-access) |
 | Notifications | In-app inbox + push notifications (meet starting, results posted, reserve promoted, etc.) | [Admin Tasks → Notifications](Admin-Tasks#notifications) |
+| Schedule | Subscribe to the meet schedule in Apple / Google / Outlook calendar | [Session Scheduler → iCal export](Session-Scheduler#ical-export) |
 | Auth | Sign in, forgot password, email verification | [FAQ → Authentication](FAQ#authentication) |
 
 ### 🧑‍⚖️ Judge
@@ -80,6 +83,7 @@ The first section groups features **by persona** — pick your role to see what 
 | Cut 3 sign-off | Scan a QR code → land directly on `/sign-off-codes?code=…` (deep-link bounce through `/login`) | [Admin Tasks](Admin-Tasks) |
 | Score Audit Log | Open the Score Audit Log for any event in the federation | [Admin Tasks → Score Audit Log](Admin-Tasks#score-audit-log) |
 | Control Room | Optionally drive a meet from the Control Room (referee can run a meet too) | [Running a Meet](Running-a-Meet) |
+| Schedule | Edit the session schedule — same write access as a meet manager | [Session Scheduler → Permissions](Session-Scheduler#permissions) |
 
 ### 🎓 Coach
 
@@ -88,6 +92,7 @@ The first section groups features **by persona** — pick your role to see what 
 | Linked diver access | Read-only view of every diver who granted access (their dashboard widgets, meet history) | [Diver Portal → Coach access](Diver-Portal#coach-access) |
 | Public profiles | Same cross-org browse as a diver | [Diver Portal → Cross-org browse](Diver-Portal#cross-org-browse) |
 | Compare | Side-by-side compare two divers | [Diver Portal → Compare two divers](Diver-Portal#compare-two-divers) |
+| Schedule | Subscribe to a meet's session schedule (iCal) to track every linked diver's call-times | [Session Scheduler → iCal export](Session-Scheduler#ical-export) |
 
 ### 🎮 Meet manager
 
@@ -106,6 +111,15 @@ The first section groups features **by persona** — pick your role to see what 
 | Meet setup | Assign the judging panel + pick a referee | [Setting Up a Meet → Setting up the panel](Setting-Up-a-Meet#setting-up-the-panel) |
 | Meet setup | Pre-meet checklist (panel filled, referee picked, roster non-empty, dive lists submitted) | [Setting Up a Meet → Pre-meet checklist](Setting-Up-a-Meet#pre-meet-checklist) |
 | Meet setup | Search + status-filter the events list (Upcoming / Live / Completed) | [Setting Up a Meet → Searching the events list](Setting-Up-a-Meet#searching-the-events-list) |
+| Schedule | Day timeline — one column per board, 30-min gridlines, blocks for warmups / event starts / breaks / ceremonies | [Session Scheduler → The day timeline](Session-Scheduler#the-day-timeline) |
+| Schedule | Auto-seeded warmup + event blocks from each event's `scheduled_at` (editable) | [Session Scheduler → Auto-seeded from events](Session-Scheduler#auto-seeded-from-events) |
+| Schedule | Edit mode — drag to move, drag edges to resize, click empty cell to insert, hover-× to delete | [Session Scheduler → Edit mode](Session-Scheduler#edit-mode) |
+| Schedule | Conflict warnings — judge / board / diver / referee double-bookings, hard (red) vs soft (amber) | [Session Scheduler → Conflict detection](Session-Scheduler#conflict-detection) |
+| Schedule | Per-conflict dismissal with audit trail; resurfaces if windows or resource membership change | [Session Scheduler → Dismissing a conflict](Session-Scheduler#dismissing-a-conflict) |
+| Schedule | Judge availability badge in the Judge Panel Modal (green available / amber busy) | [Session Scheduler → Conflicts from the Judge Panel Modal](Session-Scheduler#conflicts-from-the-judge-panel-modal) |
+| Schedule | Live re-flow on event completion — "Reschedule downstream" modal with per-block checkboxes | [Session Scheduler → Live re-flow](Session-Scheduler#live-re-flow) |
+| Schedule | Duplicate session to next day (preserves shape, clears event references) | [Session Scheduler → Duplicate to next day](Session-Scheduler#duplicate-to-next-day) |
+| Schedule | Public iCal feed per meet (`/api/meets/<id>/schedule.ics`) — coaches / federations subscribe | [Session Scheduler → iCal export](Session-Scheduler#ical-export) |
 | Control Room | 3-column live operator layout (history · active diver · queue) | [Running a Meet → Layout](Running-a-Meet#layout) |
 | Control Room | Pre-Flight Review modal (last-chance roster / panel / referee / warnings summary) | [Running a Meet → Pre-Flight Review modal](Running-a-Meet#pre-flight-review-modal) |
 | Control Room | Set the active diver (any roster row, in any order) | [Running a Meet → Setting the active diver](Running-a-Meet#setting-the-active-diver) |

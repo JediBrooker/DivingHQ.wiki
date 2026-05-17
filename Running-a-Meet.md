@@ -209,6 +209,8 @@ Clicking either Finalise affordance opens a confirm modal listing what'll happen
 
 Click `Finalise & publish` to commit. A success toast confirms the recap is live, and an Undo snackbar (12 second window) at the bottom of the screen catches misclicks.
 
+If the meet uses the [Session Scheduler](Session-Scheduler) AND this event ran more than 5 minutes long against its scheduled end, a **Reschedule downstream** modal appears immediately after finalise — it lists every downstream block on the same session, defaults to all checked, and atomically shifts the confirmed blocks forward by the delta. Spectators on the public schedule and iCal subscribers see the new times within seconds. See [Session Scheduler → Live re-flow](Session-Scheduler#live-re-flow) for the full behaviour.
+
 Finalising is **reversible** by an org admin (open the event in Meet Manager → set status back to Live), but reversing means the audience-facing recap disappears until you re-finalise.
 
 ### Judge Ranking Analysis button
