@@ -20,6 +20,7 @@ This wiki is the **user guide** — how to use the app for a meet. For setup, de
 | Check how a judge is tracking against the panel | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
 | Submit a dive list / view my analytics as a diver | [Diver Portal & Profile](Diver-Portal) |
 | Manage users, clubs, teams, audit logs | [Admin Tasks](Admin-Tasks) |
+| Switch the app to my language (25 supported, incl. Arabic RTL) | [Languages & Translation](Languages) |
 | Look up a keyboard shortcut | [Keyboard Shortcuts](Keyboard-Shortcuts) |
 | Diagnose something that looks wrong | [FAQ & Troubleshooting](FAQ) |
 

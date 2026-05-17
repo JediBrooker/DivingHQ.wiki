@@ -252,6 +252,18 @@ See the [Org admin](#-org-admin) and [System administrator](#-system-administrat
 | Judge | Local score queue on connection drop, syncs when back online | [Judging → Connection drops](Judging#connection-drops) |
 | Meet manager | Live state survives a server restart | [Running a Meet → Meets survive server restart](Running-a-Meet#meets-survive-server-restart) |
 
+### Languages & translation
+
+| Persona | Feature | Where |
+|---|---|---|
+| All | 25 supported languages — every page can render in any of them | [Languages & Translation](Languages) |
+| All | In-app language switcher on Home, Login, and Dashboard | [Languages → Switching language](Languages#switching-language) |
+| All | Choice persists across sign-in / sign-out via localStorage | [Languages → What persists](Languages#what-persists) |
+| All | First-visit auto-detect from `navigator.language` (a phone set to French lands on French) | [Languages → First-visit auto-detect](Languages#first-visit-auto-detect) |
+| Arabic-speakers | Full RTL layout flip — `<html dir="rtl">` set in lockstep with the locale, page chrome mirrors automatically | [Languages → Right-to-left (Arabic)](Languages#right-to-left-arabic) |
+| Org admin / developer | AI-assisted translation pipeline — `npm run translate` fans out to Anthropic's API to fill in new keys for every locale | [Languages → Refreshing existing translations](Languages#refreshing-existing-translations) |
+| Org admin / developer | Adding a brand-new language is a 4-step process — register, target, translate, build | [Languages → Adding a new language](Languages#adding-a-new-language) |
+
 ---
 
 ## See also

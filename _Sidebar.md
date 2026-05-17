@@ -10,6 +10,7 @@
 - [Scoreboard](Scoreboard)
 - [Diver Portal](Diver-Portal)
 - [Admin Tasks](Admin-Tasks)
+- [Languages & Translation](Languages)
 - [Venue Integration](Venue-Integration)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [FAQ](FAQ)
