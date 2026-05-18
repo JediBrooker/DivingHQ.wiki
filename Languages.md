@@ -69,7 +69,7 @@ Adding a brand-new locale is a four-step process:
    - Add a `SUPPORTED_LOCALES` entry: `{ code: 'xx', label: 'Native Name', flag: '🇽🇽' }`
    - Add `xx` to the `messages` map
    - If RTL, set `rtl: true` on the entry
-2. **Add the language to the translation script** (`scripts/translate-locales.js`) — append `xx: "English description for the AI prompt"` to `TARGET_LANGUAGES`. This is what the Anthropic-API-backed translator uses to pick voice and register.
+2. **Add the language to the translation script** (`scripts/translate-locales.js`) — append `xx: "English description for the AI prompt"` to `TARGET_LANGUAGES`. This is what the AI translator uses to pick voice and register.
 3. **Run the translator**:
    ```bash
    ANTHROPIC_API_KEY=sk-… npm run translate -- --locales xx
@@ -83,11 +83,31 @@ Adding a brand-new locale is a four-step process:
 
 That's it — every page in the app now renders in the new language.
 
+## Choosing a provider
+
+The translation script supports **two LLM backends** — pick whichever key you have. The provider is selected automatically from the env vars at run time:
+
+| Provider | Activation | Default model | Override env |
+|---|---|---|---|
+| **Anthropic** (default when both keys present) | `ANTHROPIC_API_KEY=sk-ant-…` | `claude-sonnet-4-5` | `ANTHROPIC_MODEL` |
+| **OpenAI** | `OPENAI_API_KEY=sk-…` (only, no Anthropic key) | `gpt-5-mini` | `OPENAI_MODEL` or `OPENAI_TRANSLATE_MODEL` |
+
+Force OpenAI when you have both keys set:
+
+```bash
+TRANSLATE_PROVIDER=openai OPENAI_API_KEY=sk-… npm run translate
+```
+
+For enterprise / self-hosted OpenAI-compatible endpoints, set `OPENAI_BASE_URL` (must be `https://` and on the allowlist: `openai.com`, `azure.com`, `localhost`). Extend the allowlist via `OPENAI_BASE_URL_ALLOW="my-corp-host.example,…"` if you have a legitimate endpoint elsewhere.
+
 ## Refreshing existing translations
 
 Same script handles top-up translations when new keys are added to `en.json`:
 
 ```bash
+# Preview what would be translated — no API calls, no key needed
+node scripts/translate-locales.js --dry-run
+
 # Translate any new English keys into every locale at once
 ANTHROPIC_API_KEY=sk-… npm run translate
 
@@ -104,13 +124,13 @@ Behavior:
 
 - **Idempotent** — already-translated keys are skipped unless `--force` is passed.
 - **Atomic per locale** — if the model returns malformed JSON for one locale the script aborts that locale only; other locales aren't affected.
-- **Cheap** — about USD 0.02 per locale at current Anthropic Sonnet pricing for the full 459-key dictionary, less for incremental top-ups.
+- **Cheap** — about USD 0.05 per locale at current Anthropic Sonnet 4.5 pricing for the full ~980-key dictionary, less for incremental top-ups. Similar with `gpt-5-mini` on OpenAI.
 
 ## How translations are stored
 
 ```
 src/locales/
-├── en.json    ← English source of truth (~459 keys)
+├── en.json    ← English source of truth (~980 keys)
 ├── es.json    ← Spanish
 ├── fr.json    ← French
 ├── de.json    ← German
