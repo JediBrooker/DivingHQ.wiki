@@ -72,7 +72,7 @@ Flip **Edit mode** on to make the timeline interactive. When edit mode is off, t
 
 Every save round-trips through the conflict detector. If your edit introduces a conflict, the affected block flashes red (hard) or amber (soft), and the new conflict appears in the **Conflicts drawer** (collapsible panel on the right of the timeline).
 
-The drawer's state — open / closed, "show dismissed" toggle — persists per-user in `localStorage`, matching the same pattern as the locale switcher.
+The drawer's state — open / closed, "show dismissed" toggle — persists per-user in `localStorage`, matching the same pattern as the theme toggle (the other per-user `localStorage` control in the signed-in app shell).
 
 ## Conflict detection
 

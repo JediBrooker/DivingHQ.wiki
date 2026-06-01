@@ -46,11 +46,11 @@ For each judge on the panel and each competing entity (diver, pair, or team — 
 - The entity's **actual** rank + panel-trimmed total (the official result)
 - The rank that entity would hold in a hypothetical scenario where the whole panel scored exactly like one judge — one such column per judge on the panel, with the hypothetical total shown beneath the rank on a second line so the magnitude is visible without hovering
 
-Cells where a judge's hypothetical rank disagrees with the official rank are tinted cyan — **pale for a single-position swap** (a normal disagreement in a tight field), **brighter for two or more positions** (the kind that would have re-shuffled the podium). Hovering a cell shows the underlying hypothetical total and the rank delta; hovering a column header shows that judge's identity (`J3 — Maria Schmidt · GER`).
+Cells where a judge's hypothetical rank disagrees with the official rank are **highlighted in blue** — the fill is a touch stronger for bigger rank swaps, so a podium-reshuffling disagreement stands out from a routine one. Hovering a cell shows the underlying hypothetical total and the rank delta; hovering a column header shows that judge's identity (`J3 — Maria Schmidt · GER`).
 
 For synchro events each row is a pair (`Lead & Partner`); for team events each row is a team (named, no individual /profile link). For individual events the row label links straight through to the lead diver's `/profile`.
 
-The card is **expanded by default** so spectators see the matrix on first paint; the header still acts as a collapse toggle for anyone who wants a tighter view. The same payload that backs the table also feeds the score-chip tooltip enhancement elsewhere on the page (the "Ranked this dive Nth of M in round R" line).
+The card is **collapsed by default**; click the section header to expand it and reveal the full matrix. The same payload that backs the table also feeds the score-chip tooltip enhancement elsewhere on the page (the "Ranked this dive Nth of M in round R" line).
 
 **CSV / PDF export** buttons at the top of the section produce a federation-reporting-friendly artefact. The CSV carries one row per entity with `actual_rank`, `actual_total`, and `(rank, total)` columns for each judge; the PDF mirrors the on-screen matrix in landscape A4 form. Both endpoints are public — same transparency stance as the rest of the scoreboard.
 
@@ -64,6 +64,15 @@ Every per-judge score chip on the scoreboard — live or recap, individual or sy
 - **Click** the chip and you land on `/judge-profile/<judge-id>` — the same public Judge Analysis page covered in [Judging](Judging#judge-analysis--how-am-i-tracking).
 
 The link works for anonymous spectators too — judge profiles are public by design ([Judging](Judging#judge-analysis--how-am-i-tracking) explains the transparency stance). It's the fastest way for a curious viewer to dig into a panel call: tap the chip, see whether the judge has a track record of scoring divers from country X higher than the panel kept-mean, or check their per-board-height bias.
+
+## Judge Analysis page
+
+The standalone **Judge Analysis** page at `/judge-analysis` is a public surface (no login required) with two tabs:
+
+- **By Event** — pick any Completed event from the dropdown and the full per-judge ranking matrix renders (the same component as the recap card described above). Deep-link to a specific event with `?event=<id>`. Signed-out visitors browse completed events from the public archive; signed-in users see their own org's events too.
+- **By Judge** — search the public judge directory (name, federation, country). Each result row links to that judge's `/judge-profile/:id` analytics page.
+
+Signed-in users reach **Judge Analysis** via the sidebar. Anonymous spectators see a minimal top bar with a Home link — same pattern as the Scoreboard itself.
 
 ## Catch-up projection
 

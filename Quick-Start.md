@@ -78,16 +78,16 @@ See [Roles & Permissions](Roles-and-Permissions) for what each role can do.
 
 ![Meet Manager](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/meet-manager.png)
 
-Click **Meet Manager** from the dashboard. The left column is the **New Event** form; the right column lists your existing events.
+Click **Meet Manager** from the dashboard. The layout is master-detail: a **left rail** lists your meets (All events / each meet / Ungrouped events); the **right pane** shows that selection's events with a search box and status filter chips. Use **+ New meet** on the rail to create a meet bundle; use **+ New event** or **+ Add event** in the right-pane header to create an event (optionally pre-bundled into the selected meet).
 
-Minimum to get an event running:
+Minimum to get an event running (fill these in the New Event modal):
 
 - **Event Name** — e.g. "Women 3 m Springboard"
 - **Event Type** — Individual / Synchro Pair / Team
 - **Gender** — Male / Female / Mixed (used for filters and headings)
 - **Board / Platform Height** — 1 m, 3 m, 5 m, 7.5 m, 10 m
 - **Judge Panel Size** — 5 for most individual events; **7, 9, or 11** for synchro, depending on the meet format
-- **Number of Rounds** — typically 5 or 6 for a final, 3 for a trial
+- **Rounds** — defined by the **Round dives editor**: click **+ Add Dive** to add a round row (one row = one round). The live badge shows "N rounds". Typically 5 or 6 rows for a final, 3 for a trial.
 
 Optional but useful:
 
@@ -96,7 +96,7 @@ Optional but useful:
 - **Per-round DD limits** — common in junior events (rounds 1 – N capped to a max DD).
 - **Save as Template** — once you've built a configuration you'll reuse, save it. Future events apply it with one click.
 
-Click **Create Event**. The event lands in your Your Events list with status **Upcoming**.
+Click **Create Event**. The event lands in the right pane with status **Upcoming**.
 
 ## 6. Build the roster
 

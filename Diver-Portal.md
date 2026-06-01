@@ -2,11 +2,11 @@
 
 DivingHQ has three diver-facing surfaces:
 
-- **Competitor view** (`/competitor`) — submit a dive list for an upcoming event, save and re-use templates, watch the live scoreboard for events you're in.
+- **Dive Sheets** (`/competitor`) — submit a dive list for an upcoming event, save and re-use templates, watch the live scoreboard for events you're in. In the left sidebar the link is labelled **Dive Sheets** (previously "My Events").
 - **Meet day view** (`/me/meet/<eventId>`) — focused phone-deck experience while a meet is in progress: your next dive, current rank, what you need to score for gold/silver/bronze. See [Meet day view](#meet-day-view) below.
 - **Diver Profile** (`/profile/<id>`) — a public-ish dashboard with your career stats, personal bests, score-trend sparkline, and a customisable analytics panel.
 
-All three work on phone (most divers use phones) or desktop.
+All three work on phone (most divers use phones) or desktop. The signed-in app shell uses a **light theme by default**; switch to dark with the theme toggle in the top bar. Your preference is saved in `localStorage`.
 
 ## Meet day view
 
@@ -188,6 +188,24 @@ If a coach is linked to you (via `coach_diver_links`, approved by your org admin
 - Your saved templates — and they can save new ones to your account
 
 The coach link is bidirectional and visible in your account settings. You can request an unlink at any time.
+
+## Changing clubs
+
+The **My club** card appears at the top of your Dive Sheets page (`/competitor`). It shows your current club and lets you request a move.
+
+### Within the same federation
+
+Click **Request club change**, pick the destination club from the dropdown, add an optional note, and click **Submit request**. Your org admin reviews and approves or rejects the request in **User Manager → Requests**. While your request is pending, the card shows a "Pending" badge with the target club; you can cancel it at any time.
+
+### Cross-organisation transfer
+
+If you are transferring to a club in a different federation, the request becomes a **3-way handshake**:
+
+1. Your current org's admin approves the outgoing transfer.
+2. The target org's admin approves the incoming transfer.
+3. You confirm the transfer on your end — the card shows a **Confirm transfer** button when both admins have approved and your confirmation is still outstanding.
+
+Every step is audit-logged. The transfer is only applied once all three confirmations are recorded.
 
 ## Cross-org browse
 

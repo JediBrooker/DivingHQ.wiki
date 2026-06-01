@@ -46,6 +46,31 @@ Top of the food chain inside one federation — the person whose name is on the 
 - Sign off federation records
 - Manage clubs and teams within the federation
 
+### User Manager — per-user drawer
+
+From **User Manager** (`/users`), an org admin can open any member's drawer and:
+
+- **Edit personal & competition details** — full name, date of birth, gender, nationality
+- **Manage account lifecycle**:
+  - **Suspend** — blocks the user at login until reactivated
+  - **Reactivate** — lifts a suspension
+  - **Resend email verification** — re-sends the verification link (useful for users who never confirmed their address)
+  - **Send password reset** — emails a reset link
+- **Edit org roles** — add or remove role pills (the full set: org admin, meet manager, referee, judge, coach, diver, spectator)
+
+All role changes are written to the role audit log.
+
+### Club-change and cross-org transfer requests
+
+A diver requests a club change from the "My club" card on their own profile. The request lands in **User Manager → Requests tab** for the org admin to action.
+
+| Request type | Who must approve |
+|---|---|
+| Same-org club change | The diver's current org admin |
+| Cross-org transfer | Source-org admin **+** target-org admin **+** the diver's own confirmation (3-way handshake) |
+
+For cross-org transfers the Requests tab shows which of the three approvals have been received (Source / Target / Diver). The transfer only completes when all three are in. Everything is audit-logged.
+
 ## Meet manager
 
 The person actually running the meet on the day. Lives in the Control Room view for those eight hours.
@@ -131,4 +156,4 @@ Friends, family, sponsors. Often anonymous — no account, no token. Frequently 
 
 ## Multiple roles per user
 
-A user can hold more than one `org_role` at the same time — e.g. a person who's a `meet_manager` for one event and a `judge` on the panel of another. The dashboard merges the tiles they have access to. The system administrator manages role assignments from the **User Manager** drawer (see [Admin Tasks](Admin-Tasks)).
+A user can hold more than one `org_role` at the same time — e.g. a person who's a `meet_manager` for one event and a `judge` on the panel of another. The dashboard merges the tiles they have access to. Org admins (and the system administrator) manage role assignments from the **User Manager** drawer (see [Admin Tasks](Admin-Tasks)).

@@ -119,6 +119,31 @@ Yes — the scoreboard ships with a built-in chroma-key overlay designed for OBS
 
 From the Control Room, open the header `⋯` menu → **📺 Broadcast…** and pick **🎬 Stream to OBS / live-streaming app…**. The panel shows the overlay URL for the current event with a one-click **Copy** button and a 5-step Browser Source recipe (add Browser Source → paste URL @ 1920×1080 → add Chroma Key filter → position → go live). See [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs--live-streaming-apps) for the full walkthrough including chroma-colour overrides for venues with green-spill lighting.
 
+## Judge Analysis
+
+### "What is the Judge Analysis page?"
+
+**Judge Analysis** (`/judge-analysis`) is a public transparency tool — no account needed. It has two tabs:
+
+- **By Event** — pick any Completed event to see a per-judge ranking matrix: where each diver/pair/team would have placed if every scoring judge had judged like that judge alone. Synchro events are segmented into Exec A / Exec B / Sync. Results can be exported to CSV or PDF.
+- **By Judge** — search the public judge directory and open any judge's `/judge-profile` analytics page.
+
+Signed-in users see the page inside the full CRM shell (it is also in the left sidebar under **Judge Analysis**). Logged-out users see a minimal top chrome — the event data and judge profiles are the same either way.
+
+### "Can I link someone directly to a specific event's analysis?"
+
+Yes. The URL updates to `/judge-analysis?event=<id>` when you pick an event — copy and share that URL and it will pre-select the same event for anyone who opens it.
+
+## Club change
+
+### "How do I request a club change?"
+
+Open your **Dive Sheets** page (`/competitor`). The **My club** card at the top shows your current club. Click **Request club change**, pick the new club, add an optional note, and submit. Your org admin reviews and approves or rejects the request in **User Manager → Requests**.
+
+### "I'm transferring to a club in a different federation — why does it say 'Pending' for so long?"
+
+Cross-federation transfers require three approvals: your current org's admin, the target org's admin, and finally **your own confirmation** (a **Confirm transfer** button appears on the My club card once both admins have signed off). Nothing moves until all three are recorded — that is by design to prevent accidental or unauthorised transfers.
+
 ## Session scheduler
 
 ### "My schedule has a red conflict"

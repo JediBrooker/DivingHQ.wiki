@@ -7,6 +7,7 @@ This page covers everything an org admin (or system admin) does when they're NOT
 | If you need to… | Go to |
 |---|---|
 | Approve users, grant roles, reset passwords | [User Manager](#user-manager) |
+| Approve club changes and org transfers | [Club-change requests](#club-change-and-cross-org-transfer-requests) |
 | Create clubs or assign club codes | [Clubs](#clubs) |
 | Create team entries | [Teams](#teams) |
 | Review score changes | [Score Audit Log](#score-audit-log) |
@@ -53,11 +54,15 @@ When a chip's count is more than a glance can absorb, click the chip itself (rat
 
 Click any user's row to open the **edit drawer** on the right. The drawer shows:
 
-- **Profile** — full name, username, email, club assignment
-- **Roles** — current roles in this org, with grant/revoke buttons
-- **Role audit history** — every grant/revoke ever applied to this user, with actor + timestamp
-- **Coach links** (for divers) — list of coaches linked to this diver, with approve/revoke buttons (system admin or org admin)
-- **Linked divers** (for coaches) — same shape, the other direction
+- **Club assignment** — pick from the org's existing clubs or create a new one inline; saving is immediate.
+- **Personal & competition details** — full name, date of birth, gender, nationality. Saved as a single PUT; blank fields clear the stored value.
+- **Account lifecycle** — four actions, each available to an org admin:
+  - **Suspend account** — requires confirmation; the user is blocked at login immediately. Suspended accounts show a badge and a **Reactivate** button instead.
+  - **Resend verification email** — only shown when the user's email is unverified.
+  - **Send password reset** — emails a single-use reset link to the user (requires SMTP; without it the URL is returned in the response for manual delivery).
+- **Roles** — current roles in this org, toggled as checkboxes; each change saves automatically and updates the role audit log.
+- **Role audit history** — every grant/revoke ever applied to this user, with actor + timestamp.
+- **Coach links** — list of coach ↔ diver links involving this user, with add/remove controls.
 
 ### Granting and revoking roles
 
@@ -68,6 +73,24 @@ Tick the role chip → grant. Untick → revoke. Both write to the role audit lo
 Coach role users can request to be linked to a diver from their own dashboard. The request lands as a pending row in the diver's User Manager record; an org admin approves or rejects. Once linked, the coach sees the diver's full profile + analytics + templates.
 
 A diver can have multiple coaches over time; a coach can mentor multiple divers. The link is bidirectional but **gated on org-admin approval** — divers can't be silently surveilled by anyone who claims to be their coach.
+
+### Club-change and cross-org transfer requests
+
+Divers initiate club changes from their own profile ("My club" card). Org admins action the resulting requests in **User Manager → Requests tab**.
+
+The Requests tab shows two sections:
+
+- **Role requests** — pending role grant requests, approve or deny each.
+- **Club change requests** — pending club or org moves, with type badges (`club change` or `transfer`).
+
+For **same-org club changes** (diver moving from one club to another within your federation), a single org-admin approval completes the move.
+
+For **cross-org transfers** (diver moving to a different federation), a **three-way handshake** is required — each approval step is visible as a status chip on the request card:
+- **Source ✓** — the diver's current org admin has approved.
+- **Target ✓** — the receiving org admin has approved.
+- **Diver ✓** — the diver themselves has confirmed the transfer.
+
+The move only finalises once all three are in. Every approval and the final transfer are audit-logged.
 
 ## Clubs
 
@@ -188,7 +211,7 @@ System admins can see every user across every federation via the User Manager. U
 
 ### Resetting a password
 
-Click any user → the drawer has a **Force Password Reset** button. The user's existing token is invalidated; they're emailed a single-use reset link (or, if SMTP isn't configured, the system admin sees the reset URL in the response and can deliver it manually).
+System admins (and org admins for their own federation's users) can send a password reset from the User Manager drawer — click the user's row, then **Send password reset** in the Account section. The user is emailed a single-use reset link (or, if SMTP isn't configured, the reset URL is returned in the response for manual delivery). The user's existing tokens are invalidated once they complete the reset.
 
 ### Migrations
 

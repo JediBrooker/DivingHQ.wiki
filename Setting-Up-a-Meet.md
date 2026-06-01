@@ -24,7 +24,7 @@ You are ready for meet day when every event has a roster, a complete dive-list s
 
 ## Creating a meet (the bundle)
 
-From the dashboard, click **Meet Manager** → look for the **Meets** sub-tab (or go to `/manager` directly). Click **New Meet**.
+Go to `/manager` (or click **Meets & events** in the sidebar). The left rail lists your meets. Click **+ New meet** on the rail to open the New Meet modal.
 
 Required:
 
@@ -43,7 +43,7 @@ A meet can stay empty — you'll attach events to it next. The meet's public lan
 
 A meet supports **multiple sponsor logos** (title sponsor + presenting sponsors + venue / apparel partners) with optional rotation during the live broadcast.
 
-Open the **[Edit]** button on a meet row in Meet Manager. The Edit Meet modal carries:
+Select a meet on the left rail, then click the **Edit** button in the right-pane detail header. The Edit Meet modal carries:
 
 - **Sponsor name** — plain-text "Powered by" used when no logo has been uploaded
 - **Sponsor link** — where the plain-text "Powered by" anchor goes (per-logo links override this)
@@ -68,7 +68,7 @@ Pre-migration meets that carried a single external `sponsor_logo_url` keep rende
 
 ## Creating events
 
-Click **+ New Event** from the Meet Manager toolbar to open the New Event modal. The form has the following fields:
+In the right pane, click **+ New event** (or **+ Add event** when a specific meet is selected on the rail) to open the New Event modal. The form has the following fields:
 
 ### Required
 
@@ -148,7 +148,7 @@ Sometimes the meet manager wants every diver to dive the same thing in the same 
 1. In the New Event modal, in the **Round dives** editor, click on an empty row's "Diver picks · click to pin a dive" placeholder.
 2. The autocomplete popover opens — type a dive code (e.g. `5132`) or part of the description, and pick from the matches.
 3. The row now shows the pinned dive (`5132D · DD 3.0`). Click the ↺ button on the row to unpin it back to "diver picks".
-4. Click **+ Add Dive** to add another row, or **+ 5 rounds** / **+ 6 rounds** / **+ 8 rounds** to bulk-add free slots.
+4. Click **+ Add Dive** again for each additional round — one row per round. Leave a row unpinned ("Diver picks") to let divers choose that round freely.
 
 If the dive you need isn't in the directory, click **+ Add a new dive…** in the autocomplete popover. A sub-modal pops with the same fields as `/dive-directory` (code, height, position, DD, description). Submit it — the dive is added to your federation's directory and immediately bound to the row that opened the picker.
 
@@ -177,14 +177,14 @@ Real-world youth bulletins almost always specify the **shape** of a dive list, n
 >
 > *(each set of 4 must be from different groups — forward, back, reverse, inward, twist)*
 
-To configure this, expand the **Round structure** editor in the New Event form:
+To configure this, use the **Round dives** and **Round structure** editors in the New Event form:
 
-1. Set **Number of Rounds** to `8`.
-2. Click **+ Add section** twice and fill out:
+1. Click **+ Add Dive** eight times in the **Round dives** editor to create 8 round rows. The live badge confirms "8 rounds".
+2. Click **+ Add section** twice in the **Round structure** editor and fill out:
    - **Section 1**: label `Voluntary`, rounds `4`, DD-sum cap `7.6`, **Min different groups** `4`
    - **Section 2**: label `Optional`, rounds `4`, no DD cap, **Min different groups** `4`
 
-The two section panels appear underneath the round-count field and the running `n / 8 rounds` total flips green once the section round-counts add up to the event's total. You can keep adding sections (e.g. a `3 + 2 + 3` split for a more complex format) as long as the section rounds sum to the event's total.
+The two section panels appear in the **Round structure** editor and the running `n / 8 rounds` total flips green once the section round-counts add up to the event's total rounds. You can keep adding sections (e.g. a `3 + 2 + 3` split for a more complex format) as long as the section rounds sum to the event's total.
 
 Each section accepts:
 
@@ -307,7 +307,7 @@ See [Running a Meet](Running-a-Meet) for the operator's perspective.
 
 ## Searching the events list
 
-Once your federation has run a season's worth of meets, the Meet Manager's "Your Events" panel piles up. A toolbar above the list keeps things scannable when there are 4+ events:
+Once your federation has run a season's worth of meets, the right pane can fill up. A **search box** and **status filter chips** in the right-pane header keep things scannable:
 
 - **Search box** — free-text match over event name, age group, venue, and (sysadmin view) org name.
 - **Status chips** — `All / Upcoming / Live / Completed`, each showing the per-status count. Click to filter; click `All` to clear.

@@ -35,6 +35,8 @@ The first section groups features **by persona** — pick your role to see what 
 | Results Archive | Search across event name, org name, country | [Scoreboard → Results Archive](Scoreboard#results-archive) |
 | Results Archive | CSV export of the filtered list | [Scoreboard → Results Archive](Scoreboard#results-archive) |
 | Judge profile | Open any judge's public analysis page from a score chip | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
+| Judge Analysis | **By Event** tab (`/judge-analysis`) — pick a Completed event, see the per-judge ranking matrix (where each diver/pair/team would place under each judge's scores alone); synchro events segmented into Exec A / Exec B / Sync; CSV + PDF export | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
+| Judge Analysis | **By Judge** tab — search the public judge directory, open any judge's `/judge-profile` analytics | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
 | Diver profile | Open any diver's public profile (history + analytics widgets) | [Diver Portal → Diver Profile](Diver-Portal#diver-profile) |
 | Diver compare | Side-by-side compare any two divers | [Diver Portal → Compare two divers](Diver-Portal#compare-two-divers) |
 
@@ -56,6 +58,7 @@ The first section groups features **by persona** — pick your role to see what 
 | Profile | Cross-org browse — view any public profile across all federations | [Diver Portal → Cross-org browse](Diver-Portal#cross-org-browse) |
 | Profile | Public sharing — `/profile/<id>` URL for anyone | [Diver Portal → Public sharing](Diver-Portal#public-sharing) |
 | Profile | Grant a coach read-only access | [Diver Portal → Coach access](Diver-Portal#coach-access) |
+| Profile | Request a club change from the "My club" card (same-org changes need admin approval; cross-org transfers are a 3-way handshake: source-org admin + target-org admin + diver confirmation) | [Diver Portal → Diver Profile](Diver-Portal#diver-profile) |
 | Notifications | In-app inbox + push notifications (meet starting, results posted, reserve promoted, etc.) | [Admin Tasks → Notifications](Admin-Tasks#notifications) |
 | Schedule | Subscribe to the meet schedule in Apple / Google / Outlook calendar | [Session Scheduler → iCal export](Session-Scheduler#ical-export) |
 | Auth | Sign in, forgot password, email verification | [FAQ → Authentication](FAQ#authentication) |
@@ -169,8 +172,11 @@ Includes everything a meet manager can do, plus:
 |---|---|---|
 | User Manager | List every user in the org with name + email + roles + clubs | [Admin Tasks → User Manager](Admin-Tasks#user-manager) |
 | User Manager | Click-row-to-edit any user | [Admin Tasks → Click-row-to-edit](Admin-Tasks#click-row-to-edit) |
+| User Manager | Edit personal & competition details from the per-user drawer (full name, date of birth, gender, nationality) | [Admin Tasks → User Manager](Admin-Tasks#user-manager) |
+| User Manager | Account lifecycle — suspend / reactivate (suspended users are blocked at login), resend email verification, send password reset | [Admin Tasks → User Manager](Admin-Tasks#user-manager) |
 | User Manager | Grant / revoke roles (multi-role per user supported) | [Admin Tasks → Granting and revoking roles](Admin-Tasks#granting-and-revoking-roles) |
 | User Manager | Link a coach to a diver (or vice-versa) | [Admin Tasks → Coach ↔ Diver links](Admin-Tasks#coach--diver-links) |
+| User Manager | Action club-change and cross-org transfer requests in the **Requests tab** | [Admin Tasks → User Manager](Admin-Tasks#user-manager) |
 | Clubs | Create / edit / delete clubs (with short code + colour for chip rendering) | [Admin Tasks → Clubs](Admin-Tasks#clubs) |
 | Teams | Create teams + assign divers; per-team dive lists | [Admin Tasks → Teams](Admin-Tasks#teams) |
 | Score Audit Log | Read every score-related event for any meet in the federation | [Admin Tasks → Score Audit Log](Admin-Tasks#score-audit-log) |
@@ -228,6 +234,18 @@ See the [Meet manager](#-meet-manager) and [Referee](#-referee) sections above.
 ### Judging
 
 See the [Judge](#-judge) section above.
+
+### Judge Analysis (`/judge-analysis`)
+
+Public-accessible (no login required). Signed-in users see it in the sidebar.
+
+| Persona | Feature | Where |
+|---|---|---|
+| Anyone | **By Event** tab — pick a Completed event; see the per-judge ranking matrix (where each diver, pair, or team would place under each individual judge's scores alone) | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
+| Anyone | Synchro events segmented into Exec A / Exec B / Sync columns in the matrix | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
+| Anyone | CSV + PDF export of the ranking matrix | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
+| Anyone | **By Judge** tab — search the public judge directory; open any judge's `/judge-profile` analytics | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
+| Anyone | Deep-link to a specific event's matrix via `?event=<id>` | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
 
 ### Scoreboard (live + recap + archive)
 
@@ -289,7 +307,7 @@ See the [Org admin](#-org-admin) and [System administrator](#-system-administrat
 | Persona | Feature | Where |
 |---|---|---|
 | All | 25 supported languages — every page can render in any of them | [Languages & Translation](Languages) |
-| All | In-app language switcher on Home, Login, and Dashboard | [Languages → Switching language](Languages#switching-language) |
+| All | In-app language switcher on public pages (Home, Login) | [Languages → Switching language](Languages#switching-language) |
 | All | Choice persists across sign-in / sign-out via localStorage | [Languages → What persists](Languages#what-persists) |
 | All | First-visit auto-detect from `navigator.language` (a phone set to French lands on French) | [Languages → First-visit auto-detect](Languages#first-visit-auto-detect) |
 | Arabic-speakers | Full RTL layout flip — `<html dir="rtl">` set in lockstep with the locale, page chrome mirrors automatically | [Languages → Right-to-left (Arabic)](Languages#right-to-left-arabic) |

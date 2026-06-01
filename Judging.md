@@ -114,7 +114,10 @@ The page is **public on purpose** — every score the rollups aggregate is alrea
 
 - **Your own page**: tap *Analysis* on the Judge tile of your dashboard. Goes to `/judge-profile/<your-id>` and lights up the Customise button so you can pick which widgets to show.
 - **Anyone else's**: from the public scoreboard, **click any score chip**. The chip's tooltip shows the judge's identity (`J3 — Maria Schmidt · GER · Munich Diving Club`) and clicking opens their analysis page.
-- **Browse all judges**: `/judges` is a public directory with a search box, federation filter, country code filter, and a *Min scores* filter to hide judges without enough sample for the bias number to be meaningful.
+- **Judge Analysis hub** (`/judge-analysis`): a public, sidebar-linked page with two tabs:
+  - **By Event** — pick any Completed event and see the per-judge ranking matrix (same as the scoreboard recap card) for that event. Deep-linkable via `?event=<id>`.
+  - **By Judge** — browse the full judge directory with name, federation, and country filters; click **Open analysis →** on any row to reach that judge's `/judge-profile` page.
+- **Browse all judges directly**: `/judges` is a dedicated public directory with a search box, federation filter, country code filter, and a *Min scores* filter to hide judges without enough sample for the bias number to be meaningful.
 
 ### Default widgets
 
