@@ -306,7 +306,7 @@ See the [Org admin](#-org-admin) and [System administrator](#-system-administrat
 
 | Persona | Feature | Where |
 |---|---|---|
-| All | 25 supported languages — every page can render in any of them | [Languages & Translation](Languages) |
+| All | 26 supported languages — every page can render in any of them | [Languages & Translation](Languages) |
 | All | In-app language switcher on public pages (Home, Login) | [Languages → Switching language](Languages#switching-language) |
 | All | Choice persists across sign-in / sign-out via localStorage | [Languages → What persists](Languages#what-persists) |
 | All | First-visit auto-detect from `navigator.language` (a phone set to French lands on French) | [Languages → First-visit auto-detect](Languages#first-visit-auto-detect) |

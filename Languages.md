@@ -1,6 +1,6 @@
 # Languages & Translation
 
-DivingHQ ships with **25 supported languages** out of the box. Every page — login, registration, the diver portal, the operator Control Room, the judge terminal, the scoreboard, the coach console — can be rendered in any of them. The language a user picks persists across sign-in / sign-out, follows them to every page in the same session, and auto-detects on first visit from the browser's `navigator.language`.
+DivingHQ ships with **26 supported languages** out of the box. Every page — login, registration, the diver portal, the operator Control Room, the judge terminal, the scoreboard, the coach console — can be rendered in any of them. The language a user picks persists across sign-in / sign-out, follows them to every page in the same session, and auto-detects on first visit from the browser's `navigator.language`.
 
 This page covers:
 
@@ -18,13 +18,13 @@ If you only want to use DivingHQ in another language, read [Supported languages]
 |---|---|
 | 🌍 Western Europe | 🇬🇧 English · 🇪🇸 Español · 🇫🇷 Français · 🇩🇪 Deutsch · 🇮🇹 Italiano · 🇵🇹 Português |
 | 🌍 Northern Europe | 🇫🇮 Suomi · 🇸🇪 Svenska · 🇩🇰 Dansk · 🇳🇴 Norsk |
-| 🌍 Central / Eastern Europe | 🇵🇱 Polski · 🇭🇷 Hrvatski · 🇷🇸 Српски · 🇭🇺 Magyar · 🇬🇷 Ελληνικά · 🇹🇷 Türkçe |
+| 🌍 Central / Eastern Europe | 🇵🇱 Polski · 🇨🇿 Čeština · 🇭🇷 Hrvatski · 🇷🇸 Српски · 🇭🇺 Magyar · 🇬🇷 Ελληνικά · 🇹🇷 Türkçe |
 | 🌍 East Slavic | 🇷🇺 Русский · 🇺🇦 Українська |
 | 🌏 East Asia | 🇨🇳 中文 *(Simplified Mandarin)* · 🇯🇵 日本語 · 🇰🇷 한국어 |
 | 🌏 Southeast Asia | 🇮🇩 Bahasa Indonesia · 🇲🇾 Bahasa Melayu · 🇵🇭 Tagalog |
 | 🌍 Middle East | 🇸🇦 العربية *(RTL — full right-to-left layout flip)* |
 
-English is the source of truth — every other locale is translated against it. AI-assisted translations were generated against the diving-specific vocabulary in each language (e.g. Italian `tuffatore`, Mandarin `跳水运动员`, Japanese `飛び込み選手`, Arabic `غطّاس`, Tagalog uses natural English code-mix for technical scoreboard terms as is idiomatic in Filipino sport coverage).
+English is the source of truth — every other locale is translated against it. AI-assisted translations were generated against the diving-specific vocabulary in each language (e.g. Italian `tuffatore`, Czech `skokan`, Mandarin `跳水运动员`, Japanese `飛び込み選手`, Arabic `غطّاس`, Tagalog uses natural English code-mix for technical scoreboard terms as is idiomatic in Filipino sport coverage).
 
 ## Switching language
 
@@ -62,20 +62,24 @@ If you spot a layout glitch in Arabic that doesn't flip cleanly, [file a bug](ht
 
 ## Adding a new language
 
-Adding a brand-new locale is a four-step process:
+Adding a brand-new locale is a six-step process:
 
-1. **Register the locale** in `src/i18n/index.js`:
-   - Add an `import xx from '@/locales/xx.json'`
+1. **Register the locale (client)** in `src/i18n/index.js`:
+   - Add a lazy loader to the `loaders` map: `xx: () => import('@/locales/xx.json')` — every non-English locale is code-split and fetched on demand; only `en` is bundled synchronously
    - Add a `SUPPORTED_LOCALES` entry: `{ code: 'xx', label: 'Native Name', flag: '🇽🇽' }`
-   - Add `xx` to the `messages` map
    - If RTL, set `rtl: true` on the entry
-2. **Add the language to the translation script** (`scripts/translate-locales.js`) — append `xx: "English description for the AI prompt"` to `TARGET_LANGUAGES`. This is what the AI translator uses to pick voice and register.
-3. **Run the translator**:
+2. **Register the locale (server)** for error messages, email templates, and PDF column headers:
+   - Add `xx` to the `SUPPORTED` array in `lib/server-i18n.js`
+   - Create `src/locales/server-xx.json`, mirroring the smaller `server-en.json` structure
+   - Bump the supported-count assertions in `test/server-i18n.test.js`
+3. **Add the language to the translation script** (`scripts/translate-locales.js`) — append `xx: "English description for the AI prompt"` to `TARGET_LANGUAGES`. This is what the AI translator uses to pick voice and register.
+4. **Add the locale to the parity gate** — append `"xx"` to the `LOCALES` list in `test/i18n-parity.test.js`. This test fails the build if any `en.json` key is missing, extra, or has a mismatched placeholder in the new locale.
+5. **Run the translator**:
    ```bash
    ANTHROPIC_API_KEY=sk-… npm run translate -- --locales xx
    ```
    The script reads every key from `en.json` and writes a fully-translated `src/locales/xx.json`. JSON structure, placeholders (`{n}`, `{minutes}`, `{round}`, `{name}`, …), the `{'@'}` email-placeholder escape, emoji and special characters all preserved verbatim.
-4. **Validate + build**:
+6. **Validate + build**:
    ```bash
    npm run build
    ```
