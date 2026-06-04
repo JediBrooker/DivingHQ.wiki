@@ -70,6 +70,8 @@ Pre-migration meets that carried a single external `sponsor_logo_url` keep rende
 
 In the right pane, click **+ New event** (or **+ Add event** when a specific meet is selected on the rail) to open the New Event modal. The form has the following fields:
 
+![New Event modal](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/new-event-modal.png)
+
 ### Required
 
 - **Event Name** — *"Women 3 m Springboard — Final"*. Shown in the scoreboard header and the printable program.

@@ -300,6 +300,12 @@ Email notifications fire automatically (best-effort, never block the response):
 
 Without `SMTP_HOST` configured, all email helpers silently no-op. Registrations + password changes still work; just no email.
 
+### In-app inbox
+
+Beyond email, every push notification and in-app banner is retained in the user's **Inbox** (`/inbox`, bell icon in the header) so a missed phone alert isn't lost. Users filter by category (Action required, Coach & team, Results, Operations), toggle unread-only, and **Mark all read**; each row deep-links to the relevant scoreboard, event, or approval queue.
+
+![Notifications inbox](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/inbox.png)
+
 ## Common admin pitfalls
 
 - **Promoting a meet manager too late.** Until they have the role, they can't open the Control Room. Promote them at least the day before.

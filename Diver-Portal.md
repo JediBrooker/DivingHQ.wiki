@@ -12,6 +12,8 @@ All three work on phone (most divers use phones) or desktop. The signed-in app s
 
 When an event you're entered in goes Live, the **Diver tab** of your dashboard surfaces a **Meet day · live now** card at the top. Tapping it lands on `/me/meet/<eventId>` — a focused, phone-first surface designed for the exact two minutes you have between drying off and walking up to the platform. No history, no analytics, no ads — just three things:
 
+![Diver meet day view](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/meet-day.png)
+
 ### 1. Your next dive
 
 The first round on your list whose judges haven't all submitted. Shows the dive code (`201B`), full description, board height, and DD. A round pip in the corner tells you which round (`R2/5`).
@@ -105,6 +107,10 @@ Once you've built a list, click **Save as Template**. Pick a name (e.g. `"3m Opt
 Templates are scoped per board height — a 3 m template won't appear when you're entering a 10 m event. They're saved per-user, so your teammates don't see your templates.
 
 A coach role can also save and load templates on behalf of their linked divers.
+
+A coach can also edit a linked diver's whole list from the **Coach Dive Lists** editor at `/coach/dive-lists/<event_id>` — every squad member's rounds, dive codes + DD, submission status, and withdraw control in one per-event view. The same round rules and operator-pinned dives are enforced exactly as in the diver's own portal.
+
+![Coach dive lists editor](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/coach-dive-lists.png)
 
 ## Diver Profile
 
