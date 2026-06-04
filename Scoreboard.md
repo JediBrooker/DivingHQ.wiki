@@ -238,9 +238,9 @@ GET /api/meets/:id/program.csv?include=dive_lists,judges,timing&seconds_per_dive
 
 Both endpoints are public — same transparency stance as the rest of the meet page. Omit `?include=` for the legacy schedule-only program.
 
-## Results Archive
+## Completed meets index (`/scoreboard`)
 
-`/scoreboard` (with no event id) is also the **Results Archive** — a browseable index of every completed meet across the entire DivingHQ install. Filters at the top:
+`/scoreboard` with no event id is the **platform index** — a browseable list of every meet *run on DivingHQ itself*, defaulting to Completed. (Not to be confused with the **Results Archive** sidebar item, which is the separate DiveRecorder historical archive documented below.) Filters at the top:
 
 ![Results Archive](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/results-archive.png)
 
@@ -254,6 +254,20 @@ Both endpoints are public — same transparency stance as the rest of the meet p
 Each event card shows the **competitor count** and **club count** so you can see meet size at a glance. PDFs are one click away.
 
 A CSV export of the filtered list is available too — useful for federation reporting.
+
+## Results Archive (DiveRecorder historical results)
+
+The **Results Archive** in the sidebar is a *separate* surface from the `/scoreboard` index above. It lives at `/results-archive` and browses **historical diving results imported from the [DiveRecorder Meet Explorer](https://www.diverecorder.co.uk/)** — meets that were never run on DivingHQ, mined into the `dr_*` tables so the platform has decades of UK/AUS results alongside its own.
+
+It's fully public (no login, no org) and read-only. You can explore three ways:
+
+- **Browse meets** — a paginated, searchable list. Filter by **meet name**, by **country** (each shows its meet count), and by a **date-range slider** (drag either end to narrow the window). Click a meet → its events → an event's ranked results → any diver's full divesheet.
+- **Explore by diver** — the always-visible **"Find a diver by name…"** search jumps straight to one athlete's complete result history across every archived meet, regardless of which meet they're filed under.
+- **Drill down** — meet → event → result is a clean drill-through; diver names link through to that diver's archived history.
+
+Because the source data is already public and carries no accounts, every endpoint (`/api/dr-archive/*`) is anonymous-readable.
+
+**System-admin only:** an **Import new meets** panel at the top of the page pulls meets not yet stored from DiveRecorder and reports live progress (discovered / imported / skipped). Regular users never see it.
 
 ## Spectator-side performance
 

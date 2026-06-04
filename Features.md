@@ -31,9 +31,10 @@ The first section groups features **by persona** — pick your role to see what 
 | Recap | View the podium spotlight + full standings + dive-by-dive breakdown | [Scoreboard → Recap layout](Scoreboard#recap-layout-completed-events) |
 | Recap | See the **Judge Ranking Analysis** matrix (per-judge hypothetical rankings) | [Scoreboard → Judge Ranking Analysis](Scoreboard#judge-ranking-analysis-completed-events) |
 | Recap | Download per-event PDFs (program, start list, score sheet, results) and CSV | [Scoreboard → Recap layout](Scoreboard#recap-layout-completed-events) |
-| Results Archive | Browse every completed meet — filter by country, year, height, club, status | [Scoreboard → Results Archive](Scoreboard#results-archive) |
-| Results Archive | Search across event name, org name, country | [Scoreboard → Results Archive](Scoreboard#results-archive) |
-| Results Archive | CSV export of the filtered list | [Scoreboard → Results Archive](Scoreboard#results-archive) |
+| Results Archive | Browse every completed meet — filter by country, year, height, club, status | [Scoreboard → Results Archive](Scoreboard#completed-meets-index-scoreboard) |
+| Results Archive | Search across event name, org name, country | [Scoreboard → Results Archive](Scoreboard#completed-meets-index-scoreboard) |
+| Results Archive | CSV export of the filtered list | [Scoreboard → Results Archive](Scoreboard#completed-meets-index-scoreboard) |
+| Results Archive (DiveRecorder) | Browse decades of historical UK/AUS results imported from DiveRecorder Meet Explorer — by meet, by diver, by date range (`/results-archive`) | [Scoreboard → Results Archive (DiveRecorder)](Scoreboard#results-archive-diverecorder-historical-results) |
 | Judge profile | Open any judge's public analysis page from a score chip | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
 | Judge Analysis | **By Event** tab (`/judge-analysis`) — pick a Completed event, see the per-judge ranking matrix (where each diver/pair/team would place under each judge's scores alone); synchro events segmented into Exec A / Exec B / Sync; CSV + PDF export | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
 | Judge Analysis | **By Judge** tab — search the public judge directory, open any judge's `/judge-profile` analytics | [Judging → Judge Analysis](Judging#judge-analysis--how-am-i-tracking) |
@@ -269,7 +270,7 @@ See the [Org admin](#-org-admin) and [System administrator](#-system-administrat
 | Spectator | Event results CSV (one row per dive) | [Scoreboard → Recap layout](Scoreboard#recap-layout-completed-events) |
 | Spectator | Per-diver score-sheet PDF | [Scoreboard → Recap layout](Scoreboard#recap-layout-completed-events) |
 | Spectator | Judge Ranking Analysis CSV + PDF | [Scoreboard → Judge Ranking Analysis](Scoreboard#judge-ranking-analysis-completed-events) |
-| Spectator | Results-Archive filtered CSV | [Scoreboard → Results Archive](Scoreboard#results-archive) |
+| Spectator | Results-Archive filtered CSV | [Scoreboard → Results Archive](Scoreboard#completed-meets-index-scoreboard) |
 | Diver | Dashboard PDF (every enabled widget, with date-range filter applied) | [Diver Portal → Export Dashboard PDF](Diver-Portal#export-dashboard-pdf) |
 | Meet manager | Start list PDF (`/api/events/:id/start-list.pdf`) | [Setting Up a Meet → CSV roster import](Setting-Up-a-Meet#csv-roster-import) |
 
@@ -298,7 +299,7 @@ See the [Org admin](#-org-admin) and [System administrator](#-system-administrat
 |---|---|---|
 | Spectator | PWA install — service-worker cache, chromeless launch, resilient on flaky 4G | [Scoreboard → Spectator-side performance](Scoreboard#spectator-side-performance) |
 | Spectator | Last-good-state-stays-painted on connection drop (no silent stale data) | [Scoreboard → Connection-lost banner](Scoreboard#connection-lost-banner) |
-| Spectator | Cached-data banner while a fresh refresh is in flight | [Scoreboard → Results Archive](Scoreboard#results-archive) |
+| Spectator | Cached-data banner while a fresh refresh is in flight | [Scoreboard → Results Archive](Scoreboard#completed-meets-index-scoreboard) |
 | Judge | Local score queue on connection drop, syncs when back online | [Judging → Connection drops](Judging#connection-drops) |
 | Meet manager | Live state survives a server restart | [Running a Meet → Meets survive server restart](Running-a-Meet#meets-survive-server-restart) |
 
