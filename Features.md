@@ -148,7 +148,7 @@ The first section groups features **by persona** — pick your role to see what 
 | Control Room | Synchro reserve replacement (pre-H2H only) | [Running a Meet → Synchro reserve replacement](Running-a-Meet#synchro-reserve-replacement-pre-h2h-only) |
 | Control Room | Confirm dialogs + toast feedback on every state change | [Running a Meet → Confirm dialogs and toast feedback](Running-a-Meet#confirm-dialogs-and-toast-feedback) |
 | Control Room | Survives server restart (active diver + meet hold rehydrate from `event_live_state`) | [Running a Meet → Meets survive server restart](Running-a-Meet#meets-survive-server-restart) |
-| Control Room | Operator keyboard shortcuts (←/→/Space/T/F/R/H/L + 1-9) | [Keyboard Shortcuts → Control Room](Keyboard-Shortcuts#control-room-control) |
+| Control Room | Per-pool keyboard shortcuts (1-9 focus / Space / → / H / L / F / R / C) | [Keyboard Shortcuts → Control Room](Keyboard-Shortcuts#control-room-control) |
 | Broadcast | Operator kiosk mode (`/control?broadcast=1`) | [Scoreboard → Broadcast mode](Scoreboard#broadcast-mode-venue-projector) |
 | Broadcast | Single-event audience broadcast in a new window | [Scoreboard → Broadcast mode](Scoreboard#broadcast-mode-venue-projector) |
 | Broadcast | Multi-event `/broadcast/all` auto-grid (with subset picker) | [Scoreboard → Multi-event broadcast](Scoreboard#multi-event-broadcast-broadcastall) |
@@ -290,7 +290,7 @@ See the [Org admin](#-org-admin) and [System administrator](#-system-administrat
 
 | Persona | Feature | Where |
 |---|---|---|
-| Meet manager | Control Room shortcuts (←/→/Space/T/F/R/H/L/1-9) | [Keyboard Shortcuts → Control Room](Keyboard-Shortcuts#control-room-control) |
+| Meet manager | Per-pool Control Room shortcuts (1-9 focus / Space / → / H / L / F / R / C) | [Keyboard Shortcuts → Control Room](Keyboard-Shortcuts#control-room-control) |
 | All | Browser-level shortcuts (Cmd+K command palette etc.) | [Keyboard Shortcuts → Browser-level shortcuts](Keyboard-Shortcuts#browser-level-shortcuts-worth-knowing) |
 
 ### Performance + offline

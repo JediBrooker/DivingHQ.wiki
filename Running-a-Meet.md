@@ -1,10 +1,16 @@
 # Running a Meet (Control Room)
 
-The Control Room (`/control`) is the operator's cockpit during a live meet. It's where the meet manager picks the active diver, advances rounds, fires referee actions, holds and resumes the meet for video review, and corrects scores after the fact.
+The Control Room (`/control`) is the operator's cockpit during a live meet. It's where the meet manager picks the active diver, advances rounds, fires referee actions, holds and resumes the meet for video review, and corrects scores after the fact — and it now drives **two or more events at once from a single window**, so a venue running 3 m and 10 m concurrently (or both stages of a Super Final) no longer needs a separate browser window per pool.
 
 This page covers the full eight-hour day. If you're new, do the [Quick Start](Quick-Start) first to set up an event, then come back here.
 
+With one event live, the Control Room is the familiar three-column board:
+
 ![Control Room](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/control-room.png)
+
+With several events live, each becomes its own pool card side by side and the side columns fold into drawers — see [Running multiple events at once](#running-multiple-events-at-once):
+
+![Control Room — two events at once](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/control-room-simultaneous.png)
 
 ## Meet-day checklist
 
@@ -25,28 +31,42 @@ During the day, use **Hold / Resume** for a temporary pause inside the current e
 
 | Problem | Fastest fix |
 |---|---|
-| Wrong diver is active | Click the correct row in Dive Order, or use Prev / Next |
-| Wrong score landed | Click the completed-dive card → Score Correction |
-| Diver needs to redo the dive | Adjust ▾ → Re-Dive |
-| Referee calls a failed dive | Adjust ▾ → Failed Dive |
-| Meet must pause | Press H or header ⋯ → Hold meet |
+| Wrong diver is active | Advance with **Next Diver →** on that event's pool card (the active diver also restores from the server if you reopen the room) |
+| Wrong score landed | Click the completed-dive card in **History** → Score Correction |
+| Diver needs to redo the dive | **Re-dive** on the pool card |
+| Referee calls a failed dive | **Failed** on the pool card |
+| Meet must pause | **⏸ Hold** on that event's pool card (pauses only that pool) |
 | Event is running late | Update [Session Scheduler](Session-Scheduler), then publish the change |
 | Wrong person was withdrawn | Use the Undo snackbar, or toggle the row back if the snackbar expired |
 | Event was finalised by mistake | Use the Undo snackbar, or org admin sets the event back to Live |
 
 ## Layout
 
-The Control Room is a three-column layout, deliberately pared back so only the things you need every dive are visible at rest. Anything occasional lives behind a small popover.
+A **top bar** runs across the whole Control Room and is the only event switcher: every Live event shows as a one-tap **chip** (the focused one highlighted), with an **All events** dropdown for upcoming/completed events on the left, and the action set — **History · Standings · Recovery · Tools** — on the right. (The event name lives here now; there's no separate page-title picker or `⋯` header menu.)
 
-- **Left column — Completed Dives.** Every scored dive in the event so far. Each card shows the diver's name + country chip, club affiliation, dive code + DD + description, and the per-judge scores with World Aquatics category colour-coding. Click any card to open the **score correction** modal.
-- **Centre column — Currently on Board.** A muted top line carries `Round X / Y · Diver N / N` with the 30-second shot clock anchored to the right. Beneath it, the big diver name dominates with the country chip and a small inline status pill (READY / DIVING / JUDGING — auto-cycled). Then the dive code + DD + description and the live judge tiles. The bottom action row reads `← Prev · Adjust ▾ · Next Diver → ▾ · ?` — Next Diver dominates as the primary affordance.
-- **Right column — Dive Order.** Up Next (next 3 by default, expandable), a **4-pip pre-meet stepper** above the colour-coded workflow button so the operator sees the whole flow at a glance, and **Top 5 Right Now** + **Dive Order** as collapsed accordions beneath. Click either caret to expand. If the event is not ready, this column is also where the blocking checklist appears.
+Below the bar, a Live event is the familiar three-column board, pared back so only the things you need every dive are visible at rest:
 
-The header is a flex row: **event picker** (a `<select>` styled as the page title) + status pill on the left; an action cluster with a **⋯ overflow menu** on the right. The `⋯` menu houses occasional actions (Hold, Sponsor branding, Finalise early, Manual score entry). When the meet is on hold, a `▶ Resume` pill appears in the header so resuming is one click away.
+- **Left column — History.** Every scored dive in the focused event so far: diver name + country, dive code + position, the dive total, and the **per-judge score chips** — the trimmed marks struck through, so you can see at a glance which scores counted. (Synchro events group the chips into Exec A / Exec B / Sync — see [Synchro events](#synchro-events).) Click any card to open the **Score Correction** modal.
+- **Centre — the pool card.** The active diver: a READY / DIVING / JUDGING status pill, `Round X / Y`, the 60-second shot clock, the big diver name + country, dive code + DD + description, the live judge tiles, a **Failed · Cap 2.0 · Re-dive** referee row, and the bottom-pinned **Next Diver → / Finalise** primary with an Auto-next picker (the `▾` aside). A per-card **⏸ Hold** sits in the card header.
+- **Right column — Standings.** The live leaderboard for the focused event, with an **Announce** button that flashes it on the spectator scoreboard.
+
+**Setup, Review, and Recovery** swap into the centre in place of the live board depending on the event's state: an Upcoming event shows the pre-meet workflow (below); a Completed event shows the final standings; the **Recovery** toggle opens a hold/resume cross-cut. The **Tools** button opens a drawer for the secondary surfaces (Broadcast, Reserves, Audit, Sponsor branding).
+
+## Running multiple events at once
+
+When more than one event is Live, the Control Room shows them **side by side** rather than one at a time. The **History** and **Standings** side columns collapse into edge **drawers** (tap a drawer to peek the focused pool's history or standings), and each Live event renders as its own **pool card** in the centre — each with its own shot clock, auto-advance, **⏸ Hold**, judge tiles, and referee actions. A background pool keeps receiving scores and can auto-advance itself while you work another, so a single operator can run 3 m and 10 m (or both stages of a Super Final) from one screen.
+
+![Control Room — two events at once](https://raw.githubusercontent.com/JediBrooker/DivingHQ/main/docs/screenshots/control-room-simultaneous.png)
+
+- **Switch focus** by tapping an event's chip in the top bar (or pick a non-Live event from **All events**). The focused card is outlined; History/Standings and the drawers follow the focused pool.
+- **Each pool is independent** — advancing, holding, or finalising one never touches another. Scores route to the right pool by event id, so a panel for a non-focused event still fills that card's tiles without stealing your place.
+- **Dropped-change safety.** If the server rate-limits a rapid `set_active_diver`, the change is caught client-side and the pool shows a **Retry** so the judges never end up on a stale diver.
+- **Two operators on one event.** The lease is advisory: if a second operator (or a second window) opens the same event, both see a "⚠ Also being controlled by another operator" notice. It never blocks — but two people driving the same pool will clobber each other, so coordinate. One operator per event is the supported model.
+- **Drive it from the keyboard.** Every hotkey acts on the *focused* pool, and the number keys switch focus — press **1**…**9** to pick a pool, then **Space** / **→** to advance it, **H** to hold, **L** to announce, and **F** / **R** / **C** for the referee's failed / re-dive / cap calls. Full list on the [Keyboard Shortcuts](Keyboard-Shortcuts) page.
 
 ## The pre-meet workflow
 
-Before the event flips to Live, the right column shows a four-step stepper above a colour-cycling action button so a new operator sees both **where they are** and **what's next** at a glance:
+Before the event flips to Live, the centre shows the **Setup** view — a four-step stepper above a colour-cycling action button so a new operator sees both **where they are** and **what's next** at a glance:
 
 ```
 (✓ Check-in) ── (✓ Randomise) ── (3) Sign Off ── (4) Start
@@ -79,18 +99,13 @@ Two buttons: **Not yet** returns to the workflow (you can fix whatever the warni
 
 ### Setting the active diver
 
-Click any row in the **Dive Order** (right column, in the Up Next list or the expanded Dive Order accordion) to make that diver the active diver. The centre column updates immediately, judges' phones receive the new `state_update`, and the audience-facing scoreboard shows the new performer.
+The pool card advances through the dive order with its **Next Diver →** primary: the button arms once the current dive's panel completes, and clicking it (or letting Auto-next fire) makes the next diver in the order active. Judges' phones receive the new `state_update` and the audience-facing scoreboard shows the new performer.
 
-You can also use **keyboard shortcuts** (full list at [Keyboard Shortcuts](Keyboard-Shortcuts)):
-
-- **←** / **→** or **Space** — previous / next diver
-- **1 – 9** — jump to roster position N
+When you reopen the Control Room mid-meet, each pool **restores the diver the server already has live** rather than resetting to the top of the order — so a reload (or a second operator opening the room) never yanks the judges back to diver 1.
 
 ### The shot clock
 
-A 30-second shot clock auto-starts when a new active diver is set. The timer is anchored to the top-right of the centre meta strip. Click the face to **pause / resume**, click ↻ to **reset**, or press **T**.
-
-The clock turns amber at 10 s, red at 5 s, and flashes when it hits 0. Per WA rules, the diver must have begun their dive by then — the operator should typically not need to intervene.
+A 60-second shot clock (the WA post-warning window) auto-starts when a pool's active diver changes, and **each Live pool runs its own** — a background pool keeps its own clock independent of the one you're focused on. The clock turns amber, then red, and flashes when it hits 0. Per WA rules, the diver must have begun their dive by then — the operator should typically not need to intervene. Holding the pool pauses its clock.
 
 ### Active diver status
 
@@ -112,27 +127,26 @@ Manual is the default — operator clicks Next Diver themselves. Pick a delay if
 
 ### Hold / Resume
 
-If you need to pause the meet (video review, referee discussion, equipment failure), press **H** or open the header `⋯` menu and click **⏸ Hold meet**. A modal asks for an optional reason. Once held:
+Hold is **per pool**: if you need to pause one event (video review, referee discussion, equipment failure), click **⏸ Hold** on that event's pool card. A second click resumes. Once held:
 
 - An amber banner appears on the spectator scoreboard with the reason text.
-- A standalone `▶ Resume` pill appears in the header (replacing the `⋯` trigger) so resuming is one click away.
-- Judge submit buttons are disabled.
-- The shot clock pauses.
-- Auto-advance is cancelled.
+- That pool's card shows a held bar and its `⏸ Hold` flips to `▶ Resume`.
+- Judge submit buttons for that event are disabled.
+- That pool's shot clock pauses and its auto-advance is cancelled.
 
-Press **H** again or click `▶ Resume` to lift the hold.
+Other Live pools keep running — holding 3 m doesn't pause 10 m. The **Recovery** toggle in the top bar opens a focused hold/resume cross-cut for the event you're on.
 
-### Referee actions (Adjust ▾)
+### Referee actions (Failed · Cap · Re-dive)
 
-In the bottom action row, click **Adjust ▾** between Prev and Next Diver to open a menu of three actions:
+Each pool card carries a referee action row beneath the judge tiles:
 
-| Item | Effect |
+| Button | Effect |
 |---|---|
-| **Failed Dive** (red on hover) | All judges' scores for this round set to 0. The audit log records the actor + reason. Press **F** to fire without opening the menu. |
-| **Cap Score** *max 2.0* (amber on hover) | Same as above but capped to 2.0 — used for "balk" or partial-attempt rules. |
-| **Re-Dive** (cyan on hover) | Wipes the current round's scores; the diver redives. The original attempt is preserved in the audit log with an "amended" marker. Press **R** to fire without opening the menu. |
+| **Failed** | All judges' scores for this round set to 0. The audit log records the actor. |
+| **Cap 2.0** | Same as above but capped to 2.0 — used for "balk" or partial-attempt rules. |
+| **Re-dive** | Wipes the current round's scores; the diver redives. The original attempt is preserved in the audit log with an "amended" marker. |
 
-Whichever path you use, the action broadcasts to judges' phones so the panel knows the dive was officially failed / capped / redived.
+Each button acts on **that card's** active diver and broadcasts to the judges' phones so the panel knows the dive was officially failed / capped / redived.
 
 ## Correcting a score
 
@@ -183,7 +197,7 @@ The diver lands in the dive order at the end of the current round. They keep all
 
 ## Withdrawing or scratching a diver
 
-Click the per-row `⋯` button on the diver's tile in the Dive Order panel (separate from the page-header `⋯` menu) → **Withdraw**. The diver is hidden from the active dive order but their existing scores stay in the audit log + history. An **Undo** snackbar appears at the bottom of the screen for 8 seconds — click it to reinstate immediately. After that, clicking the same row again toggles them back.
+Open the diver's row actions in the dive order → **Withdraw**. The diver is hidden from the active dive order but their existing scores stay in the audit log + history. An **Undo** snackbar appears at the bottom of the screen for 8 seconds — click it to reinstate immediately. After that, toggling the same row brings them back.
 
 Use **Scratch** for a diver who never started — they're removed from the standings entirely.
 
@@ -215,20 +229,17 @@ The roster panel shows each team grouped together; advancing through the dive or
 
 ## Round-end behaviour
 
-Once the last diver of a round scores their last judge, the operator gets a prompt: **"Announce standings for Round N?"**. Click yes and the spectator scoreboard flashes a full-screen leaderboard for ~6 seconds (per the auto-advance delay). The announcement event is captured in the audit log.
-
-You can preview the leaderboard at any time with **L** or by clicking the **Top 5 Right Now** caret in the right column to expand the standings inline.
+The focused pool's **Standings** column shows the live leaderboard continuously; its **Announce** button flashes a full-screen leaderboard on the spectator scoreboard whenever you want to call the standings (typically at the end of a round). The announcement is captured in the audit log.
 
 ## Finalising the event
 
-The Finalise Event button is **state-aware**:
+Finalising is driven from the pool card's primary button, which is **state-aware**:
 
-- **During pre-meet (Upcoming)** — hidden. The pre-meet workflow handles event start; "finalise" makes no sense before anything has happened.
-- **During Live mid-meet** — hidden from the header. Available via the `⋯` overflow menu as `✓ Finalise event early…` (amber-on-hover so the operator pauses before clicking) for the rare cases that warrant it: postponement, equipment failure, cut-short for safety.
-- **At the natural completion moment** — when the last dive of the last round is scored, the centre-column **Next Diver** button morphs into `✓ Event Complete — Finalise & View Results` AND the prominent header **Finalise Event ✓** button appears, so both affordances point at the same finalise.
-- **After Completed** — header button becomes `View Results` and re-opens the leaderboard recap.
+- **During pre-meet (Upcoming)** — the centre shows the Setup workflow, not a live board; "finalise" makes no sense before anything has happened.
+- **At the natural completion moment** — when the last dive of the last round is scored, that pool card's **Next Diver** button morphs into `✓ Finalise & View Results`. Each pool finalises independently, so finishing 3 m doesn't touch a still-running 10 m.
+- **After Completed** — the event drops off the Live board; selecting it from the top bar opens the Review view (final standings + recap).
 
-Clicking either Finalise affordance opens a confirm modal listing what'll happen:
+Clicking Finalise opens a confirm modal listing what'll happen:
 
 - Public scoreboard switches to recap mode (podium + full standings + dive-by-dive)
 - Event lands in the public Results Archive
@@ -351,15 +362,14 @@ The only thing not persisted is the per-judge ephemeral entry — judges' typed-
 
 ## Operator tips
 
-- **Use Broadcast for projectors, streaming, and venue boards.** Open the header `⋯` menu → **📺 Broadcast…** to get a chooser with five options: **🖥️ Operator broadcast** (kiosk this screen — same as the legacy `/control?broadcast=1`), **📡 Audience broadcast — this event** (opens the spectator view for the current event in a new window, drag onto the projector), **📺 Audience broadcast — pick events…** (expands an inline sub-picker that lists every Live event with a checkbox; tick the ones you want side-by-side and click **Open broadcast (N)** to launch a new window grid of just those events), **🎬 Stream to OBS / live-streaming app…** (opens the chroma-key overlay URL + a 5-step OBS Browser Source recipe — see [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs--live-streaming-apps)), and **Venue hardware — Daktronics bridge…** (opens event-specific bridge commands for Daktronics RTD / ERTD venue workflows — see [Venue Integration](Venue-Integration#enable-from-the-control-room)). The audience-broadcast windows always open chromeless so the projector image stays clean. The multi-event picker is skipped when there are 0 or 1 Live events.
-- **Keep Schedule and Control Room separate.** Schedule is the public plan for boards, warmups, breaks, and delays. Control Room is the live scoring surface for the current event. If the current event pauses for two minutes, use Hold. If the whole afternoon shifts, update and publish the schedule.
-- **Check the connection badge** (in the active-diver strip, to the right of the round/diver counters). If wifi is patchy and the badge shows "Connecting", scoring will queue locally but won't reach the server. Don't keep scoring during a disconnect — wait for it to show "Connected".
-- **Top 5 Right Now is collapsed by default** — the audience-facing scoreboard already carries the standings + catch-up math continuously, so the operator's Control Room doesn't need a duplicate panel always-on. Click the **Top 5 Right Now** caret in the right column when you want to scan rankings between divers; the **catch-up math** appears below the rows (rounded UP to the next 0.5 since judges score in halves, so "needs avg 5.5" not "needs avg 5.2").
-- **Keyboard shortcuts beat clicking** for everything except picking a specific diver from the dive order. Tap **?** in the bottom action row for a popover listing every shortcut, or memorise ←/→ (advance), T (reset clock), H (hold), F (fail), R (redive), L (leaderboard) and you'll never reach for the mouse during a fast round.
-- **Hover any disabled button** for a tooltip explaining the gate — *"Waiting for 2 more judge scores"* on Next Diver, *"Pick a referee from the list above first"* on Generate Code. Saves you guessing why the click doesn't work.
+- **Use Broadcast for projectors, streaming, and venue boards.** Open **Tools** (top bar) → **Broadcast…** for the chooser: kiosk this screen, open the spectator view for an event in a chromeless window for the projector, pick several Live events for a side-by-side broadcast grid, stream a chroma-key overlay to OBS (see [Scoreboard → Stream Overlay](Scoreboard#stream-overlay-for-obs--live-streaming-apps)), or wire up a Daktronics venue bridge (see [Venue Integration](Venue-Integration#enable-from-the-control-room)). The audience windows always open chromeless so the projector image stays clean.
+- **Keep Schedule and Control Room separate.** Schedule is the public plan for boards, warmups, breaks, and delays. Control Room is the live scoring surface. If one event pauses for two minutes, Hold that pool. If the whole afternoon shifts, update and publish the schedule.
+- **Watch the connection indicator.** If wifi is patchy and the socket shows as connecting, scoring queues locally but won't reach the server — wait for it to reconnect before relying on what you see.
+- **Running several pools? Let the cards work for you.** A non-focused pool keeps scoring and (if you've set Auto-next on it) advances itself, so you can leave 10 m ticking over while you drive 3 m. Switch focus with the chips only when a pool needs a hands-on call (a referee ruling, a correction).
+- **Hover any disabled button** for a tooltip explaining the gate — *"Waiting for 2 more judge scores"* on Next Diver. Saves you guessing why the click doesn't work.
 
 ## Next steps
 
 - [Judging](Judging) — what judges see while you're driving the meet
 - [Scoreboard](Scoreboard) — what the audience sees
-- [Keyboard Shortcuts](Keyboard-Shortcuts) — the cheat sheet
+- [Setting Up a Meet](Setting-Up-a-Meet) — configuring events before the day

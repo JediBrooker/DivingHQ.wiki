@@ -1,29 +1,24 @@
 # Keyboard Shortcuts
 
-DivingHQ is built for fast operator hands. Most of the Control Room's flow control has a single-key binding so a meet manager can drive a fast round without reaching for the mouse.
-
 ## Control Room (`/control`)
+
+The multi-event Control Room is fully keyboard-drivable. The trick to running several pools at once without a keypress landing on the wrong event: **every hotkey acts on the _focused_ pool only**, and the **number keys** are what change which pool is focused. So the operator's rhythm is "pick a pool with a number, then drive it" — and each pool can still be driven by mouse/touch at the same time.
 
 | Key | Action |
 |---|---|
-| **←** | Previous diver |
-| **→** or **Space** | Next diver |
-| **1 – 9** | Jump to roster position N (within the current filter) |
-| **T** | Reset shot clock to 30s |
-| **F** | Failed dive — all judges' scores set to 0 for the current round |
-| **R** | Re-dive — wipes the current round's scores; the diver redives |
-| **H** | Hold / Resume — pauses the meet, broadcasts an amber banner |
-| **L** | Leaderboard — flashes a full-screen top-5 standings overlay |
+| **1** … **9** | Switch the focused pool. `1` is the first live pool, `2` the second, and so on (oldest-started first — the same order the chips and pool cards appear in). |
+| **Space** or **→** | Advance the focused pool to the next diver (or **Finalise** on the last dive). |
+| **H** | Hold / resume the focused pool — pauses its shot clock and active-diver banner. |
+| **L** | Announce — push the focused pool's standings to the public scoreboard. |
+| **F** | Referee: mark the focused pool's current dive **Failed** (0 across the board). |
+| **R** | Referee: grant the focused pool's current diver a **Re-dive**. |
+| **C** | Referee: **Cap** the focused pool's current dive scores at 2.0. |
 
-The shortcuts only fire when you're **not** typing in a text field — type in the search box and arrow keys still navigate the box, not the dive order.
+**Notes**
 
-A **?** button at the right end of the bottom action row opens a popover listing every shortcut so a new operator doesn't have to memorise them. (Earlier versions had the same content rendered as inline chips beneath the Next Diver button; that's been moved behind the `?` to keep the canvas calm.)
-
-## What changed recently
-
-- **`S` retired.** Earlier versions had an `S` shortcut that **cycled the active-diver status** (READY → DIVING → JUDGING) manually. The status now [auto-cycles](Running-a-Meet#active-diver-status) based on the shot clock + judge submissions, so the `S` key is no longer bound. The status pill is display-only.
-- **Failed Dive / Cap Score / Re-Dive** moved from three dedicated buttons into a single **Adjust ▾** dropdown next to Prev. The `F` and `R` shortcuts still fire the actions directly without opening the menu.
-- **Auto-next** moved from a separate dropdown in the centre header into a `▾` aside on the **Next Diver** button — same options (Manual / 5s / 10s / 15s / 20s / 25s / 30s), just co-located with the action it governs.
+- Hotkeys are ignored while you're typing in a text field, a `<select>`, or the command palette — so typing a diver's name or a search query never advances a pool.
+- Modifier combos (Cmd/Ctrl/Alt) are left alone for the browser and the command palette (e.g. **Cmd-K / Ctrl-K**).
+- Every hotkey has an on-screen equivalent too, so you can mix keyboard and mouse: the **Next Diver → / Finalise** button (and the **Auto-next** `▾` aside) on each pool card, the **Failed · Cap 2.0 · Re-dive** row, the **⏸ Hold** button, the **Announce** button in the Standings column, and the event **chips** (or **All events** dropdown) in the top bar.
 
 ## Scoreboard / Diver views
 
