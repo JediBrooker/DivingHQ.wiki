@@ -9,11 +9,16 @@
 - [Session Scheduler](Session-Scheduler)
 - [Running a Meet](Running-a-Meet)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [Offline Competitions](Offline-Competitions)
 
 **Officials, divers, spectators**
 - [Judging](Judging)
 - [Diver Portal](Diver-Portal)
 - [Scoreboard](Scoreboard)
+
+**Payments & classes**
+- [Payments](Payments)
+- [Classes](Classes)
 
 **Administration**
 - [Roles & Permissions](Roles-and-Permissions)

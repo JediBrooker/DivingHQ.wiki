@@ -22,6 +22,11 @@ This wiki is the **user guide** — how to use the app for a meet. For setup, de
 | Submit a dive list / view my analytics as a diver | [Diver Portal & Profile](Diver-Portal) |
 | Manage users, clubs, teams, audit logs | [Admin Tasks](Admin-Tasks) |
 | Switch the app to my language (25 supported, incl. Arabic RTL) | [Languages & Translation](Languages) |
+| Set up fees, memberships, and payouts for my federation | [Payments](Payments) |
+| Collect entry fees and fines at a competition | [Payments → Competition entry fees](Payments#competition-entry-fees) |
+| Pay on behalf of my child (guardian payments) | [Payments → Guardian payments](Payments#guardian-and-dependent-payments) |
+| Set up and manage training classes for my club | [Classes](Classes) |
+| Run a meet with unreliable venue Wi-Fi | [Offline Competitions](Offline-Competitions) |
 | Look up a keyboard shortcut | [Keyboard Shortcuts](Keyboard-Shortcuts) |
 | Diagnose something that looks wrong | [FAQ & Troubleshooting](FAQ) |
 
@@ -37,6 +42,9 @@ This wiki is the **user guide** — how to use the app for a meet. For setup, de
 | Diver or coach | [Diver Portal & Profile](Diver-Portal) | [Scoreboard](Scoreboard) |
 | Spectator or broadcaster | [Scoreboard](Scoreboard) | [Venue Integration](Venue-Integration) |
 | Venue technician | [Venue Integration](Venue-Integration) | [Scoreboard → Venue hardware bridge](Scoreboard#venue-hardware-bridge) |
+| Federation treasurer | [Payments](Payments) | [Payments → Payouts](Payments#payouts) |
+| Club admin managing training | [Classes](Classes) | [Payments](Payments) |
+| Parent paying for a minor | [Payments → Guardians](Payments#guardian-and-dependent-payments) | [Diver Portal](Diver-Portal) |
 
 ## How DivingHQ is organised
 
